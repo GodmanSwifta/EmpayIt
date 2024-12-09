@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.1.xsd
+    http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+
+    <changeSet id="1729892508119" author="Adesire">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="role_permissions"/>
+            </not>
+        </preConditions>
+        <createTable tableName="role_permissions">
+            <column autoIncrement="true" name="id" type="bigserial"/>
+            <column name="role_id" type="bigserial">
+                <constraints nullable="false"/>
+            </column>
+            <column name="permission_id" type="bigserial">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_date" type="timestamp without time zone"/>
+        </createTable>
+
+        <addForeignKeyConstraint baseColumnNames="role_id"
+                                 baseTableName="role_permissions"
+                                 constraintName="fk_role_id"
+                                 deferrable="true"
+                                 initiallyDeferred="true"
+                                 onDelete="CASCADE"
+                                 onUpdate="CASCADE"
+                                 referencedColumnNames="id"
+                                 referencedTableName="roles"/>
+
+        <addForeignKeyConstraint baseColumnNames="permission_id"
+                                 baseTableName="role_permissions"
+                                 constraintName="fk_permission_id"
+                                 deferrable="true"
+                                 initiallyDeferred="true"
+                                 onDelete="CASCADE"
+                                 onUpdate="CASCADE"
+                                 referencedColumnNames="id"
+                                 referencedTableName="permissions"/>
+
+        <addPrimaryKey columnNames="role_id, permission_id"
+                       constraintName="pk_role_permissions"
+                       tableName="role_permissions"/>
+    </changeSet>
+
+</databaseChangeLog>
