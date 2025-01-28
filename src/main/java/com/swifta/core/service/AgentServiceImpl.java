@@ -7,11 +7,12 @@ import com.swifta.core.repository.AgentRepository;
 import com.swifta.core.repository.ClientRepository;
 import com.swifta.core.repository.CustomerRepository;
 import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
-@AllArgsConstructor
+@RequiredArgsConstructor
 @Service
 public class AgentServiceImpl extends ClientServiceImpl<Agent> implements AgentService{
     private final AgentRepository agentRepository;

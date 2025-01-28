@@ -22,7 +22,7 @@ public abstract class ClientServiceImpl<T extends Client> implements ClientServi
 
     @Override
     public T save(T t) {
-        return (T) getRepository().findByPhone(t.getPhone()).orElse(clientRepository.save(t));
+        return (T) clientRepository.findByPhone(t.getPhone()).orElse(clientRepository.save(t));
     }
 
     @SneakyThrows
