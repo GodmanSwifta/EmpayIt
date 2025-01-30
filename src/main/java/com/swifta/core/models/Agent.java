@@ -15,7 +15,7 @@ import java.time.LocalDateTime;
 
 @Getter
 @Setter
-@SuperBuilder
+//@SuperBuilder
 @Entity
 @Table(name = "agents")
 @AllArgsConstructor

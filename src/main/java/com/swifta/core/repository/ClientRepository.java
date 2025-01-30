@@ -9,4 +9,5 @@ import java.util.Optional;
 @NoRepositoryBean
 public interface ClientRepository<T extends Client> extends JpaRepository<T, Long> {
     Optional<T> findByPhone(String phone);
+    Optional<T> findByUserId(String userId);
 }

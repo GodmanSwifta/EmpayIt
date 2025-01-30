@@ -30,6 +30,11 @@ public class AdminServiceImpl implements AdminService {
     }
 
     @Override
+    public <T extends SharedUserDetails> SharedUserDetails update(String userId, T user) {
+        return null;
+    }
+
+    @Override
     public SharedUserDetails findByAuthUser(AuthUser authUser) {
         return Optional.ofNullable(authUser.getAdminUser())
                 .orElseThrow(() -> new ResourceNotFoundException("Admin", "id", authUser.getId()));

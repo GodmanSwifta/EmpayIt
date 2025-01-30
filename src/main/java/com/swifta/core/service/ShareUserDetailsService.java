@@ -8,6 +8,8 @@ public interface ShareUserDetailsService {
 
     <T extends SharedUserDetails> SharedUserDetails save(T user);
 
+    <T extends SharedUserDetails> SharedUserDetails update(String userId, T user);
+
     SharedUserDetails findByAuthUser(AuthUser authUser);
 
     boolean isUserEmpty();

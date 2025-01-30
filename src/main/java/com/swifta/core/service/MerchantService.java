@@ -7,8 +7,10 @@ import java.util.List;
 import java.util.Optional;
 
 public interface MerchantService {
-    Merchant save(Merchant merchant);
-    Merchant findById(long id);
-    List<Merchant> findAll();
-    Merchant findByMerchantId(String merchantId);
+    MerchantDto save(MerchantDto merchantDto);
+    MerchantDto findById(long id);
+    List<MerchantDto> findAll();
+    MerchantDto findByMerchantId(String merchantId);
+
+    MerchantDto update(String id, MerchantDto merchantDto);
 }
