@@ -13,24 +13,21 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @Slf4j
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("/admin-user")
+@RequestMapping("/v1/admin-users")
 public class AdminUserController {
 
     private static AdminService adminService;
     private static RoleService roleService;
 
-    @RequestMapping( value = "/create", method = RequestMethod.POST)
-    public ResponseEntity<?> create(AdminUserDto adminUserDto, HttpServletRequest request) {
+    @PostMapping("")
+    public ResponseEntity<?> create(AdminUserDto adminUserDto) {
         AdminUser adminUser = AdminUserDto.toAdminUser(adminUserDto);
         adminUser.setRole(roleService.findByName(adminUserDto.getRoleName()));
         SharedUserDetails sharedUserDetails = adminService.save(adminUser);
@@ -39,8 +36,8 @@ public class AdminUserController {
         return new ResponseEntity<>(successResponse, HttpStatus.OK);
     }
 
-    @RequestMapping( value = "/update/{id}", method = RequestMethod.POST)
-    public ResponseEntity<?> update(@PathVariable String id, AdminUserDto adminUserDto, HttpServletRequest request) {
+    @PutMapping("/{id}")
+    public ResponseEntity<?> update(@PathVariable String id, AdminUserDto adminUserDto) {
         AdminUser adminUser = AdminUserDto.toAdminUser(adminUserDto);
         SharedUserDetails sharedUserDetails = adminService.update(id, adminUser);
         AppSuccessResponse<SharedUserDetails> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
@@ -48,8 +45,8 @@ public class AdminUserController {
         return new ResponseEntity<>(successResponse, HttpStatus.OK);
     }
 
-    @RequestMapping( value = "/read/{id}", method = RequestMethod.GET)
-    public ResponseEntity<?> readById(@PathVariable String id, HttpServletRequest request) {
+    @GetMapping("/{id}")
+    public ResponseEntity<?> readById(@PathVariable String id) {
         SharedUserDetails sharedUserDetails = adminService.findById(id);
         AppSuccessResponse<SharedUserDetails> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
                 ResponseStatusCode.OK, "Successful", sharedUserDetails);

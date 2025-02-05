@@ -15,25 +15,22 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @Slf4j
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("/merchant-user")
+@RequestMapping("/v1/merchant-users")
 public class MerchantUserController {
 
     private static MerchantUserService merchantUserService;
     private static RoleService roleService;
     private static MerchantService merchantService;
 
-    @RequestMapping( value = "/create", method = RequestMethod.POST)
-    public ResponseEntity<?> create(MerchantUserDto merchantUserDto, HttpServletRequest request) {
+    @PostMapping("")
+    public ResponseEntity<?> create(MerchantUserDto merchantUserDto) {
         MerchantUser merchantUser = MerchantUserDto.toMerchantUser(merchantUserDto);
         merchantUser.setRole(roleService.findByName(merchantUserDto.getRoleName()));
         merchantUser.setMerchant(MerchantDto.toMerchant(merchantService.findByMerchantId(merchantUserDto.getMerchantId())));
@@ -43,8 +40,8 @@ public class MerchantUserController {
         return new ResponseEntity<>(successResponse, HttpStatus.OK);
     }
 
-    @RequestMapping( value = "/update/{merchantId}", method = RequestMethod.POST)
-    public ResponseEntity<?> update(@PathVariable String merchantId, MerchantUserDto merchantUserDto, HttpServletRequest request) {
+    @PutMapping("/{merchantId}")
+    public ResponseEntity<?> update(@PathVariable String merchantId, MerchantUserDto merchantUserDto) {
         MerchantUser merchantUser = MerchantUserDto.toMerchantUser(merchantUserDto);
         SharedUserDetails sharedUserDetails = merchantUserService.update(merchantId, merchantUser);
         AppSuccessResponse<SharedUserDetails> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
@@ -52,8 +49,8 @@ public class MerchantUserController {
         return new ResponseEntity<>(successResponse, HttpStatus.OK);
     }
 
-    @RequestMapping( value = "/read/{id}", method = RequestMethod.GET)
-    public ResponseEntity<?> readById(@PathVariable String id, HttpServletRequest request) {
+    @GetMapping("/{id}")
+    public ResponseEntity<?> readById(@PathVariable String id) {
         List<SharedUserDetails> sharedUserDetailsList = merchantUserService.findByMerchantId(id);
         AppSuccessResponse<List<SharedUserDetails>> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
                 ResponseStatusCode.OK, "Successful", sharedUserDetailsList);
@@ -61,7 +58,7 @@ public class MerchantUserController {
     }
 
 //    @RequestMapping( value = "/readAll", method = RequestMethod.GET)
-//    public ResponseEntity<?> readAll(HttpServletRequest request) {
+//    public ResponseEntity<?> readAll() {
 //        List<SharedUserDetails> sharedUserDetailsList = merchantUserService.findAll();
 //        AppSuccessResponse<List<SharedUserDetails>> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
 //                ResponseStatusCode.OK, "Successful", sharedUserDetailsList);
