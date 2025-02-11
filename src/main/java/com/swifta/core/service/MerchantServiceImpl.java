@@ -10,6 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.nio.file.ReadOnlyFileSystemException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 @RequiredArgsConstructor
@@ -18,22 +19,38 @@ public class MerchantServiceImpl implements MerchantService{
 
     private final MerchantRepository merchantRepository;
     @Override
-    public Merchant save(Merchant merchant) {
-        return merchantRepository.save(merchant);
+    public MerchantDto save(MerchantDto merchantDto) {
+        Merchant merchant = merchantRepository.save(MerchantDto.toMerchant(merchantDto));
+        return new MerchantDto(merchant);
     }
 
     @Override
-    public Merchant findById(long id) {
-        return merchantRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Merchant", "id", id));
+    public MerchantDto findById(long id) {
+        Merchant merchant = merchantRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Merchant", "id", id));
+        return new MerchantDto(merchant);
     }
 
     @Override
-    public List<Merchant> findAll() {
-        return merchantRepository.findAll();
+    public List<MerchantDto> findAll() {
+        List<Merchant> merchantList = merchantRepository.findAll();
+        List<MerchantDto> merchantDtoList = new ArrayList<>();
+        merchantList.stream().forEach(x -> {
+            merchantDtoList.add(new MerchantDto(x));
+        });
+        return merchantDtoList;
     }
 
     @Override
-    public Merchant findByMerchantId(String merchantId) {
-        return merchantRepository.findByMerchantId(merchantId).orElseThrow(() -> new ResourceNotFoundException("Merchant", "merchantId", merchantId));
+    public MerchantDto findByMerchantId(String merchantId) {
+        Merchant merchant = merchantRepository.findByMerchantId(merchantId).orElseThrow(() -> new ResourceNotFoundException("Merchant", "merchantId", merchantId));
+        return new MerchantDto(merchant);
+    }
+
+    @Override
+    public MerchantDto update(String merchantId, MerchantDto merchantDto) {
+        MerchantDto merchantDtoExist = findByMerchantId(merchantId);
+        merchantDto.setId(merchantDtoExist.getId());
+        return save(merchantDto);
+
     }
 }
