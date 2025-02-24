@@ -22,15 +22,15 @@ public class EmpayItController {
 
     @PostMapping("/customer-validity")
     public ResponseEntity<Customer> checkCustomerValidity(@RequestBody String PhoneNumber,String dob){
-        Customer customer = empayitService.validateCustomer(PhoneNumber, dob);
-        return new ResponseEntity<>(customer, HttpStatus.OK);
+        Customer customerCheck = empayitService.validateCustomer(PhoneNumber, dob);
+        return new ResponseEntity<>(customerCheck, HttpStatus.OK);
 
     }
 
     @PostMapping("/customer-create")
     public ResponseEntity<Customer> createCustomer(@RequestBody String Phone, String dob){
-        Customer customer = empayitService.createCustomer(Phone,dob);
-        return new ResponseEntity<>(customer, HttpStatus.OK);
+        Customer customerCreate = empayitService.createCustomer(Phone,dob);
+        return new ResponseEntity<>(customerCreate, HttpStatus.OK);
     }
 
     @PostMapping("/validate-number")
@@ -42,8 +42,8 @@ public class EmpayItController {
 
     @PostMapping("/confirm-resend")
     public ResponseEntity<Customer> confirmResend(@RequestBody String Phone){
-        Customer resend = empayitService.confirmResend(Phone);
-        return new ResponseEntity<>(resend,HttpStatus.OK);
+        Customer resendTicket = empayitService.confirmResend(Phone);
+        return new ResponseEntity<>(resendTicket,HttpStatus.OK);
     }
 
 
