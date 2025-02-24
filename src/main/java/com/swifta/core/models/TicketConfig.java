@@ -16,7 +16,7 @@ import java.time.LocalDateTime;
 @Setter
 @SuperBuilder
 @Entity
-@Table(name = "tickets")
+@Table(name = "ticket_configs")
 @AllArgsConstructor
 @NoArgsConstructor
 public class TicketConfig {
