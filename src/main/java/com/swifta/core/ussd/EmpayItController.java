@@ -1,6 +1,7 @@
 package com.swifta.core.ussd;
 
 
+import com.swifta.core.dto.CustomerResponseDto;
 import com.swifta.core.models.Customer;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -21,29 +22,64 @@ public class EmpayItController {
     private final EmpayItService empayitService;
 
     @PostMapping("/customer-validity")
-    public ResponseEntity<Customer> checkCustomerValidity(@RequestBody String PhoneNumber,String dob){
+    public ResponseEntity<CustomerResponseDto> checkCustomerValidity(@RequestBody String PhoneNumber, String dob){
         Customer customerCheck = empayitService.validateCustomer(PhoneNumber, dob);
-        return new ResponseEntity<>(customerCheck, HttpStatus.OK);
+
+        CustomerResponseDto response = new CustomerResponseDto(
+                customerCheck.getId(),
+                customerCheck.getPhone(),
+                customerCheck.getUserId(),
+                customerCheck.getToken()
+        );
+        return ResponseEntity.ok(response);
 
     }
 
     @PostMapping("/customer-create")
-    public ResponseEntity<Customer> createCustomer(@RequestBody String Phone, String dob){
+    public ResponseEntity<CustomerResponseDto> createCustomer(@RequestBody String Phone, String dob){
         Customer customerCreate = empayitService.createCustomer(Phone,dob);
-        return new ResponseEntity<>(customerCreate, HttpStatus.OK);
+
+        CustomerResponseDto response = new CustomerResponseDto(
+                customerCreate.getId(),
+                customerCreate.getPhone(),
+                customerCreate.getUserId(),
+                customerCreate.getToken()
+        );
+
+        return ResponseEntity.ok(response);
     }
 
     @PostMapping("/validate-number")
-    public ResponseEntity<Customer> validatePhoneNumber(@RequestBody String Phone){
+    public ResponseEntity<CustomerResponseDto> validatePhoneNumber(@RequestBody String Phone){
         Customer validateNumber = empayitService.phoneNumberValidation(Phone);
-        return new ResponseEntity<>(validateNumber, HttpStatus.OK);
+
+
+        CustomerResponseDto response = new CustomerResponseDto(
+                validateNumber.getId(),
+                validateNumber.getPhone(),
+                validateNumber.getUserId(),
+                validateNumber.getToken()
+        );
+
+
+
+        return ResponseEntity.ok(response);
     }
 
 
     @PostMapping("/confirm-resend")
-    public ResponseEntity<Customer> confirmResend(@RequestBody String Phone){
+    public ResponseEntity<CustomerResponseDto> confirmResend(@RequestBody String Phone){
         Customer resendTicket = empayitService.confirmResend(Phone);
-        return new ResponseEntity<>(resendTicket,HttpStatus.OK);
+
+        CustomerResponseDto response = new CustomerResponseDto(
+                resendTicket.getId(),
+                resendTicket.getPhone(),
+                resendTicket.getUserId(),
+                resendTicket.getToken()
+        );
+
+
+        return ResponseEntity.ok(response);
     }
 
 
