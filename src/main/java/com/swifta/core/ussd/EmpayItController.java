@@ -1,6 +1,7 @@
 package com.swifta.core.ussd;
 
 
+import com.swifta.core.dto.CreateCustomerDto;
 import com.swifta.core.dto.CustomerResponseDto;
 import com.swifta.core.models.Customer;
 import lombok.AllArgsConstructor;
@@ -23,30 +24,16 @@ public class EmpayItController {
 
     @PostMapping("/customer-validity")
     public ResponseEntity<CustomerResponseDto> checkCustomerValidity(@RequestBody String PhoneNumber, String dob){
-        Customer customerCheck = empayitService.validateCustomer(PhoneNumber, dob);
-
-        CustomerResponseDto response = new CustomerResponseDto(
-                customerCheck.getId(),
-                customerCheck.getPhone(),
-                customerCheck.getUserId(),
-                customerCheck.getToken()
-        );
-        return ResponseEntity.ok(response);
+        CustomerResponseDto customerValidate= empayitService.validateCustomer(PhoneNumber, dob);
+        return ResponseEntity.ok(customerValidate);
 
     }
 
     @PostMapping("/customer-create")
-    public ResponseEntity<CustomerResponseDto> createCustomer(@RequestBody String Phone, String dob){
-        Customer customerCreate = empayitService.createCustomer(Phone,dob);
+    public ResponseEntity<CustomerResponseDto> createCustomer(@RequestBody CreateCustomerDto createCustomer){
+        CustomerResponseDto customerCreate = empayitService.createCustomer(createCustomer);
 
-        CustomerResponseDto response = new CustomerResponseDto(
-                customerCreate.getId(),
-                customerCreate.getPhone(),
-                customerCreate.getUserId(),
-                customerCreate.getToken()
-        );
-
-        return ResponseEntity.ok(response);
+        return ResponseEntity.ok(customerCreate);
     }
 
     @PostMapping("/validate-number")
@@ -54,12 +41,7 @@ public class EmpayItController {
         Customer validateNumber = empayitService.phoneNumberValidation(Phone);
 
 
-        CustomerResponseDto response = new CustomerResponseDto(
-                validateNumber.getId(),
-                validateNumber.getPhone(),
-                validateNumber.getUserId(),
-                validateNumber.getToken()
-        );
+        CustomerResponseDto response = new CustomerResponseDto(validateNumber);
 
 
 
@@ -71,12 +53,7 @@ public class EmpayItController {
     public ResponseEntity<CustomerResponseDto> confirmResend(@RequestBody String Phone){
         Customer resendTicket = empayitService.confirmResend(Phone);
 
-        CustomerResponseDto response = new CustomerResponseDto(
-                resendTicket.getId(),
-                resendTicket.getPhone(),
-                resendTicket.getUserId(),
-                resendTicket.getToken()
-        );
+        CustomerResponseDto response = new CustomerResponseDto(resendTicket);
 
 
         return ResponseEntity.ok(response);
