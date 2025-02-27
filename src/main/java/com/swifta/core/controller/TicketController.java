@@ -20,7 +20,7 @@ import java.util.List;
 @RequestMapping("/v1/tickets")
 public class TicketController {
 
-    private static TicketService ticketService;
+    private final TicketService ticketService;
 
     @PostMapping("")
     public ResponseEntity<?> create(TicketDto ticketDto) {

@@ -10,16 +10,17 @@ import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 import org.springframework.format.annotation.DateTimeFormat;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Getter
 @Setter
 @SuperBuilder
 @Entity
-@Table(name = "ticket_configs")
+@Table(name = "ticket_bouquets")
 @AllArgsConstructor
 @NoArgsConstructor
-public class TicketConfig {
+public class TicketBouquet {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -27,11 +28,19 @@ public class TicketConfig {
 
     private String name;
 
-    private String ticketConfigId;
+    private String ticketBouquetId;
 
-    private double amount;
+    private BigDecimal amount;
 
     private int status;
+
+    private int maxTicketCount;
+    private int soldTicketCount;
+    private int reservedTicketCount;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "event_id")
+    private Event event;
 
     @DateTimeFormat(pattern = "dd/MM/yyyy HH:mm:ss")
     @Column(name = "created_at", nullable = false, updatable = false)

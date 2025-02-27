@@ -1,12 +1,9 @@
 package com.swifta.core.service;
 
 import com.swifta.core.dto.EventDto;
-import com.swifta.core.dto.MerchantDto;
 import com.swifta.core.errors.ResourceNotFoundException;
 import com.swifta.core.models.Event;
-import com.swifta.core.models.Merchant;
 import com.swifta.core.repository.EventRepository;
-import com.swifta.core.repository.TicketRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -15,7 +12,7 @@ import java.util.List;
 
 @RequiredArgsConstructor
 @Service
-public class EventServiceImpl implements EventService{
+public class EventServiceImpl implements EventService {
 
     private final EventRepository eventRepository;
 
@@ -33,8 +30,13 @@ public class EventServiceImpl implements EventService{
 
     @Override
     public EventDto findByEventId(String eventId) {
-        Event event = eventRepository.findByEventId(eventId).orElseThrow(() -> new ResourceNotFoundException("Event", "id", eventId));
-        return new EventDto(event);
+        return new EventDto(getEvent(eventId));
+    }
+
+    @Override
+    public Event getEvent(String eventId) {
+        return eventRepository.findByEventId(eventId)
+                .orElseThrow(() -> new ResourceNotFoundException("Event", "id", eventId));
     }
 
     @Override

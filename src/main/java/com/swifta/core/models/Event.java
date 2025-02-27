@@ -12,7 +12,6 @@ import org.springframework.format.annotation.DateTimeFormat;
 
 import java.sql.Timestamp;
 import java.time.LocalDateTime;
-import java.time.LocalTime;
 
 @Getter
 @Setter
@@ -30,6 +29,7 @@ public class Event {
     private String eventId;
 
     private String name;
+    private String merchantName;
 
     private String location;
     @Column(name = "created_by")
@@ -41,10 +41,10 @@ public class Event {
     private Timestamp lastLogin;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "ticket_config_id")
-    private TicketConfig ticketConfig;
+    @JoinColumn(name = "merchant_id")
+    private Merchant merchant;
 
-    private Timestamp time;
+    private Timestamp time;//TODO:(AZEEZ TO REFACTOR TO USE LOCALDATETIME)
 
     @DateTimeFormat(pattern = "dd/MM/yyyy HH:mm:ss")
     @Column(name = "created_at", nullable = false, updatable = false)

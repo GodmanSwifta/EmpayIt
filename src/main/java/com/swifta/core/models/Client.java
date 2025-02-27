@@ -15,9 +15,7 @@ import java.time.LocalDateTime;
 
 @Getter
 @Setter
-//@SuperBuilder
-//@Entity
-//@Table(name = "agents")
+@SuperBuilder
 @AllArgsConstructor
 @NoArgsConstructor
 @MappedSuperclass
@@ -25,29 +23,31 @@ public class Client {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+    protected long id;
 
     @Column(unique = true, nullable = false)
-    private String userId;
+    protected String userId;
 
-    private String phone;
-    private boolean active;
-    private int deleted;
+    protected String phone;
+    protected String firstName;
+    protected String lastName;
+    protected boolean active;
+    protected int deleted;
 
-    private Timestamp lastLogin;
+    protected Timestamp lastLogin;
 
-    private String token;
+    protected String token;
 
     @DateTimeFormat(pattern = "dd/MM/yyyy HH:mm:ss")
-    private LocalDateTime tokenSentAt;
+    protected LocalDateTime tokenSentAt;
 
     @DateTimeFormat(pattern = "dd/MM/yyyy HH:mm:ss")
     @Column(name = "created_at", nullable = false, updatable = false)
     @CreationTimestamp
-    private LocalDateTime createdAt;
+    protected LocalDateTime createdAt;
 
     @DateTimeFormat(pattern = "dd/MM/yyyy HH:mm:ss")
     @Column(name = "updated_at")
     @UpdateTimestamp
-    private LocalDateTime updatedAt;
+    protected LocalDateTime updatedAt;
 }

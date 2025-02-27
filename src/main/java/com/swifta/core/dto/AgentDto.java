@@ -2,11 +2,13 @@ package com.swifta.core.dto;
 
 import com.swifta.core.models.Agent;
 import com.swifta.core.models.Customer;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
+import lombok.experimental.SuperBuilder;
 
-@Data
-@NoArgsConstructor
+@SuperBuilder
+@Setter
+@Getter
+@AllArgsConstructor
 public class AgentDto extends ClientDto{
 
     public AgentDto(Agent agent) {
