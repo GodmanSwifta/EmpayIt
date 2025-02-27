@@ -98,10 +98,11 @@ public class TransactionServiceImpl implements TransactionService {
         var result = paymentProcessor.makePayment(PaymentIntegrationDto.<PaymentRequestDto>builder()
                 .provider(PAYMENT_PROVIDER)
                 .content(PaymentRequestDto.builder()
+                        .msisdn(msisdn)
                         .pin(request.getPaymentPin())
                         .amount(transaction.getAmount())
                         .reference(transaction.getReference())
-                        .msisdn(msisdn)
+                        .narration(transaction.getDescription())
                         .build())
                 .build());
 

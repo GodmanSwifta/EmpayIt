@@ -12,6 +12,7 @@ public class PaymentRequestDto {
 
     private String pin;
     private String msisdn;
+    private String narration;
     private String reference;
     private BigDecimal amount;
 }
