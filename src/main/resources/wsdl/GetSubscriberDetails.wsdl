@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WL5G3N0:definitions targetNamespace="http://mtn.com/GetSubscriberDetails" xmlns:WL5G3N0="http://schemas.xmlsoap.org/wsdl/" xmlns:WL5G3N1="http://www.example.org/MTNN_GetSubscriberDetails" xmlns:WL5G3N2="http://mtn.com/GetSubscriberDetails" xmlns:WL5G3N3="http://schemas.xmlsoap.org/wsdl/soap/">
+    <WL5G3N0:types>
+        <xsd:schema xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:tns="http://mtn.com/GetSubscriberDetails" xmlns:weom="http://www.example.org/MTNN_GetSubscriberDetails" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+            <xsd:import namespace="http://www.example.org/MTNN_GetSubscriberDetails" schemaLocation="../xsd/GetSubscriberDetails.xsd">
+            </xsd:import>
+        </xsd:schema>
+    </WL5G3N0:types>
+    <WL5G3N0:message name="GetSubscriberDetailsRequestMessage">
+        <WL5G3N0:part element="WL5G3N1:GetSubscriberDetailsRequest" name="part"/>
+    </WL5G3N0:message>
+    <WL5G3N0:message name="GetSubscriberDetailsResponseMessage">
+        <WL5G3N0:part element="WL5G3N1:GetSubscriberDetailsResponse" name="part"/>
+    </WL5G3N0:message>
+    <WL5G3N0:portType name="get">
+        <WL5G3N0:operation name="GetSubscriberDetailsOperation">
+            <WL5G3N0:input message="WL5G3N2:GetSubscriberDetailsRequestMessage"/>
+            <WL5G3N0:output message="WL5G3N2:GetSubscriberDetailsResponseMessage"/>
+        </WL5G3N0:operation>
+    </WL5G3N0:portType>
+    <WL5G3N0:binding name="getSOAP11Binding" type="WL5G3N2:get">
+        <WL5G3N3:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+        <WL5G3N0:operation name="GetSubscriberDetailsOperation">
+            <WL5G3N3:operation soapAction="http://mtn.com/GetSubscriberDetails/GetSubscriberDetailsOperation" style="document"/>
+            <WL5G3N0:input>
+                <WL5G3N3:body parts="part" use="literal"/>
+            </WL5G3N0:input>
+            <WL5G3N0:output>
+                <WL5G3N3:body parts="part" use="literal"/>
+            </WL5G3N0:output>
+        </WL5G3N0:operation>
+    </WL5G3N0:binding>
+    <WL5G3N0:service name="get">
+        <WL5G3N0:port binding="WL5G3N2:getSOAP11Binding" name="getPort">
+            <WL5G3N3:address location="http://10.184.0.158:8011/MTNN_GetSubscriberDetails/ProxyService/GetSubscriberDetailsPS"/>
+        </WL5G3N0:port>
+    </WL5G3N0:service>
+</WL5G3N0:definitions>
