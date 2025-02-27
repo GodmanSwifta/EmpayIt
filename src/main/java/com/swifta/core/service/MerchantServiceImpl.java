@@ -5,19 +5,17 @@ import com.swifta.core.errors.ResourceNotFoundException;
 import com.swifta.core.models.Merchant;
 import com.swifta.core.repository.MerchantRepository;
 import lombok.RequiredArgsConstructor;
-import org.modelmapper.ModelMapper;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.nio.file.ReadOnlyFileSystemException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
+
 @RequiredArgsConstructor
 @Service
-public class MerchantServiceImpl implements MerchantService{
+public class MerchantServiceImpl implements MerchantService {
 
     private final MerchantRepository merchantRepository;
+
     @Override
     public MerchantDto save(MerchantDto merchantDto) {
         Merchant merchant = merchantRepository.save(MerchantDto.toMerchant(merchantDto));
@@ -42,8 +40,13 @@ public class MerchantServiceImpl implements MerchantService{
 
     @Override
     public MerchantDto findByMerchantId(String merchantId) {
-        Merchant merchant = merchantRepository.findByMerchantId(merchantId).orElseThrow(() -> new ResourceNotFoundException("Merchant", "merchantId", merchantId));
-        return new MerchantDto(merchant);
+        return new MerchantDto(getByMerchantId(merchantId));
+    }
+
+    @Override
+    public Merchant getByMerchantId(String merchantId) {
+        return merchantRepository.findByMerchantId(merchantId)
+                .orElseThrow(() -> new ResourceNotFoundException("Merchant", "merchantId", merchantId));
     }
 
     @Override

@@ -1,0 +1,137 @@
+<schema targetNamespace="http://www.example.org/MTNN_GetSubscriberDetails" elementFormDefault="qualified" xmlns="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://www.example.org/MTNN_GetSubscriberDetails" xmlns:pref="http://mtn.com/data/common">
+	<import schemaLocation="Common.xsd" namespace="http://mtn.com/data/common"/>
+
+	<element name="GetSubscriberDetailsRequest" type="tns:GetSubscriberDetailsRequestType"/>
+
+	<element name="GetSubscriberDetailsResponse" type="tns:GetSubscriberDetailsResponseType"/>
+
+	<complexType name="GetSubscriberDetailsRequestType">
+		<sequence>
+			<element name="CommonInformation" type="pref:CommonInfromationType">
+			</element>
+			<element name="UserName" type="string"/>
+			<element name="Operation" type="string"/>
+			<element name="ServiceCode" type="string"/>
+			<element name="AdditionalInfoRequired" type="string">
+
+			</element>
+			<element name="Identification" type="tns:IdentificationType" maxOccurs="unbounded" minOccurs="0"/>
+		</sequence>
+	</complexType>
+
+	<complexType name="IdentificationType">
+		<sequence>
+			<element name="IdType" type="string"/>
+			<element name="IdValue" type="string"/>
+		</sequence>
+	</complexType>
+
+	<complexType name="GetSubscriberDetailsResponseType">
+		<sequence>
+			<element name="TransactionID" type="string"/>
+			<element name="RequestStatus" type="pref:StatusMessageType">
+			</element>
+			<element name="PersonalInformation" type="tns:PersonalInformationType">
+			</element>
+			<element name="PhoneCommunication" type="tns:PhoneCommunicationType">
+			</element>
+			<element name="AddressDetails" type="tns:AddressDetailsType">
+			</element>
+			<element name="EmailID" type="string"/>
+			<element name="RegistrationDetails" type="tns:RegistrationDetailsType">
+			</element>
+			<element name="Identification" type="tns:IdentificationType" maxOccurs="unbounded" minOccurs="0"/>
+		</sequence>
+	</complexType>
+
+	<complexType name="RequestStatusType">
+		<sequence>
+			<element name="Status" type="pref:StatusMessageType"/>
+			<element name="SubscriberDetails" type="string"/>
+		</sequence>
+	</complexType>
+
+	<complexType name="RegistrationDetailsType">
+		<sequence>
+			<element name="Status" type="pref:StatusMessageType"/>
+			<element name="ContractType" type="string"/>
+			<element name="SubscriberCode" type="string"/>
+			<element name="AccountCode" type="string"/>
+			<element name="IDNumber" type="string"/>
+			<element name="ActvationDate" type="string"/>
+			<element name="AdditionalDetails" type="tns:AdditionalDetailsType"/>
+		</sequence>
+	</complexType>
+
+	<complexType name="PersonalInformationType">
+		<sequence>
+			<element name="Title" type="string"/>
+			<element name="FirstName" type="string"/>
+			<element name="MiddleName" type="string"/>
+			<element name="LastName" type="string"/>
+			<element name="Nationality" type="string"/>
+			<element name="Gender" type="string"/>
+			<element name="MaritalStatus" type="string"/>
+			<element name="D.O.B" type="string"/>
+			<element name="Identification" type="tns:IdentificationType" maxOccurs="unbounded" minOccurs="0"/>
+		</sequence>
+	</complexType>
+
+	<complexType name="PhoneCommunicationType">
+		<sequence>
+			<element name="TelephoneNumber" type="string"/>
+			<element name="AltTelephoneNumber" type="string"/>
+			<element name="SMSNumber" type="string"/>
+			<element name="AltMobileNumber" type="string"/>
+			<element name="Identification" type="tns:IdentificationType" maxOccurs="unbounded" minOccurs="0"/>
+		</sequence>
+	</complexType>
+
+	<complexType name="AddressDetailsType">
+		<sequence>
+			<element name="PhysicalAddress" type="tns:AddressType"/>
+			<element name="PostalAddress" type="tns:AddressType"/>
+			<element name="BusinessAddress" type="tns:AddressType"/>
+			<element name="ResedentialAddress" type="tns:AddressType"/>
+			<element name="Identification" type="tns:IdentificationType" maxOccurs="unbounded" minOccurs="0"/>
+		</sequence>
+	</complexType>
+
+	<complexType name="AddressType">
+		<sequence>
+			<element name="Type" type="string"/>
+			<element name="Line1" type="string"/>
+			<element name="Line2" type="string"/>
+			<element name="Line3" type="string"/>
+			<element name="Street" type="string"/>
+			<element name="StreetDesc" type="string"/>
+			<element name="City" type="string"/>
+			<element name="CityDesc" type="string"/>
+			<element name="District" type="string"/>
+			<element name="DistrictDesc" type="string"/>
+			<element name="Country" type="string"/>
+			<element name="CountryDesc" type="string"/>
+			<element name="POBox" type="string"/>
+		</sequence>
+	</complexType>
+
+
+	<complexType name="AdditionalDetailsType">
+		<sequence>
+			<element name="IdExpiry" type="string"/>
+			<element name="StateOfOrigin" type="string"/>
+			<element name="StateOfOriginDesc" type="string"/>
+			<element name="LGA" type="string"/>
+			<element name="LGAOfOrigin" type="string"/>
+			<element name="LGAOfOriginDesc" type="string"/>
+			<element name="RegistrationCity" type="string"/>
+			<element name="Resident" type="string"/>
+			<element name="NationalityDesc" type="string"/>
+			<element name="State" type="string"/>
+			<element name="MotherMaidenName" type="string"/>
+			<element name="OtherName" type="string"/>
+			<element name="Flag" type="string"/>
+			<element name="Identification" type="tns:IdentificationType" maxOccurs="unbounded" minOccurs="0"/>
+		</sequence>
+	</complexType>
+</schema>

@@ -1,17 +1,10 @@
 package com.swifta.core.dto;
 
 import com.swifta.core.models.Event;
-import com.swifta.core.models.Merchant;
-import com.swifta.core.models.TicketConfig;
-import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import lombok.experimental.SuperBuilder;
-import org.hibernate.annotations.CreationTimestamp;
-import org.hibernate.annotations.UpdateTimestamp;
-import org.springframework.format.annotation.DateTimeFormat;
 
 import java.sql.Timestamp;
 import java.time.LocalDateTime;
@@ -35,8 +28,6 @@ public class EventDto {
 
     private int numberOfTicket;
 
-    private TicketConfigDto ticketConfig;
-
     private Timestamp time;
 
     private LocalDateTime createdAt;
@@ -55,7 +46,7 @@ public class EventDto {
 
         this.numberOfTicket = event.getNumberOfTicket();
         this.time = event.getTime();
-        this.ticketConfig = new TicketConfigDto(event.getTicketConfig());
+
     }
 
     public static Event toEvent(EventDto eventDto) {
@@ -71,7 +62,6 @@ public class EventDto {
 
         event.setNumberOfTicket(eventDto.getNumberOfTicket());
         event.setTime(eventDto.getTime());
-        event.setTicketConfig(TicketConfigDto.toTicketConfig(eventDto.getTicketConfig()));
         return event;
     }
 }

@@ -2,6 +2,7 @@ package com.swifta.core.service;
 
 import com.swifta.core.dto.RoleDto;
 import com.swifta.core.errors.BadRequestException;
+import com.swifta.core.helper.IdConfig;
 import com.swifta.core.models.AuthUser;
 import com.swifta.core.models.Permission;
 import com.swifta.core.models.Role;
@@ -115,6 +116,7 @@ public class RoleService {
 
 
         role = new Role();
+        role.setRoleId(IdConfig.generateRoleId());
         role.setName(roleDto.getName());
         role.setPermissions(permissions);
         role.setCreatedBy(user.getUserId());

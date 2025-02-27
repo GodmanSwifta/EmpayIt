@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- May 30, 2006 -->
+<wsdl:definitions
+   name="parlayx_sms_send_interface"
+   targetNamespace="http://www.csapi.org/schema/parlayx/payment/amount_charging/v2_1/interface"
+   xmlns="http://schemas.xmlsoap.org/wsdl/"
+   xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+   xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+   xmlns:parlayx_charge_amount="http://www.csapi.org/schema/parlayx/payment/amount_charging/v2_1/interface"
+   xmlns:parlayx_common_faults="http://www.csapi.org/wsdl/parlayx/common/v2_0/faults"
+   xmlns:parlayx_common_xsd="http://www.csapi.org/schema/parlayx/common/v2_1"
+   xmlns:parlayx_charge_amount_local_xsd="http://www.csapi.org/schema/parlayx/payment/amount_charging/v2_1/local">
+
+   <wsdl:import namespace="http://www.csapi.org/wsdl/parlayx/common/v2_0/faults" location="parlayx_common_faults_2_0.wsdl"/>
+
+   <wsdl:types>
+      <xsd:schema elementFormDefault="qualified" xmlns:xsd="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.csapi.org/schema/parlayx/payment/amount_charging/v2_1/local">
+         <xsd:import namespace="http://www.csapi.org/schema/parlayx/common/v2_1" schemaLocation="../xsd/parlayx_common_types_2_1.xsd"/>
+
+         <xsd:element name="chargeAmount" type="parlayx_charge_amount_local_xsd:chargeAmount"/>
+         <xsd:complexType name="chargeAmount">
+            <xsd:sequence>
+               <xsd:element name="endUserIdentifier" type="xsd:anyURI" minOccurs="1" maxOccurs="unbounded"/>
+               <xsd:element name="charge" type="parlayx_common_xsd:ChargingInformation" minOccurs="0" maxOccurs="1"/>
+               <xsd:element name="referenceCode" type="xsd:string" minOccurs="0" maxOccurs="1"/>
+            </xsd:sequence>
+         </xsd:complexType>
+
+         <xsd:element name="chargeAmountResponse" type="parlayx_charge_amount_local_xsd:chargeAmountResponse"/>
+         <xsd:complexType name="chargeAmountResponse">
+            <xsd:sequence>
+               <xsd:element name="result" type="xsd:string"/>
+            </xsd:sequence>
+         </xsd:complexType>
+      </xsd:schema>
+   </wsdl:types>
+
+   <wsdl:message name="Payment_chargeAmount">
+      <wsdl:part name="parameters" element="parlayx_charge_amount_local_xsd:chargeAmount"/>
+   </wsdl:message>
+
+   <wsdl:message name="Payment_chargeAmountResponse">
+      <wsdl:part name="result" element="parlayx_charge_amount_local_xsd:chargeAmountResponse"/>
+   </wsdl:message>
+
+   <wsdl:portType name="chargeAmount">
+      <wsdl:operation name="chargeAmount">
+         <wsdl:input message="parlayx_charge_amount:Payment_chargeAmount"/>
+         <wsdl:output message="parlayx_charge_amount:Payment_chargeAmountResponse"/>
+         <wsdl:fault name="ServiceException" message="parlayx_common_faults:ServiceException"/>
+         <wsdl:fault name="PolicyException" message="parlayx_common_faults:PolicyException"/>
+      </wsdl:operation>
+   </wsdl:portType>
+</wsdl:definitions>

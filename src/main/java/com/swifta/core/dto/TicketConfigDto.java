@@ -1,17 +1,12 @@
 package com.swifta.core.dto;
 
-import com.swifta.core.models.Event;
-import com.swifta.core.models.TicketConfig;
-import jakarta.persistence.*;
+import com.swifta.core.models.TicketBouquet;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import lombok.experimental.SuperBuilder;
-import org.hibernate.annotations.CreationTimestamp;
-import org.hibernate.annotations.UpdateTimestamp;
-import org.springframework.format.annotation.DateTimeFormat;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Getter
@@ -26,7 +21,7 @@ public class TicketConfigDto {
 
     private String ticketConfigId;
 
-    private double amount;
+    private BigDecimal amount;
 
     private int status;
 
@@ -34,26 +29,26 @@ public class TicketConfigDto {
 
     private LocalDateTime updatedAt;
 
-    public TicketConfigDto(TicketConfig ticketConfig) {
-        this.id = ticketConfig.getId();
-        this.ticketConfigId = ticketConfig.getTicketConfigId();
-        this.status = ticketConfig.getStatus();
-        this.name = ticketConfig.getName();
-        this.createdAt = ticketConfig.getCreatedAt();
-        this.updatedAt = ticketConfig.getUpdatedAt();
-        this.amount = ticketConfig.getAmount();
+    public TicketConfigDto(TicketBouquet ticketBouquet) {
+        this.id = ticketBouquet.getId();
+        this.ticketConfigId = ticketBouquet.getTicketBouquetId();
+        this.status = ticketBouquet.getStatus();
+        this.name = ticketBouquet.getName();
+        this.createdAt = ticketBouquet.getCreatedAt();
+        this.updatedAt = ticketBouquet.getUpdatedAt();
+        this.amount = ticketBouquet.getAmount();
     }
 
-    public static TicketConfig toTicketConfig(TicketConfigDto ticketConfigDto) {
-        TicketConfig ticketConfig = new TicketConfig();
-        ticketConfig.setId(ticketConfigDto.getId());
-        ticketConfig.setTicketConfigId(ticketConfigDto.getTicketConfigId());
-        ticketConfig.setStatus(ticketConfigDto.getStatus());
-        ticketConfig.setAmount(ticketConfigDto.getAmount());
-        ticketConfig.setName(ticketConfigDto.getName());
-        ticketConfig.setCreatedAt(ticketConfigDto.getCreatedAt());
-        ticketConfig.setUpdatedAt(ticketConfigDto.getUpdatedAt());
+    public static TicketBouquet toTicketConfig(TicketConfigDto ticketConfigDto) {
+        TicketBouquet ticketBouquet = new TicketBouquet();
+        ticketBouquet.setId(ticketConfigDto.getId());
+        ticketBouquet.setTicketBouquetId(ticketConfigDto.getTicketConfigId());
+        ticketBouquet.setStatus(ticketConfigDto.getStatus());
+        ticketBouquet.setAmount(ticketConfigDto.getAmount());
+        ticketBouquet.setName(ticketConfigDto.getName());
+        ticketBouquet.setCreatedAt(ticketConfigDto.getCreatedAt());
+        ticketBouquet.setUpdatedAt(ticketConfigDto.getUpdatedAt());
 
-        return ticketConfig;
+        return ticketBouquet;
     }
 }

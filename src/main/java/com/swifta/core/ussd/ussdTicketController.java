@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @AllArgsConstructor
 @RequestMapping(path = "/emplayIt", produces = MediaType.APPLICATION_JSON_VALUE)
-public class ussdTicketController {
+public class UssdTicketController {
 
     @Autowired
     private UssdTicketService ticketService;
@@ -22,6 +22,7 @@ public class ussdTicketController {
     public ResponseEntity<Boolean> validateTicket( @RequestBody String phoneNumber,
                                                @RequestBody String numberOfTicket) {
         boolean response = ticketService.validateTicket(phoneNumber, numberOfTicket);
+ master
         return new ResponseEntity<>(response,HttpStatus.OK);
     }
     @GetMapping("/refund-refund")
@@ -31,4 +32,9 @@ public class ussdTicketController {
         return new ResponseEntity<>(response,HttpStatus.OK);
     }
 
+
+        return new ResponseEntity<>(response,HttpStatus.OK);
+    }
+
+ refund-ticket
 }
