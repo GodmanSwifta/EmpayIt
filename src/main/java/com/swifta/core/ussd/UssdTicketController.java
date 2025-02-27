@@ -22,7 +22,6 @@ public class UssdTicketController {
     public ResponseEntity<Boolean> validateTicket( @RequestBody String phoneNumber,
                                                @RequestBody String numberOfTicket) {
         boolean response = ticketService.validateTicket(phoneNumber, numberOfTicket);
- master
         return new ResponseEntity<>(response,HttpStatus.OK);
     }
     @GetMapping("/refund-ticket")
@@ -32,9 +31,4 @@ public class UssdTicketController {
         return new ResponseEntity<>(response,HttpStatus.OK);
     }
 
-
-        return new ResponseEntity<>(response,HttpStatus.OK);
-    }
-
- refund-ticket
 }

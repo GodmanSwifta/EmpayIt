@@ -13,12 +13,11 @@ public class UssdTicketServiceImpl implements UssdTicketService{
 
         return false;
     }
- master
+
 
     @Override
     public Void processRefund(String phoneNumber, String numberOfTicket) {
         return null;
     }
- refund-ticket
 }
 
