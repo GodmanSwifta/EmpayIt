@@ -16,16 +16,20 @@ import org.springframework.web.bind.annotation.*;
 public class ussdTicketController {
 
     @Autowired
-    private UssdTicketService TicketService;
-
+    private UssdTicketService ticketService;
 
     @PostMapping("/validate-ticket")
     public ResponseEntity<Boolean> validateTicket( @RequestBody String phoneNumber,
                                                @RequestBody String numberOfTicket) {
-        boolean response = TicketService.validateTicket(phoneNumber, numberOfTicket);
+        boolean response = ticketService.validateTicket(phoneNumber, numberOfTicket);
         return new ResponseEntity<>(response,HttpStatus.OK);
     }
-
+    @GetMapping("/refund-refund")
+    public ResponseEntity<Void> refundTicket(@RequestParam String phoneNumber,
+                                             @RequestParam String numberOfTicket) {
+        Void response = ticketService.processRefund(phoneNumber, numberOfTicket);
+        return new ResponseEntity<>(response,HttpStatus.OK);
+    }
 
 
 }
