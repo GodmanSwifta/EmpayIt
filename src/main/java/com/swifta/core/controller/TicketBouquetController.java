@@ -16,7 +16,7 @@ import java.util.List;
 @Slf4j
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("/v1/ticket-configs")
+@RequestMapping("/v1/ticket-bouquet")
 public class TicketBouquetController {
 
     private final TicketBouquetService ticketBouquetService;
