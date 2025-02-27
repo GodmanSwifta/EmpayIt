@@ -52,11 +52,9 @@ public class TicketDto {
         this.ticketId = ticket.getTicketId();
         this.status = ticket.getStatus();
         this.name = ticket.getName();
-        this.amount = ticket.getAmount();
 
         this.createdBy = ticket.getCreatedBy();
 
-        this.transaction = ticket.getTransaction();
 //        this.customer = ticket.getCustomer();
 //        this.merchant = ticket.getMerchant();
 //        this.event = ticket.getEvent();
@@ -73,7 +71,6 @@ public class TicketDto {
         ticket.setId(ticketDto.getId());
         ticket.setTicketId(ticketDto.getTicketId());
         ticket.setStatus(ticketDto.getStatus());
-        ticket.setAmount(ticketDto.getAmount());
         ticket.setName(ticketDto.getName());
         ticket.setCreatedBy(ticketDto.getCreatedBy());
 

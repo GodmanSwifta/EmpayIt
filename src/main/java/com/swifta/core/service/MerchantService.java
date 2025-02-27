@@ -12,5 +12,7 @@ public interface MerchantService {
     List<MerchantDto> findAll();
     MerchantDto findByMerchantId(String merchantId);
 
+    Merchant getByMerchantId(String merchantId);
+
     MerchantDto update(String id, MerchantDto merchantDto);
 }

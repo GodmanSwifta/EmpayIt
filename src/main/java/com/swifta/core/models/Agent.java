@@ -13,9 +13,9 @@ import org.springframework.format.annotation.DateTimeFormat;
 import java.sql.Timestamp;
 import java.time.LocalDateTime;
 
-@Getter
+@SuperBuilder
 @Setter
-//@SuperBuilder
+@Getter
 @Entity
 @Table(name = "agents")
 @AllArgsConstructor
