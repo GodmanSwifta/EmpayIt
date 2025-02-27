@@ -3,8 +3,7 @@ package com.swifta.core.controller;
 import com.swifta.core.constant.ResponseStatusCode;
 import com.swifta.core.dto.TicketConfigDto;
 import com.swifta.core.responses.AppSuccessResponse;
-import com.swifta.core.service.EventService;
-import com.swifta.core.service.TicketConfigService;
+import com.swifta.core.service.TicketBouquetService;
 import com.swifta.core.service.UtilityService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -18,14 +17,14 @@ import java.util.List;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/v1/ticket-configs")
-public class TicketConfigController {
+public class TicketBouquetController {
 
-    private static TicketConfigService ticketConfigService;
+    private final TicketBouquetService ticketBouquetService;
 
     @PostMapping("")
     public ResponseEntity<?> create(TicketConfigDto ticketConfigDto) {
 
-        ticketConfigDto = ticketConfigService.save(ticketConfigDto);
+        ticketConfigDto = ticketBouquetService.save(ticketConfigDto);
         AppSuccessResponse<TicketConfigDto> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
                 ResponseStatusCode.OK, "Successful", ticketConfigDto);
         return new ResponseEntity<>(successResponse, HttpStatus.OK);
@@ -33,7 +32,7 @@ public class TicketConfigController {
 
     @PutMapping("/{ticketConfigId}")
     public ResponseEntity<?> update(@PathVariable String ticketConfigId, TicketConfigDto ticketConfigDto) {
-        ticketConfigDto = ticketConfigService.update(ticketConfigId, ticketConfigDto);
+        ticketConfigDto = ticketBouquetService.update(ticketConfigId, ticketConfigDto);
         AppSuccessResponse<TicketConfigDto> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
                 ResponseStatusCode.OK, "Successful", ticketConfigDto);
         return new ResponseEntity<>(successResponse, HttpStatus.OK);
@@ -41,7 +40,7 @@ public class TicketConfigController {
 
     @GetMapping("/{ticketConfigId}")
     public ResponseEntity<?> readById(@PathVariable String ticketConfigId) {
-        TicketConfigDto ticketConfigDto = ticketConfigService.findByTicketConfigId(ticketConfigId);
+        TicketConfigDto ticketConfigDto = ticketBouquetService.findByTicketConfigId(ticketConfigId);
         AppSuccessResponse<TicketConfigDto> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
                 ResponseStatusCode.OK, "Successful", ticketConfigDto);
         return new ResponseEntity<>(successResponse, HttpStatus.OK);
@@ -49,7 +48,7 @@ public class TicketConfigController {
 
     @GetMapping("")
     public ResponseEntity<?> readAll() {
-        List<TicketConfigDto> ticketConfigDtoList = ticketConfigService.findAll();
+        List<TicketConfigDto> ticketConfigDtoList = ticketBouquetService.findAll();
         AppSuccessResponse<List<TicketConfigDto>> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
                 ResponseStatusCode.OK, "Successful", ticketConfigDtoList);
         return new ResponseEntity<>(successResponse, HttpStatus.OK);

@@ -15,4 +15,7 @@ public interface CustomerService{
     public CustomerDto update(String userId, CustomerDto customerDto);
 
     public CustomerDto findByUserId(String userId);
+    public Customer getByUserId(String userId);
+
+    Customer saveDummyCustomer(String msisdn, String merchantId);
 }

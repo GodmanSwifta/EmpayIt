@@ -49,7 +49,7 @@ public class MerchantUser implements SharedUserDetails {
     private AuthUser authUser;
 
     @ManyToOne
-    @JoinColumn(name = "merchantc_id")
+    @JoinColumn(name = "merchant_id")
     private Merchant merchant;
 
     @ManyToOne

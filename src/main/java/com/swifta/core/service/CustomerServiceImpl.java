@@ -3,25 +3,27 @@ package com.swifta.core.service;
 import com.swifta.core.dto.CustomerDto;
 import com.swifta.core.dto.CustomerMerchantDto;
 import com.swifta.core.dto.MerchantDto;
-import com.swifta.core.errors.ResourceNotFoundException;
+import com.swifta.core.helper.IdConfig;
 import com.swifta.core.models.Customer;
 import com.swifta.core.models.CustomerMerchant;
 import com.swifta.core.repository.ClientRepository;
+import com.swifta.core.repository.CustomerMerchantRepository;
 import com.swifta.core.repository.CustomerRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
 @AllArgsConstructor
 @Service
-public class CustomerServiceImpl extends ClientServiceImpl<CustomerDto, Customer> implements CustomerService{
+public class CustomerServiceImpl extends ClientServiceImpl<CustomerDto, Customer> implements CustomerService {
     private final CustomerRepository customerRepository;
     private final CustomerMerchantService customerMerchantService;
     private final MerchantService merchantService;
+    private final CustomerMerchantRepository customerMerchantRepository;
 
     @Override
     public CustomerDto save(CustomerDto customerDto) {
 
+        //TODO: Azeez, check that customer exists before saving
         MerchantDto merchantDto = merchantService.findByMerchantId(customerDto.getMerchantId());
 
         customerDto = super.save(customerDto);
@@ -34,6 +36,22 @@ public class CustomerServiceImpl extends ClientServiceImpl<CustomerDto, Customer
 
     }
 
+    @Override
+    public Customer saveDummyCustomer(String msisdn, String merchantId) {
+        var customerMerchant = customerMerchantRepository.findCustomerMerchant(msisdn, merchantId);
+        if (customerMerchant.isPresent()) {
+            return customerMerchant.get().getCustomer();
+        }
+        var customer = customerRepository.findByPhone(msisdn).orElse(Customer.builder()
+                .userId(IdConfig.generateCustomerId())
+                .phone(msisdn)
+                .build());
+
+        return customerMerchantRepository.save(CustomerMerchant.builder()
+                .customer(customer)
+                .merchant(merchantService.getByMerchantId(merchantId))
+                .build()).getCustomer();
+    }
 
 
     public ClientRepository getRepository() {
