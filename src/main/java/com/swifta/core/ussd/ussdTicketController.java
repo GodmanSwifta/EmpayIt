@@ -24,7 +24,7 @@ public class ussdTicketController {
         boolean response = ticketService.validateTicket(phoneNumber, numberOfTicket);
         return new ResponseEntity<>(response,HttpStatus.OK);
     }
-    @GetMapping("/refund-refund")
+    @GetMapping("/refund-ticket")
     public ResponseEntity<Void> refundTicket(@RequestParam String phoneNumber,
                                              @RequestParam String numberOfTicket) {
         Void response = ticketService.processRefund(phoneNumber, numberOfTicket);
