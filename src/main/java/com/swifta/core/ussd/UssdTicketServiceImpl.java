@@ -7,13 +7,11 @@ import org.springframework.web.client.RestOperations;
 @Service
 public class UssdTicketServiceImpl implements UssdTicketService{
 
-
     @Override
     public boolean validateTicket(String phoneNumber, String numberOfTicket) {
         // Add your ticket validation logic here,
 
         return false;
     }
-
 }
 
