@@ -11,8 +11,8 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
-@RequiredArgsConstructor
 @Service
+@RequiredArgsConstructor
 public class TicketBouquetServiceImpl implements TicketBouquetService {
 
     private final TicketBouquetRepository bouquetRepository;
@@ -36,7 +36,7 @@ public class TicketBouquetServiceImpl implements TicketBouquetService {
 
     @Override
     public TicketBouquet getTicketConfig(String ticketConfigId) {
-        return bouquetRepository.findByTicketConfigId(ticketConfigId)
+        return bouquetRepository.findByTicketBouquetId(ticketConfigId)
                 .orElseThrow(() -> new ResourceNotFoundException("TicketConfig", "ticketConfigId", ticketConfigId));
     }
 
