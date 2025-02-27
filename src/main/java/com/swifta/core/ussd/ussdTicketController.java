@@ -31,5 +31,4 @@ public class ussdTicketController {
         return new ResponseEntity<>(response,HttpStatus.OK);
     }
 
-
 }
