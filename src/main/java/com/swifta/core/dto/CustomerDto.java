@@ -1,19 +1,18 @@
 package com.swifta.core.dto;
 
-import com.swifta.core.models.Client;
 import com.swifta.core.models.Customer;
-import jakarta.persistence.*;
-import lombok.*;
-import org.hibernate.annotations.CreationTimestamp;
-import org.hibernate.annotations.UpdateTimestamp;
-import org.springframework.format.annotation.DateTimeFormat;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.experimental.SuperBuilder;
 
-import java.sql.Timestamp;
-import java.time.LocalDateTime;
-
-@Data
+@SuperBuilder
+@Setter
+@Getter
 @NoArgsConstructor
-public class CustomerDto extends ClientDto{
+@AllArgsConstructor
+public class CustomerDto extends ClientDto {
 
     private String merchantId;
 
@@ -23,7 +22,7 @@ public class CustomerDto extends ClientDto{
     }
 
 
-    public Customer toCustomer (CustomerDto customerDto) {
+    public Customer toCustomer(CustomerDto customerDto) {
         Customer customer = (Customer) super.toClient(customerDto);
         return customer;
     }

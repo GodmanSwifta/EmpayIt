@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema targetNamespace="http://mtn.com/data/common" elementFormDefault="qualified" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://mtn.com/data/common">
+
+	<xsd:element name="CommonInfromation" type="tns:CommonInfromationType">
+		<xsd:annotation>
+			<xsd:documentation>Holds the Common field details</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<xsd:complexType name="CommonInfromationType">
+		<xsd:sequence>
+			<xsd:element name="TransactionId">
+				<xsd:annotation>
+					<xsd:documentation>
+						Holds unique identifier to track the
+						transaction. For eg. Transaction Id.
+					</xsd:documentation>
+				</xsd:annotation>
+				<xsd:simpleType>
+					<xsd:restriction base="xsd:string">
+						<xsd:minLength value="1"/>
+						<xsd:whiteSpace value="collapse"/>
+					</xsd:restriction>
+				</xsd:simpleType>
+			</xsd:element>
+			<xsd:element name="OrderDateTime" type="xsd:dateTime" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>
+						Holds the TimeStamp. Supported Format is
+						“YYYY-MM-DDThh:mm:ss.SSSZ”.
+					</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="OpCoID" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>
+						Holds the code of the OperatingCountry. Valid
+						value is "ZM" for Zambia, "UG" for Uganda, "RW"
+						for Rwanda and "SZ" for Swaziland.
+					</xsd:documentation>
+				</xsd:annotation>
+				<xsd:simpleType>
+					<xsd:restriction base="xsd:string">
+						<xsd:enumeration value="UG"/>
+						<xsd:enumeration value="ZM"/>
+						<xsd:enumeration value="NG"/>
+						<xsd:enumeration value="SW"/>
+						<xsd:enumeration value="RW"/>
+						<xsd:enumeration value="GH"/>
+					</xsd:restriction>
+				</xsd:simpleType>
+			</xsd:element>
+			<xsd:element name="SenderID" type="xsd:string" minOccurs="1">
+				<xsd:annotation>
+					<xsd:documentation>
+						Holds the sender Id of the application giving
+						the request/response.
+					</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="MSISDN" type="xsd:string"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:element name="StatusMessage" type="tns:StatusMessageType"/>
+
+
+	<xsd:complexType name="StatusMessageType">
+		<xsd:sequence>
+			<xsd:element name="StatusCode" type="xsd:string" minOccurs="1" maxOccurs="1"/>
+
+
+			<xsd:element name="StatusInfo" type="xsd:string" minOccurs="1" maxOccurs="1"/>
+			<xsd:element name="AditionalStatus" type="tns:AditionalStatusType"/>
+		</xsd:sequence>
+	</xsd:complexType>
+
+	<xsd:complexType name="AditionalStatusType">
+		<xsd:sequence>
+			<xsd:element name="StatusCode" type="xsd:string"/>
+			<xsd:element name="StatusInfo" type="xsd:string"/>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

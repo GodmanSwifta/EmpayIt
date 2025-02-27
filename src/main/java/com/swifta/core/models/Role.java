@@ -27,6 +27,7 @@ public class Role {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
     private String name;
+    private String roleId;
 
     @ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(name = "role_permissions",

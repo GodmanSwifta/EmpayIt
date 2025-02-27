@@ -9,9 +9,7 @@ import com.swifta.core.models.Client;
 import com.swifta.core.models.Customer;
 import com.swifta.core.repository.ClientRepository;
 import lombok.SneakyThrows;
-import org.modelmapper.ModelMapper;
 
-import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -22,7 +20,7 @@ public abstract class ClientServiceImpl<T extends ClientDto, E extends Client> i
     private Type dtoType;
     private Type etyType;
 
-    protected ClientServiceImpl(){
+    protected ClientServiceImpl() {
         Type superClass = getClass().getGenericSuperclass();
         this.dtoType = ((ParameterizedType) superClass).getActualTypeArguments()[0];
         this.etyType = ((ParameterizedType) superClass).getActualTypeArguments()[1];
@@ -53,6 +51,12 @@ public abstract class ClientServiceImpl<T extends ClientDto, E extends Client> i
 
     @SneakyThrows
     @Override
+    public E getByUserId(String userId) {
+        return (E) clientRepository.findByUserId(userId).orElseThrow(() -> new ResourceNotFoundException(dtoType.getTypeName(), "userId", userId));
+    }
+
+    @SneakyThrows
+    @Override
     public T findByPhone(String phone) {
         E e = (E) clientRepository.findByPhone(phone).orElseThrow(() -> new ResourceNotFoundException(dtoType.getTypeName(), "phone", phone));
         return (T) toDto(dtoType, e);
@@ -60,7 +64,7 @@ public abstract class ClientServiceImpl<T extends ClientDto, E extends Client> i
 
     @Override
     public List<T> findAll() {
-        List<E> eList =  clientRepository.findAll();
+        List<E> eList = clientRepository.findAll();
         List<T> tList = new ArrayList<>();
         eList.stream().forEach(x -> {
             tList.add((T) toDto(dtoType, x));
@@ -81,15 +85,15 @@ public abstract class ClientServiceImpl<T extends ClientDto, E extends Client> i
     }
 
     private ClientDto toDto(Type type, E e) {
-        if(type == CustomerDto.class) {
+        if (type == CustomerDto.class) {
             return new CustomerDto((Customer) e);
         } else {
-            return new AgentDto((Agent)e);
+            return new AgentDto((Agent) e);
         }
     }
 
     private Client toEntity(Type type, T t) {
-        if(type == Customer.class) {
+        if (type == Customer.class) {
             return new CustomerDto().toCustomer((CustomerDto) t);
         } else {
             return new AgentDto().toAgent((AgentDto) t);
