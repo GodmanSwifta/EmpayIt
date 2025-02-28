@@ -1,4 +1,4 @@
-package com.swifta.core.dto;
+package com.swifta.core.dto.request;
 
 import com.swifta.core.models.Customer;
 import lombok.AllArgsConstructor;
@@ -6,7 +6,7 @@ import lombok.Data;
 
 @Data
 @AllArgsConstructor
-public class CreateCustomerDto {
+public class CreateCustomerRequest {
     private long id;
     private String phone;
     private String userId;
@@ -15,7 +15,7 @@ public class CreateCustomerDto {
 
 
 
-    public CreateCustomerDto(Customer customer) {
+    public CreateCustomerRequest(Customer customer) {
         this.id = customer.getId();
         this.phone = customer.getPhone();
         this.firstName = customer.getFirstName();

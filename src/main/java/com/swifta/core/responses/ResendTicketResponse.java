@@ -1,0 +1,23 @@
+package com.swifta.core.responses;
+
+
+import com.swifta.core.models.Event;
+import com.swifta.core.models.Ticket;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+
+@Data
+@AllArgsConstructor
+public class ResendTicketResponse {
+    private long id;
+    private String ticketId;
+    private String name;
+    private Event eventName;
+
+    public ResendTicketResponse(Ticket ticket) {
+        this.id= ticket.getId();
+        this.ticketId=ticket.getTicketId();
+        this.name=ticket.getName();
+        this.eventName=ticket.getEvent();
+    }
+}

@@ -1,12 +1,12 @@
 package com.swifta.core.ussd;
 
-import com.swifta.core.dto.CreateCustomerDto;
-import com.swifta.core.dto.CustomerResponseDto;
+import com.swifta.core.dto.TicketDto;
+import com.swifta.core.dto.request.CreateCustomerRequest;
 import com.swifta.core.models.Customer;
 import com.swifta.core.repository.CustomerRepository;
+import com.swifta.core.responses.CustomerResponse;
+import com.swifta.core.responses.ResendTicketResponse;
 import org.springframework.stereotype.Service;
-
-import java.util.Optional;
 
 @Service
 public class EmpayItServiceImpl implements EmpayItService {
@@ -19,26 +19,23 @@ public class EmpayItServiceImpl implements EmpayItService {
 
 
     @Override
-    public CustomerResponseDto validateCustomer(String phone, String dob) {
+    public CustomerResponse validateCustomer(String phone, String dob) {
         Customer customer = customerRespository.findByPhone(phone)
                 .orElseThrow(() -> new RuntimeException("customer not found"));
 
-        return new CustomerResponseDto(customer);
+        return new CustomerResponse(customer);
     }
 
     @Override
-    public CustomerResponseDto createCustomer(CreateCustomerDto createCustomer) {
+    public CustomerResponse createCustomer(CreateCustomerRequest createCustomer) {
         return null;
     }
 
 
-    @Override
-    public Customer phoneNumberValidation(String Phone) {
-        return null;
-    }
+
 
     @Override
-    public Customer confirmResend(String phone) {
+    public ResendTicketResponse confirmResend(TicketDto ticket) {
         return null;
     }
 
