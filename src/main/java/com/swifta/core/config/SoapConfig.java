@@ -24,26 +24,6 @@ public class SoapConfig {
         return marshaller;
     }
 
-    @Qualifier("Lending")
-    @Bean
-    public Jaxb2Marshaller marshallerLending() {
-        Jaxb2Marshaller marshaller = new Jaxb2Marshaller();
-        // this is the package name specified in the <generatePackage> specified in
-        // pom.xml
-        marshaller.setContextPath("com.swifta.core.lendscore");
-        return marshaller;
-    }
-
-    @Qualifier("LendingWallet")
-    @Bean
-    public Jaxb2Marshaller marshallerLendingWallet() {
-        Jaxb2Marshaller marshaller = new Jaxb2Marshaller();
-        // this is the package name specified in the <generatePackage> specified in
-        // pom.xml
-        marshaller.setContextPath("com.swifta.core.mtnwallet");
-        return marshaller;
-    }
-
     @Bean
     public SimRegClient simRegClient(@Qualifier("SimReg") Jaxb2Marshaller marshaller) {
         SimRegClient client = new SimRegClient(simRegUrl);
