@@ -18,5 +18,20 @@ public class UssdTicketServiceImpl implements UssdTicketService{
     public Void processRefund(String phoneNumber, String numberOfTicket) {
         return null;
     }
+
+    @Override
+    public Void ValidateAgentTicketInfo(String numberOfTickets) {
+        return null;
+    }
+
+    @Override
+    public Void ticketDetail(String numberOfTicket) {
+        return null;
+    }
+
+    @Override
+    public Void validatePin(String momoPin) {
+        return null;
+    }
 }
 

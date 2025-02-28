@@ -30,5 +30,23 @@ public class UssdTicketController {
         Void response = ticketService.processRefund(phoneNumber, numberOfTicket);
         return new ResponseEntity<>(response,HttpStatus.OK);
     }
+    @PostMapping("/tickets-validity")
+    public ResponseEntity<Void> checkNumOfTicketValidity(@RequestBody String numberOfTickets) {
+        Void response = ticketService.ValidateAgentTicketInfo(numberOfTickets);
+        return new ResponseEntity<>(response,HttpStatus.OK);
+
+    }
+
+    @GetMapping("/ticket-details")
+    public ResponseEntity<Void> ticketDetails(@RequestParam String numberOfTicket){
+        Void detailResponse = ticketService.ticketDetail(numberOfTicket);
+        return new ResponseEntity<>(detailResponse,HttpStatus.OK);
+    }
+
+    @PostMapping("/verify-pin")
+    public ResponseEntity<Void>verifyPin(@RequestBody String momoPin){
+        Void setPinResponse = ticketService.validatePin(momoPin);
+        return new ResponseEntity<>(setPinResponse,HttpStatus.OK);
+    }
 
 }
