@@ -1,20 +1,15 @@
 package com.swifta.core.ussd;
 
 
-import com.swifta.core.dto.Phone;
 import com.swifta.core.dto.TicketDto;
 import com.swifta.core.dto.request.CreateCustomerRequest;
-import com.swifta.core.models.Customer;
 import com.swifta.core.responses.CustomerResponse;
 import com.swifta.core.responses.ResendTicketResponse;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @Slf4j
 @RestController
@@ -25,7 +20,7 @@ public class EmpayItController {
     private final EmpayItService empayitService;
 
     @PostMapping("/customer-validity")
-    public ResponseEntity<CustomerResponse> checkCustomerValidity(@RequestBody Phone phoneNumber){
+    public ResponseEntity<CustomerResponse> checkCustomerValidity(@RequestParam String phoneNumber){
         CustomerResponse customerValidate= empayitService.validateCustomer(phoneNumber);
         return ResponseEntity.ok(customerValidate);
 

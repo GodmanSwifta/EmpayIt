@@ -19,7 +19,7 @@ public class EmpayItServiceImpl implements EmpayItService {
 
 
     @Override
-    public CustomerResponse validateCustomer(String phone, String dob) {
+    public CustomerResponse validateCustomer(String phone) {
         Customer customer = customerRespository.findByPhone(phone)
                 .orElseThrow(() -> new RuntimeException("customer not found"));
 
