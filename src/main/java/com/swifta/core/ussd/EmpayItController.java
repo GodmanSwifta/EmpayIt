@@ -1,6 +1,7 @@
 package com.swifta.core.ussd;
 
 
+import com.swifta.core.dto.Phone;
 import com.swifta.core.dto.TicketDto;
 import com.swifta.core.dto.request.CreateCustomerRequest;
 import com.swifta.core.models.Customer;
@@ -24,8 +25,8 @@ public class EmpayItController {
     private final EmpayItService empayitService;
 
     @PostMapping("/customer-validity")
-    public ResponseEntity<CustomerResponse> checkCustomerValidity(@RequestBody String PhoneNumber, String dob){
-        CustomerResponse customerValidate= empayitService.validateCustomer(PhoneNumber, dob);
+    public ResponseEntity<CustomerResponse> checkCustomerValidity(@RequestBody Phone phoneNumber){
+        CustomerResponse customerValidate= empayitService.validateCustomer(phoneNumber);
         return ResponseEntity.ok(customerValidate);
 
     }

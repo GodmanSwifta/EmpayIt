@@ -1,5 +1,6 @@
 package com.swifta.core.ussd;
 
+import com.swifta.core.dto.Phone;
 import com.swifta.core.dto.TicketDto;
 import com.swifta.core.dto.request.CreateCustomerRequest;
 import com.swifta.core.models.Customer;
@@ -10,7 +11,7 @@ import org.springframework.stereotype.Service;
 
 @Service
 public interface EmpayItService {
-    CustomerResponse validateCustomer(String phone, String dob);
+    CustomerResponse validateCustomer(Phone phoneNumber);
     CustomerResponse createCustomer(CreateCustomerRequest createCustomer);
     ResendTicketResponse confirmResend(TicketDto ticket);
 
