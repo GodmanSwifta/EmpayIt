@@ -17,13 +17,9 @@ import java.util.List;
 public class EmpayItServiceImpl implements EmpayItService {
 
     private final CustomerRepository customerRespository;
-    private final EventRepository eventRepository;
-    private final TicketBouquetRepository bouquetRepository;
 
-    public EmpayItServiceImpl(CustomerRepository customerRespository, EventRepository eventRepository, TicketBouquetRepository bouquetRepository) {
+    public EmpayItServiceImpl(CustomerRepository customerRespository) {
         this.customerRespository = customerRespository;
-        this.eventRepository = eventRepository;
-        this.bouquetRepository = bouquetRepository;
     }
 
 
@@ -60,15 +56,11 @@ public class EmpayItServiceImpl implements EmpayItService {
 
     @Override
     public List<EventResponse> getEventsByType(String eventType) {
-        Event event = eventRepository.findByEventId(eventType)
-                .orElseThrow(()-> new RuntimeException("eventType not found"));
-        return (List<EventResponse>)new  EventResponse(event);
+        return null;
     }
     @Override
     public List<TicketBouquetResponse> getTicketBouquetsByEventId(String eventId) {
-        TicketBouquet ticketBouquet = bouquetRepository.findByTicketBouquetId(eventId)
-                .orElseThrow(()-> new RuntimeException("eventId not found"));
-        return (List<TicketBouquetResponse>) new TicketBouquetResponse(ticketBouquet);
+        return null;
     }
 
 }

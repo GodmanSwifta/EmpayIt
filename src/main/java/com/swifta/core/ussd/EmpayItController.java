@@ -3,9 +3,7 @@ package com.swifta.core.ussd;
 
 import com.swifta.core.dto.TicketDto;
 import com.swifta.core.dto.request.CreateCustomerRequest;
-import com.swifta.core.models.Event;
 import com.swifta.core.responses.*;
-import com.swifta.core.models.TicketBouquet;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
