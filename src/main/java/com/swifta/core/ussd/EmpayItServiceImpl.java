@@ -4,11 +4,11 @@ import com.swifta.core.dto.TicketDto;
 import com.swifta.core.dto.request.CreateCustomerRequest;
 import com.swifta.core.models.Customer;
 import com.swifta.core.models.Event;
-import com.swifta.core.models.EventType;
+import com.swifta.core.repository.EventRepository;
+import com.swifta.core.repository.TicketBouquetRepository;
+import com.swifta.core.responses.*;
 import com.swifta.core.models.TicketBouquet;
 import com.swifta.core.repository.CustomerRepository;
-import com.swifta.core.responses.CustomerResponse;
-import com.swifta.core.responses.ResendTicketResponse;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -17,9 +17,13 @@ import java.util.List;
 public class EmpayItServiceImpl implements EmpayItService {
 
     private final CustomerRepository customerRespository;
+    private final EventRepository eventRepository;
+    private final TicketBouquetRepository bouquetRepository;
 
-    public EmpayItServiceImpl(CustomerRepository customerRespository) {
+    public EmpayItServiceImpl(CustomerRepository customerRespository, EventRepository eventRepository, TicketBouquetRepository bouquetRepository) {
         this.customerRespository = customerRespository;
+        this.eventRepository = eventRepository;
+        this.bouquetRepository = bouquetRepository;
     }
 
 
@@ -36,9 +40,6 @@ public class EmpayItServiceImpl implements EmpayItService {
         return null;
     }
 
-
-
-
     @Override
     public ResendTicketResponse confirmResend(TicketDto ticket) {
         return null;
@@ -50,23 +51,24 @@ public class EmpayItServiceImpl implements EmpayItService {
     }
 
     @Override
-    public Void processRefund(String phoneNumber, String numberOfTicket) {
+    public void processRefund(String phoneNumber, String numberOfTicket) {
+    }
+    @Override
+    public List<EventTypeResponse> getAllEventTypes() {
         return null;
     }
 
     @Override
-    public List<EventType> getAllEventTypes() {
-        return null;
+    public List<EventResponse> getEventsByType(String eventType) {
+        Event event = eventRepository.findByEventId(eventType)
+                .orElseThrow(()-> new RuntimeException("eventType not found"));
+        return (List<EventResponse>)new  EventResponse(event);
     }
-
     @Override
-    public List<Event> getEventsByType(String eventType) {
-        return null;
-    }
-
-    @Override
-    public List<TicketBouquet> getTicketBouquetsByEventId(Long eventId) {
-        return null;
+    public List<TicketBouquetResponse> getTicketBouquetsByEventId(String eventId) {
+        TicketBouquet ticketBouquet = bouquetRepository.findByTicketBouquetId(eventId)
+                .orElseThrow(()-> new RuntimeException("eventId not found"));
+        return (List<TicketBouquetResponse>) new TicketBouquetResponse(ticketBouquet);
     }
 
 }
