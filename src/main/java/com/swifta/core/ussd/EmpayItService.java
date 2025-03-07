@@ -3,10 +3,8 @@ package com.swifta.core.ussd;
 import com.swifta.core.dto.TicketDto;
 import com.swifta.core.dto.request.CreateCustomerRequest;
 import com.swifta.core.models.Event;
-import com.swifta.core.models.EventType;
+import com.swifta.core.responses.*;
 import com.swifta.core.models.TicketBouquet;
-import com.swifta.core.responses.CustomerResponse;
-import com.swifta.core.responses.ResendTicketResponse;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -19,12 +17,12 @@ public interface EmpayItService {
     ResendTicketResponse confirmResend(TicketDto ticket);
 
     boolean validateTicket(String phoneNumber, String numberOfTicket);
-    Void processRefund(String phoneNumber, String numberOfTicket);
+    void processRefund(String phoneNumber, String numberOfTicket);
 
-    List <EventType> getAllEventTypes();
+    List <EventResponse> getAllEventTypes();
 
-    List<Event> getEventsByType(String eventType);
+    List<EventTypeResponse> getEventsByType(String eventType);
 
-    List<TicketBouquet> getTicketBouquetsByEventId(Long eventId);
+    List<TicketBouquetResponse> getTicketBouquetsByEventId(Long eventId);
 
 }

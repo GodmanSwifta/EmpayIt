@@ -4,11 +4,9 @@ import com.swifta.core.dto.TicketDto;
 import com.swifta.core.dto.request.CreateCustomerRequest;
 import com.swifta.core.models.Customer;
 import com.swifta.core.models.Event;
-import com.swifta.core.models.EventType;
+import com.swifta.core.responses.*;
 import com.swifta.core.models.TicketBouquet;
 import com.swifta.core.repository.CustomerRepository;
-import com.swifta.core.responses.CustomerResponse;
-import com.swifta.core.responses.ResendTicketResponse;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -50,22 +48,21 @@ public class EmpayItServiceImpl implements EmpayItService {
     }
 
     @Override
-    public Void processRefund(String phoneNumber, String numberOfTicket) {
+    public void processRefund(String phoneNumber, String numberOfTicket) {
+    }
+
+    @Override
+    public List<EventResponse> getAllEventTypes() {
         return null;
     }
 
     @Override
-    public List<EventType> getAllEventTypes() {
+    public List<EventTypeResponse> getEventsByType(String eventType) {
         return null;
     }
 
     @Override
-    public List<Event> getEventsByType(String eventType) {
-        return null;
-    }
-
-    @Override
-    public List<TicketBouquet> getTicketBouquetsByEventId(Long eventId) {
+    public List<TicketBouquetResponse> getTicketBouquetsByEventId(Long eventId) {
         return null;
     }
 

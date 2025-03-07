@@ -4,10 +4,8 @@ package com.swifta.core.ussd;
 import com.swifta.core.dto.TicketDto;
 import com.swifta.core.dto.request.CreateCustomerRequest;
 import com.swifta.core.models.Event;
-import com.swifta.core.models.EventType;
+import com.swifta.core.responses.*;
 import com.swifta.core.models.TicketBouquet;
-import com.swifta.core.responses.CustomerResponse;
-import com.swifta.core.responses.ResendTicketResponse;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
@@ -57,25 +55,25 @@ public class EmpayItController {
     @GetMapping("/refund-ticket")
     public ResponseEntity<Void> refundTicket(@RequestParam String phoneNumber,
                                              @RequestParam String numberOfTicket) {
-        Void response = empayitService.processRefund(phoneNumber, numberOfTicket);
-        return new ResponseEntity<>(response,HttpStatus.OK);
+          empayitService.processRefund(phoneNumber, numberOfTicket);
+        return ResponseEntity.noContent().build();
     }
 
-   @GetMapping("/event-types")
-    public ResponseEntity<List<EventType>> listEventTypes(){
-        List<EventType> eventTypes = empayitService.getAllEventTypes();
+    @GetMapping("/event-types")
+    public ResponseEntity<List<EventResponse>> listEventTypes(){
+        List<EventResponse> eventTypes = empayitService.getAllEventTypes();
         return ResponseEntity.ok(eventTypes);
    }
 
    @GetMapping("/events/{type}")
-    public ResponseEntity<List<Event>>listEventsByType(@PathVariable String eventType){
-        List<Event> events = empayitService.getEventsByType(eventType);
+    public ResponseEntity<List<EventTypeResponse>>listEventsByType(@PathVariable String eventType){
+        List<EventTypeResponse> events = empayitService.getEventsByType(eventType);
         return ResponseEntity.ok(events);
    }
 
    @GetMapping("/tickets/{eventId}")
-    public ResponseEntity<List<TicketBouquet>>listTicketBouquetsByEventId(@PathVariable Long eventId){
-        List<TicketBouquet> ticketBouquets = empayitService.getTicketBouquetsByEventId(eventId);
+    public ResponseEntity<List<TicketBouquetResponse>>listTicketBouquetsByEventId(@PathVariable Long eventId){
+        List<TicketBouquetResponse> ticketBouquets = empayitService.getTicketBouquetsByEventId(eventId);
         return ResponseEntity.ok(ticketBouquets);
    }
 }

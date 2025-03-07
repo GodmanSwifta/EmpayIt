@@ -1,5 +1,4 @@
 package com.swifta.core.models;
-
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
