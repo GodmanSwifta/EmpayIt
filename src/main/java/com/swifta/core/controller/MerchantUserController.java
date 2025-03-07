@@ -6,6 +6,7 @@ import com.swifta.core.dto.MerchantUserDto;
 import com.swifta.core.models.MerchantUser;
 import com.swifta.core.models.SharedUserDetails;
 import com.swifta.core.responses.AppSuccessResponse;
+import com.swifta.core.ro.AuthUserRo;
 import com.swifta.core.service.MerchantService;
 import com.swifta.core.service.MerchantUserService;
 import com.swifta.core.service.RoleService;
@@ -30,7 +31,8 @@ public class MerchantUserController {
     private static MerchantService merchantService;
 
     @PostMapping("")
-    public ResponseEntity<?> create(MerchantUserDto merchantUserDto) {
+    public ResponseEntity<?> create(AuthUserRo authUserRo) {
+        MerchantUserDto merchantUserDto = new MerchantUserDto(authUserRo);
         MerchantUser merchantUser = MerchantUserDto.toMerchantUser(merchantUserDto);
         merchantUser.setRole(roleService.findByName(merchantUserDto.getRoleName()));
         merchantUser.setMerchant(MerchantDto.toMerchant(merchantService.findByMerchantId(merchantUserDto.getMerchantId())));
@@ -41,7 +43,8 @@ public class MerchantUserController {
     }
 
     @PutMapping("/{merchantId}")
-    public ResponseEntity<?> update(@PathVariable String merchantId, MerchantUserDto merchantUserDto) {
+    public ResponseEntity<?> update(@PathVariable String merchantId, AuthUserRo authUserRo) {
+        MerchantUserDto merchantUserDto = new MerchantUserDto(merchantId, authUserRo);
         MerchantUser merchantUser = MerchantUserDto.toMerchantUser(merchantUserDto);
         SharedUserDetails sharedUserDetails = merchantUserService.update(merchantId, merchantUser);
         AppSuccessResponse<SharedUserDetails> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),

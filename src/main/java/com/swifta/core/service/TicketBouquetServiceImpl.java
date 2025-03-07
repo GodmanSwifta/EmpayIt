@@ -9,6 +9,7 @@ import com.swifta.core.repository.TicketBouquetRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -21,6 +22,15 @@ public class TicketBouquetServiceImpl implements TicketBouquetService {
     public TicketConfigDto save(TicketConfigDto ticketConfigDto) {
         TicketBouquet ticketBouquet = bouquetRepository.save(TicketConfigDto.toTicketConfig(ticketConfigDto));
         return new TicketConfigDto(ticketBouquet);
+    }
+
+    @Override
+    public List<TicketConfigDto> saveAll(List<TicketConfigDto> ticketConfigDtoList) {
+        List<TicketConfigDto> ticketConfigDtoList1 = new ArrayList<>();
+        for(TicketConfigDto ticketConfigDto : ticketConfigDtoList) {
+            ticketConfigDtoList1.add(save(ticketConfigDto));
+        }
+        return ticketConfigDtoList1;
     }
 
     @Override

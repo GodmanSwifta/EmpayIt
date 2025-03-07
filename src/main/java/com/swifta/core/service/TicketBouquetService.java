@@ -8,6 +8,7 @@ import java.util.List;
 
 public interface TicketBouquetService {
     TicketConfigDto save(TicketConfigDto ticketConfigDto);
+    List<TicketConfigDto> saveAll(List<TicketConfigDto> ticketConfigDtoList);
     TicketConfigDto findById(long id);
 
     TicketConfigDto findByTicketConfigId(String ticketConfigId);

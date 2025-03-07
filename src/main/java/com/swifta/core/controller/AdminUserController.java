@@ -5,6 +5,7 @@ import com.swifta.core.dto.AdminUserDto;
 import com.swifta.core.models.AdminUser;
 import com.swifta.core.models.SharedUserDetails;
 import com.swifta.core.responses.AppSuccessResponse;
+import com.swifta.core.ro.AuthUserRo;
 import com.swifta.core.service.AdminService;
 import com.swifta.core.service.RoleService;
 import com.swifta.core.service.UtilityService;
@@ -27,7 +28,8 @@ public class AdminUserController {
     private static RoleService roleService;
 
     @PostMapping("")
-    public ResponseEntity<?> create(AdminUserDto adminUserDto) {
+    public ResponseEntity<?> create(AuthUserRo authUserRo) {
+        AdminUserDto adminUserDto = new AdminUserDto(authUserRo);
         AdminUser adminUser = AdminUserDto.toAdminUser(adminUserDto);
         adminUser.setRole(roleService.findByName(adminUserDto.getRoleName()));
         SharedUserDetails sharedUserDetails = adminService.save(adminUser);
@@ -37,7 +39,8 @@ public class AdminUserController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<?> update(@PathVariable String id, AdminUserDto adminUserDto) {
+    public ResponseEntity<?> update(@PathVariable String id, AuthUserRo authUserRo) {
+        AdminUserDto adminUserDto = new AdminUserDto(id, authUserRo);
         AdminUser adminUser = AdminUserDto.toAdminUser(adminUserDto);
         SharedUserDetails sharedUserDetails = adminService.update(id, adminUser);
         AppSuccessResponse<SharedUserDetails> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
