@@ -36,7 +36,9 @@ public class EventController {
 
         List<TicketConfigDto> ticketConfigDtoList = new ArrayList<>();
         for(TicketConfigRo ticketConfigRo : eventRo.getTicketConfigRoList()) {
-            ticketConfigDtoList.add(new TicketConfigDto(ticketConfigRo));
+            TicketConfigDto ticketConfigDto = new TicketConfigDto(ticketConfigRo);
+            ticketConfigDto.setEvent(eventDto);
+            ticketConfigDtoList.add(ticketConfigDto);
         }
         ticketBouquetService.saveAll(ticketConfigDtoList);
         AppSuccessResponse<EventDto> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),

@@ -27,6 +27,8 @@ public class TicketConfigDto {
 
     private int status;
 
+    private EventDto event;
+
     private LocalDateTime createdAt;
 
     private LocalDateTime updatedAt;
@@ -60,6 +62,7 @@ public class TicketConfigDto {
         ticketBouquet.setName(ticketConfigDto.getName());
         ticketBouquet.setCreatedAt(ticketConfigDto.getCreatedAt());
         ticketBouquet.setUpdatedAt(ticketConfigDto.getUpdatedAt());
+        ticketBouquet.setEvent(EventDto.toEvent(ticketConfigDto.getEvent()));
 
         return ticketBouquet;
     }
