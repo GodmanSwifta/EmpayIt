@@ -23,7 +23,7 @@ public class CustomerServiceImpl extends ClientServiceImpl<CustomerDto, Customer
     @Override
     public CustomerDto save(CustomerDto customerDto) {
 
-        //TODO: Azeez, check that customer exists before saving
+        //TODO: Azeez, check that customer exists before saving : This has been handled in linr 29 and 33
         MerchantDto merchantDto = merchantService.findByMerchantId(customerDto.getMerchantId());
 
         customerDto = super.save(customerDto);

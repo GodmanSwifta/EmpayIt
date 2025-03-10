@@ -2,6 +2,7 @@ package com.swifta.core.service;
 
 import com.swifta.core.dto.AuthUserDto;
 import com.swifta.core.errors.ResourceNotFoundException;
+import com.swifta.core.helper.IdConfig;
 import com.swifta.core.models.AuthUser;
 import com.swifta.core.repository.AuthUserRepository;
 import com.swifta.core.repository.AuthUserRepository;
@@ -19,6 +20,7 @@ public class AuthUserServiceImpl implements AuthUserService{
     @Override
     public AuthUserDto save(AuthUserDto authUserDto) {
         AuthUser authUser = authUserRepository.save(AuthUserDto.toAuthUser(authUserDto));
+        authUser.setUserId(IdConfig.generateAuthUserId());
         return new AuthUserDto(authUser);
     }
 

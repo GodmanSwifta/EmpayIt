@@ -4,6 +4,7 @@ import com.swifta.core.dto.EventDto;
 import com.swifta.core.dto.MerchantDto;
 import com.swifta.core.dto.TicketDto;
 import com.swifta.core.errors.ResourceNotFoundException;
+import com.swifta.core.helper.IdConfig;
 import com.swifta.core.models.Event;
 import com.swifta.core.models.Merchant;
 import com.swifta.core.models.Ticket;
@@ -24,6 +25,7 @@ public class TicketServiceImpl implements TicketService{
     @Override
     public TicketDto save(TicketDto ticketDto) {
         Ticket ticket = ticketRepository.save(TicketDto.toTicket(ticketDto));
+        ticket.setTicketId(IdConfig.generateTicketId());
         return new TicketDto(ticket);
     }
 

@@ -3,7 +3,6 @@ package com.swifta.core.dto;
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.swifta.core.enums.UserType;
-import com.swifta.core.helper.IdConfig;
 import com.swifta.core.models.*;
 import com.swifta.core.ro.AuthUserRo;
 import jakarta.persistence.*;
@@ -66,24 +65,13 @@ public class MerchantUserDto {
     public MerchantUserDto(AuthUserRo authUserRo) {
         this.authUser = new AuthUserDto();
         this.authUser.setEmail(authUserRo.getEmail());
-        String fullName = authUserRo.getName().trim();
-        this.authUser.setFirstName(fullName.split(" ").length > 1 ? fullName.split(" ")[0] : fullName);
-
-        String lastName = "";
-        boolean first = true;
-        for(String name : fullName.split(" ")){
-            if(first) {
-                first = false;
-            } else {
-                lastName = lastName.concat(name).concat(" ");
-            }
-        }
-        this.authUser.setLastName(lastName.trim());
+        this.authUser.setFirstName(authUserRo.getFirstName());
+        this.authUser.setLastName(authUserRo.getLastName());
         this.authUser.setPhone(authUserRo.getPhone());
         this.authUser.setMale(authUserRo.getMale());
         this.roleName = authUserRo.getRole();
 
-        this.merchantId = IdConfig.generateMerchantId();
+
         this.active = authUserRo.isActive();
     }
 

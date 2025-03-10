@@ -1,7 +1,9 @@
 package com.swifta.core.service;
 
 
+import com.swifta.core.dto.CustomerDto;
 import com.swifta.core.dto.CustomerMerchantDto;
+import com.swifta.core.dto.MerchantDto;
 import com.swifta.core.models.Customer;
 import com.swifta.core.models.CustomerMerchant;
 import com.swifta.core.models.Merchant;
@@ -15,6 +17,8 @@ import java.util.List;
 public interface CustomerMerchantService {
 
     CustomerMerchant save(CustomerMerchantDto customerMerchant);
+
+    CustomerMerchant findByCustomerAndMerchant(CustomerDto customerDto, MerchantDto merchantDto);
 
 //    List<CustomerMerchant> findAll();
 //

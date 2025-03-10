@@ -1,6 +1,6 @@
 package com.swifta.core.dto;
 
-import com.swifta.core.helper.IdConfig;
+
 import com.swifta.core.models.TicketBouquet;
 import com.swifta.core.ro.TicketConfigRo;
 import lombok.AllArgsConstructor;
@@ -27,6 +27,8 @@ public class TicketConfigDto {
 
     private int status;
 
+    private EventDto event;
+
     private LocalDateTime createdAt;
 
     private LocalDateTime updatedAt;
@@ -42,9 +44,6 @@ public class TicketConfigDto {
     }
 
     public TicketConfigDto(TicketConfigRo ticketConfigRo) {
-//        this.id = ticketBouquet.getId();
-//        this.status = ticketBouquet.getStatus();
-        this.ticketConfigId = IdConfig.generateBouquetId();
         this.name = ticketConfigRo.getName();
         this.createdAt = LocalDateTime.now();
         this.updatedAt = LocalDateTime.now();
@@ -60,6 +59,7 @@ public class TicketConfigDto {
         ticketBouquet.setName(ticketConfigDto.getName());
         ticketBouquet.setCreatedAt(ticketConfigDto.getCreatedAt());
         ticketBouquet.setUpdatedAt(ticketConfigDto.getUpdatedAt());
+        ticketBouquet.setEvent(EventDto.toEvent(ticketConfigDto.getEvent()));
 
         return ticketBouquet;
     }

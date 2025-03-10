@@ -3,7 +3,7 @@ package com.swifta.core.dto;
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.swifta.core.enums.UserType;
-import com.swifta.core.helper.IdConfig;
+
 import com.swifta.core.models.AdminUser;
 import com.swifta.core.models.AuthUser;
 import com.swifta.core.models.Role;
@@ -56,25 +56,14 @@ public class AdminUserDto {
     public AdminUserDto (AuthUserRo authUserRo) {
         this.authUser = new AuthUserDto();
 
-        String fullName = authUserRo.getName().trim();
-        this.authUser.setFirstName(fullName.split(" ").length > 1 ? fullName.split(" ")[0] : fullName);
-
-        String lastName = "";
-        boolean first = true;
-        for(String name : fullName.split(" ")){
-            if(first) {
-                first = false;
-            } else {
-                lastName = lastName.concat(name).concat(" ");
-            }
-        }
-        this.authUser.setLastName(lastName.trim());
+        this.authUser.setFirstName(authUser.getFirstName());
+        this.authUser.setLastName(authUser.getLastName());
         this.authUser.setEmail(authUserRo.getEmail());
         this.authUser.setPhone(authUserRo.getPhone());
         this.authUser.setMale(authUserRo.getMale());
         this.roleName = authUserRo.getRole();
 
-        this.adminId = IdConfig.generateAdminId();
+
         this.active = authUserRo.isActive();
     }
 

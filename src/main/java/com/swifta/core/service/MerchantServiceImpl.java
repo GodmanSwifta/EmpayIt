@@ -2,6 +2,7 @@ package com.swifta.core.service;
 
 import com.swifta.core.dto.MerchantDto;
 import com.swifta.core.errors.ResourceNotFoundException;
+import com.swifta.core.helper.IdConfig;
 import com.swifta.core.models.Merchant;
 import com.swifta.core.repository.MerchantRepository;
 import lombok.RequiredArgsConstructor;
@@ -19,6 +20,7 @@ public class MerchantServiceImpl implements MerchantService {
     @Override
     public MerchantDto save(MerchantDto merchantDto) {
         Merchant merchant = merchantRepository.save(MerchantDto.toMerchant(merchantDto));
+        merchant.setMerchantId(IdConfig.generateMerchantId());
         return new MerchantDto(merchant);
     }
 

@@ -1,6 +1,5 @@
 package com.swifta.core.dto;
 
-import com.swifta.core.helper.IdConfig;
 import com.swifta.core.models.Event;
 import com.swifta.core.ro.EventRo;
 import lombok.AllArgsConstructor;
@@ -58,7 +57,6 @@ public class EventDto {
     }
 
     public EventDto(EventRo eventRo) {
-        this.eventId = IdConfig.generateEventId();
         this.location = eventRo.getLocation();
         this.name = eventRo.getName();
         this.createdAt = LocalDateTime.now();
