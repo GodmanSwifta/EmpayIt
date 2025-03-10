@@ -33,7 +33,6 @@ public class TicketBouquet {
     private BigDecimal amount;
 
     private int status;
-
     private int maxTicketCount;
     private int soldTicketCount;
     private int reservedTicketCount;
