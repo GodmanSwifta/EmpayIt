@@ -13,7 +13,7 @@ import java.time.LocalDateTime;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-public class TicketConfigRo {
+public class TicketConfigRequest {
 
     private long id;
 

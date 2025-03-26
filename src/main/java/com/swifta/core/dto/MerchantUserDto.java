@@ -1,22 +1,12 @@
 package com.swifta.core.dto;
 
-import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.swifta.core.enums.UserType;
 import com.swifta.core.models.*;
-import com.swifta.core.ro.AuthUserRo;
-import jakarta.persistence.*;
+import com.swifta.core.ro.AuthUserRequest;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import lombok.experimental.SuperBuilder;
-import org.hibernate.annotations.CreationTimestamp;
-import org.hibernate.annotations.UpdateTimestamp;
-import org.springframework.format.annotation.DateTimeFormat;
-
-import java.sql.Timestamp;
-import java.time.LocalDateTime;
 
 @Getter
 @Setter
@@ -57,24 +47,27 @@ public class MerchantUserDto {
         this.owner = merchantUser.isOwner();
     }
 
-    public MerchantUserDto(String merchantId, AuthUserRo authUserRo) {
-        this(authUserRo);
+    public MerchantUserDto(String merchantId, AuthUserRequest authUserRequest) {
+        this(authUserRequest);
         this.merchantId = merchantId;
     }
 
-    public MerchantUserDto(AuthUserRo authUserRo) {
+    public MerchantUserDto(AuthUserRequest authUserRequest) {
         this.authUser = new AuthUserDto();
-        this.authUser.setEmail(authUserRo.getEmail());
-        this.authUser.setFirstName(authUserRo.getFirstName());
-        this.authUser.setLastName(authUserRo.getLastName());
-        this.authUser.setPhone(authUserRo.getPhone());
-        this.authUser.setMale(authUserRo.getMale());
-        this.roleName = authUserRo.getRole();
+        this.authUser.setEmail(authUserRequest.getEmail());
+        this.authUser.setFirstName(authUserRequest.getFirstName());
+        this.authUser.setLastName(authUserRequest.getLastName());
+        this.authUser.setPhone(authUserRequest.getPhone());
+        this.authUser.setMale(authUserRequest.getMale());
+        this.roleName = authUserRequest.getRole();
 
 
-        this.active = authUserRo.isActive();
+        this.active = authUserRequest.isActive();
     }
 
+    public MerchantUserDto(AuthUserDto authUserDto) {
+        this.authUser = authUserDto;
+    }
 
 
     public static MerchantUser toMerchantUser(MerchantUserDto merchantUserDto){

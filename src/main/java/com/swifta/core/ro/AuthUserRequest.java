@@ -7,7 +7,7 @@ import lombok.Setter;
 
 @Getter
 @Setter
-public class AuthUserRo {
+public class AuthUserRequest {
     @NotEmpty(message = "Email is Required")
     private String email;
     @NotEmpty(message = "Password is Required")

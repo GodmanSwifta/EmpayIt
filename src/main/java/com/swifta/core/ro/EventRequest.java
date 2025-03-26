@@ -1,21 +1,17 @@
 package com.swifta.core.ro;
 
-import com.swifta.core.dto.TicketConfigDto;
-import com.swifta.core.models.Event;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.sql.Timestamp;
-import java.time.LocalDateTime;
 import java.util.List;
 
 @Getter
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-public class EventRo {
+public class EventRequest {
 
     private long id;
 
@@ -33,7 +29,7 @@ public class EventRo {
 
     private int numberOfTicket;
 
-    private List<TicketConfigRo> ticketConfigRoList;
+    private List<TicketConfigRequest> ticketConfigRequestList;
 
 
 

@@ -4,10 +4,9 @@ import com.swifta.core.constant.ResponseStatusCode;
 import com.swifta.core.dto.EventDto;
 import com.swifta.core.dto.TicketConfigDto;
 import com.swifta.core.responses.AppSuccessResponse;
-import com.swifta.core.ro.EventRo;
-import com.swifta.core.ro.TicketConfigRo;
+import com.swifta.core.ro.EventRequest;
+import com.swifta.core.ro.TicketConfigRequest;
 import com.swifta.core.service.EventService;
-import com.swifta.core.service.MerchantService;
 import com.swifta.core.service.TicketBouquetService;
 import com.swifta.core.service.UtilityService;
 import lombok.RequiredArgsConstructor;
@@ -29,14 +28,14 @@ public class EventController {
     private static TicketBouquetService ticketBouquetService;
 
     @PostMapping("")
-    public ResponseEntity<?> create(EventRo eventRo) {
+    public ResponseEntity<?> create(EventRequest eventRequest) {
 
-        EventDto eventDto = new EventDto(eventRo);
+        EventDto eventDto = new EventDto(eventRequest);
         eventDto = eventService.save(eventDto);
 
         List<TicketConfigDto> ticketConfigDtoList = new ArrayList<>();
-        for(TicketConfigRo ticketConfigRo : eventRo.getTicketConfigRoList()) {
-            TicketConfigDto ticketConfigDto = new TicketConfigDto(ticketConfigRo);
+        for(TicketConfigRequest ticketConfigRequest : eventRequest.getTicketConfigRequestList()) {
+            TicketConfigDto ticketConfigDto = new TicketConfigDto(ticketConfigRequest);
             ticketConfigDto.setEvent(eventDto);
             ticketConfigDtoList.add(ticketConfigDto);
         }
@@ -47,8 +46,8 @@ public class EventController {
     }
 
     @PutMapping("/{eventId}")
-    public ResponseEntity<?> update(@PathVariable String eventId, EventRo eventRo) {
-        EventDto eventDto = new EventDto(eventId, eventRo);
+    public ResponseEntity<?> update(@PathVariable String eventId, EventRequest eventRequest) {
+        EventDto eventDto = new EventDto(eventId, eventRequest);
         eventDto = eventService.update(eventId, eventDto);
         AppSuccessResponse<EventDto> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
                 ResponseStatusCode.OK, "Successful", eventDto);

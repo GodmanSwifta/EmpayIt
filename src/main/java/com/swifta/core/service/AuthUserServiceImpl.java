@@ -20,13 +20,19 @@ public class AuthUserServiceImpl implements AuthUserService{
     @Override
     public AuthUserDto save(AuthUserDto authUserDto) {
         AuthUser authUser = authUserRepository.save(AuthUserDto.toAuthUser(authUserDto));
-        authUser.setUserId(IdConfig.generateAuthUserId());
         return new AuthUserDto(authUser);
     }
 
     @Override
     public AuthUserDto findById(long id) {
         AuthUser authUser = authUserRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("AuthUser", "id", id));
+        return new AuthUserDto(authUser);
+    }
+
+    @Override
+    public AuthUserDto findByEmail(String email) {
+//        AuthUser authUser = authUserRepository.findByEmail(email).orElseThrow(() -> new ResourceNotFoundException("AuthUser", "id", email));
+        AuthUser authUser = authUserRepository.findByEmail(email).orElse(null);
         return new AuthUserDto(authUser);
     }
 
@@ -52,5 +58,10 @@ public class AuthUserServiceImpl implements AuthUserService{
         authUserDto.setId(authUserDtoExist.getId());
         return save(authUserDto);
 
+    }
+
+    @Override
+    public String generateUserId() {
+        return IdConfig.generateAuthUserId();
     }
 }

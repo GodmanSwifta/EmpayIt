@@ -1,12 +1,11 @@
 package com.swifta.core.dto;
 
 import com.swifta.core.models.Event;
-import com.swifta.core.ro.EventRo;
+import com.swifta.core.ro.EventRequest;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.springframework.util.IdGenerator;
 
 import java.sql.Timestamp;
 import java.time.LocalDateTime;
@@ -51,18 +50,18 @@ public class EventDto {
 
     }
 
-    public EventDto(String eventId, EventRo eventRo) {
-        this(eventRo);
+    public EventDto(String eventId, EventRequest eventRequest) {
+        this(eventRequest);
         this.eventId = eventId;
     }
 
-    public EventDto(EventRo eventRo) {
-        this.location = eventRo.getLocation();
-        this.name = eventRo.getName();
+    public EventDto(EventRequest eventRequest) {
+        this.location = eventRequest.getLocation();
+        this.name = eventRequest.getName();
         this.createdAt = LocalDateTime.now();
         this.updatedAt = LocalDateTime.now();
         this.active = true;
-        this.numberOfTicket = eventRo.getNumberOfTicket();
+        this.numberOfTicket = eventRequest.getNumberOfTicket();
 
 //        this.time = eventRo.getTime();
 //        this.createdBy = event.getCreatedBy();

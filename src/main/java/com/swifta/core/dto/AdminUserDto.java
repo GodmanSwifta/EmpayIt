@@ -1,22 +1,13 @@
 package com.swifta.core.dto;
 
-import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.swifta.core.enums.UserType;
 
 import com.swifta.core.models.AdminUser;
-import com.swifta.core.models.AuthUser;
-import com.swifta.core.models.Role;
-import com.swifta.core.models.SharedUserDetails;
-import com.swifta.core.ro.AuthUserRo;
-import jakarta.persistence.*;
+import com.swifta.core.ro.AuthUserRequest;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import lombok.experimental.SuperBuilder;
-import org.hibernate.annotations.CreationTimestamp;
-import org.hibernate.annotations.UpdateTimestamp;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import java.sql.Timestamp;
@@ -48,25 +39,28 @@ public class AdminUserDto {
 
     private String roleName;
 
-    public AdminUserDto (String adminId, AuthUserRo authUserRo) {
-        this(authUserRo);
+    public AdminUserDto (String adminId, AuthUserRequest authUserRequest) {
+        this(authUserRequest);
         this.adminId = adminId;
     }
 
-    public AdminUserDto (AuthUserRo authUserRo) {
+    public AdminUserDto (AuthUserRequest authUserRequest) {
         this.authUser = new AuthUserDto();
 
-        this.authUser.setFirstName(authUser.getFirstName());
-        this.authUser.setLastName(authUser.getLastName());
-        this.authUser.setEmail(authUserRo.getEmail());
-        this.authUser.setPhone(authUserRo.getPhone());
-        this.authUser.setMale(authUserRo.getMale());
-        this.roleName = authUserRo.getRole();
+        this.authUser.setFirstName(authUserRequest.getFirstName());
+        this.authUser.setLastName(authUserRequest.getLastName());
+        this.authUser.setEmail(authUserRequest.getEmail());
+        this.authUser.setPhone(authUserRequest.getPhone());
+        this.authUser.setMale(authUserRequest.getMale());
+        this.roleName = authUserRequest.getRole();
 
 
-        this.active = authUserRo.isActive();
+        this.active = authUserRequest.isActive();
     }
 
+    public AdminUserDto(AuthUserDto authUserDto) {
+        this.authUser = authUserDto;
+    }
 
 
     public static AdminUser toAdminUser(AdminUserDto adminUserDto) {
