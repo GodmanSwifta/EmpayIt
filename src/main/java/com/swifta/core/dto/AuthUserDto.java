@@ -2,6 +2,7 @@ package com.swifta.core.dto;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.swifta.core.models.AuthUser;
+import com.swifta.core.ro.AuthUserRequest;
 import jakarta.validation.constraints.NotEmpty;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -15,6 +16,7 @@ import lombok.NoArgsConstructor;
 public class AuthUserDto {
     @JsonIgnore
     private long id;
+    private String userId;
     @NotEmpty(message = "Email is Required")
     private String email;
     @NotEmpty(message = "Firstname is Required")
@@ -36,10 +38,19 @@ public class AuthUserDto {
         this.male = authUser.getIsMale();
     }
 
+    public AuthUserDto(AuthUserRequest authUserRequest) {
+        this.email = authUserRequest.getEmail();
+        this.firstName = authUserRequest.getFirstName();
+        this.lastName = authUserRequest.getLastName();
+        this.password = authUserRequest.getPassword();
+        this.phone = authUserRequest.getPhone();
+        this.male = authUserRequest.getMale();
+    }
+
     public static AuthUser toAuthUser(AuthUserDto authUserDto) {
         AuthUser authUser = new AuthUser();
         authUser.setId(authUserDto.getId());
-//        authUser.setUserId(authUserDto.getUserId());
+        authUser.setUserId(authUserDto.getUserId());
         authUser.setEmail(authUserDto.getEmail());
         authUser.setFirstName(authUserDto.getFirstName());
         authUser.setLastName(authUserDto.getLastName());

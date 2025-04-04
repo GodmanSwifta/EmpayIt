@@ -26,4 +26,5 @@ public interface CustomerMerchantRepository extends JpaRepository<CustomerMercha
     @Query("Select cm from CustomerMerchant cm where cm.customer.phone = ?1 and cm.merchant.merchantId = ?2")
     Optional<CustomerMerchant> findCustomerMerchant(String msisdn, String merchantId);
 
+    Optional<CustomerMerchant> findByCustomerAndMerchant(Customer customer, Merchant merchant);
 }

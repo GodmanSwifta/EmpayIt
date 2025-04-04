@@ -1,6 +1,7 @@
 package com.swifta.core.dto;
 
 import com.swifta.core.models.Event;
+import com.swifta.core.ro.EventRequest;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -47,6 +48,23 @@ public class EventDto {
         this.numberOfTicket = event.getNumberOfTicket();
         this.time = event.getTime();
 
+    }
+
+    public EventDto(String eventId, EventRequest eventRequest) {
+        this(eventRequest);
+        this.eventId = eventId;
+    }
+
+    public EventDto(EventRequest eventRequest) {
+        this.location = eventRequest.getLocation();
+        this.name = eventRequest.getName();
+        this.createdAt = LocalDateTime.now();
+        this.updatedAt = LocalDateTime.now();
+        this.active = true;
+        this.numberOfTicket = eventRequest.getNumberOfTicket();
+
+//        this.time = eventRo.getTime();
+//        this.createdBy = event.getCreatedBy();
     }
 
     public static Event toEvent(EventDto eventDto) {

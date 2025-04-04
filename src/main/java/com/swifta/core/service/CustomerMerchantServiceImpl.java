@@ -1,7 +1,10 @@
 package com.swifta.core.service;
 
 
+import com.swifta.core.dto.CustomerDto;
 import com.swifta.core.dto.CustomerMerchantDto;
+import com.swifta.core.dto.MerchantDto;
+import com.swifta.core.errors.ResourceNotFoundException;
 import com.swifta.core.models.Customer;
 import com.swifta.core.models.CustomerMerchant;
 import com.swifta.core.models.Merchant;
@@ -15,6 +18,7 @@ import java.sql.Timestamp;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class CustomerMerchantServiceImpl implements CustomerMerchantService {
@@ -25,7 +29,18 @@ public class CustomerMerchantServiceImpl implements CustomerMerchantService {
 
     @Override
     public CustomerMerchant save(CustomerMerchantDto customerMerchantDto) {
-        return customerMerchantRepository.save(CustomerMerchantDto.toCustomerMerchant(customerMerchantDto));
+        Customer customer = new Customer();
+        customer.setId(customerMerchantDto.getCustomer().getId());
+        Merchant merchant = new Merchant();
+        merchant.setId(customerMerchantDto.getMerchant().getId());
+        return customerMerchantRepository.findByCustomerAndMerchant(customer, merchant).orElse(customerMerchantRepository.save(CustomerMerchantDto.toCustomerMerchant(customerMerchantDto)));
+    }
+
+    @Override
+    public CustomerMerchant findByCustomerAndMerchant(CustomerDto customerDto, MerchantDto merchantDto) {
+        Customer customer = new CustomerDto().toCustomer(customerDto);
+        Merchant merchant = MerchantDto.toMerchant(merchantDto);
+        return customerMerchantRepository.findByCustomerAndMerchant(customer, merchant).orElseThrow(() -> new ResourceNotFoundException("CustomerMerchant", "customer_id, merchant_id", null));
     }
 
 //    @Override
