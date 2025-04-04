@@ -1,11 +1,15 @@
 package com.swifta.core.service;
 
+import com.swifta.core.dto.AdminUserDto;
 import com.swifta.core.dto.AuthUserDto;
 import com.swifta.core.errors.ResourceNotFoundException;
 import com.swifta.core.helper.IdConfig;
+import com.swifta.core.models.AdminUser;
 import com.swifta.core.models.AuthUser;
+import com.swifta.core.models.SharedUserDetails;
 import com.swifta.core.repository.AuthUserRepository;
 import com.swifta.core.repository.AuthUserRepository;
+import com.swifta.core.ro.AuthUserRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -17,6 +21,9 @@ import java.util.List;
 public class AuthUserServiceImpl implements AuthUserService{
 
     private final AuthUserRepository authUserRepository;
+    private static AdminService adminService;
+    private static RoleService roleService;
+    private static AuthUserService authUserService;
     @Override
     public AuthUserDto save(AuthUserDto authUserDto) {
         AuthUser authUser = authUserRepository.save(AuthUserDto.toAuthUser(authUserDto));
@@ -63,5 +70,24 @@ public class AuthUserServiceImpl implements AuthUserService{
     @Override
     public String generateUserId() {
         return IdConfig.generateAuthUserId();
+    }
+
+    @Override
+    public SharedUserDetails createAurthUser(AuthUserRequest authUserRequest) {
+        AdminUser adminUser = null;
+        AdminUserDto adminUserDto = null;
+        AuthUserDto authUserDto = authUserService.findByEmail(authUserRequest.getEmail());
+        if(authUserDto != null) {
+            adminUserDto = new AdminUserDto(authUserDto);
+        } else {
+            authUserDto = new AuthUserDto(authUserRequest);
+            authUserDto.setUserId(authUserService.generateUserId());
+            authUserDto = authUserService.save(authUserDto);
+            adminUserDto = new AdminUserDto(authUserDto);
+        }
+        adminUser = AdminUserDto.toAdminUser(adminUserDto);
+        adminUser.setRole(roleService.findByName(adminUserDto.getRoleName()));
+        SharedUserDetails sharedUserDetails = adminService.save(adminUser);
+        return sharedUserDetails;
     }
 }

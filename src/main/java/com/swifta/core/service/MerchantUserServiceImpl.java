@@ -9,6 +9,7 @@ import com.swifta.core.models.*;
 import com.swifta.core.repository.AuthUserRepository;
 import com.swifta.core.repository.MerchantRepository;
 import com.swifta.core.repository.MerchantUserRepository;
+import com.swifta.core.ro.AuthUserRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -24,6 +25,10 @@ public class MerchantUserServiceImpl implements MerchantUserService{
 //    private final AuthUserService authUserService;
 //    private final RoleService roleService;
     private final MerchantService merchantService;
+
+    private static MerchantUserService merchantUserService;
+    private static RoleService roleService;
+    private static AuthUserService authUserService;
 //    @Override
 //    public MerchantUserDto save(MerchantUserDto merchantUserDto) {
 //        AuthUserDto authUserDto = merchantUserDto.getAuthUser();
@@ -71,6 +76,26 @@ public class MerchantUserServiceImpl implements MerchantUserService{
             merchantUserDtoList.add(x);
         });
         return merchantUserDtoList;
+    }
+
+    @Override
+    public SharedUserDetails createMerchantUser(AuthUserRequest authUserRequest) {
+        MerchantUser merchantUser = null;
+        MerchantUserDto merchantUserDto = null;
+        AuthUserDto authUserDto = authUserService.findByEmail(authUserRequest.getEmail());
+        if(authUserDto != null) {
+            merchantUserDto = new MerchantUserDto(authUserDto);
+        } else {
+            authUserDto = new AuthUserDto(authUserRequest);
+            authUserDto.setUserId(authUserService.generateUserId());
+            authUserDto = authUserService.save(authUserDto);
+            merchantUserDto = new MerchantUserDto(authUserDto);
+        }
+        merchantUser = MerchantUserDto.toMerchantUser(merchantUserDto);
+        merchantUser.setRole(roleService.findByName(merchantUserDto.getRoleName()));
+        merchantUser.setMerchant(MerchantDto.toMerchant(merchantService.findByMerchantId(merchantUserDto.getMerchantId())));
+        SharedUserDetails sharedUserDetails = merchantUserService.save(merchantUser);
+        return sharedUserDetails;
     }
 
 //    @Override

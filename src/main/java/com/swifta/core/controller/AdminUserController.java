@@ -29,20 +29,9 @@ public class AdminUserController {
 
     @PostMapping("")
     public ResponseEntity<?> create(AuthUserRequest authUserRequest) {
-        AdminUser adminUser = null;
-        AdminUserDto adminUserDto = null;
-        AuthUserDto authUserDto = authUserService.findByEmail(authUserRequest.getEmail());
-        if(authUserDto != null) {
-            adminUserDto = new AdminUserDto(authUserDto);
-        } else {
-            authUserDto = new AuthUserDto(authUserRequest);
-            authUserDto.setUserId(authUserService.generateUserId());
-            authUserDto = authUserService.save(authUserDto);
-            adminUserDto = new AdminUserDto(authUserDto);
-        }
-        adminUser = AdminUserDto.toAdminUser(adminUserDto);
-        adminUser.setRole(roleService.findByName(adminUserDto.getRoleName()));
-        SharedUserDetails sharedUserDetails = adminService.save(adminUser);
+
+        SharedUserDetails sharedUserDetails = authUserService.createAurthUser(authUserRequest);
+
         AppSuccessResponse<SharedUserDetails> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
                 ResponseStatusCode.OK, "Successful", sharedUserDetails);
         return new ResponseEntity<>(successResponse, HttpStatus.OK);

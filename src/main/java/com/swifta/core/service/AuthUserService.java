@@ -1,6 +1,8 @@
 package com.swifta.core.service;
 
 import com.swifta.core.dto.AuthUserDto;
+import com.swifta.core.models.SharedUserDetails;
+import com.swifta.core.ro.AuthUserRequest;
 
 import java.util.List;
 
@@ -14,4 +16,6 @@ public interface AuthUserService {
     AuthUserDto update(String id, AuthUserDto authUserDto);
 
     String generateUserId();
+
+    SharedUserDetails createAurthUser(AuthUserRequest authUserRequest);
 }

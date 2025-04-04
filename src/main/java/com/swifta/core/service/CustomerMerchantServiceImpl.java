@@ -29,8 +29,10 @@ public class CustomerMerchantServiceImpl implements CustomerMerchantService {
 
     @Override
     public CustomerMerchant save(CustomerMerchantDto customerMerchantDto) {
-        Customer customer = new CustomerDto().toCustomer(customerMerchantDto.getCustomer());
-        Merchant merchant = MerchantDto.toMerchant(customerMerchantDto.getMerchant());
+        Customer customer = new Customer();
+        customer.setId(customerMerchantDto.getCustomer().getId());
+        Merchant merchant = new Merchant();
+        merchant.setId(customerMerchantDto.getMerchant().getId());
         return customerMerchantRepository.findByCustomerAndMerchant(customer, merchant).orElse(customerMerchantRepository.save(CustomerMerchantDto.toCustomerMerchant(customerMerchantDto)));
     }
 

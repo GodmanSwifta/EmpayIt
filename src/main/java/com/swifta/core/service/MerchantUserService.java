@@ -3,6 +3,7 @@ package com.swifta.core.service;
 import com.swifta.core.dto.MerchantDto;
 import com.swifta.core.dto.MerchantUserDto;
 import com.swifta.core.models.SharedUserDetails;
+import com.swifta.core.ro.AuthUserRequest;
 
 import java.util.List;
 
@@ -15,6 +16,8 @@ public interface MerchantUserService extends ShareUserDetailsService {
     //    List<MerchantUserDto> findAll();
 
     List<SharedUserDetails> findByMerchantId(String merchantId);
+
+    SharedUserDetails createMerchantUser(AuthUserRequest authUserRequest);
 //    List<MerchantUserDto> findByMerchantId(String merchantId);
 
 //    MerchantUserDto update(String id, MerchantUserDto merchantUserDto);

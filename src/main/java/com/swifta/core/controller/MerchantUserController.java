@@ -33,21 +33,8 @@ public class MerchantUserController {
     @PostMapping("")
     public ResponseEntity<?> create(AuthUserRequest authUserRequest) {
 
-        MerchantUser merchantUser = null;
-        MerchantUserDto merchantUserDto = null;
-        AuthUserDto authUserDto = authUserService.findByEmail(authUserRequest.getEmail());
-        if(authUserDto != null) {
-            merchantUserDto = new MerchantUserDto(authUserDto);
-        } else {
-            authUserDto = new AuthUserDto(authUserRequest);
-            authUserDto.setUserId(authUserService.generateUserId());
-            authUserDto = authUserService.save(authUserDto);
-            merchantUserDto = new MerchantUserDto(authUserDto);
-        }
-        merchantUser = MerchantUserDto.toMerchantUser(merchantUserDto);
-        merchantUser.setRole(roleService.findByName(merchantUserDto.getRoleName()));
-        merchantUser.setMerchant(MerchantDto.toMerchant(merchantService.findByMerchantId(merchantUserDto.getMerchantId())));
-        SharedUserDetails sharedUserDetails = merchantUserService.save(merchantUser);
+        SharedUserDetails sharedUserDetails = merchantUserService.createMerchantUser(authUserRequest);
+
         AppSuccessResponse<SharedUserDetails> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
                 ResponseStatusCode.OK, "Successful", sharedUserDetails);
         return new ResponseEntity<>(successResponse, HttpStatus.OK);
