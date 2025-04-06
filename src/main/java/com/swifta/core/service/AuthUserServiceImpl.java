@@ -8,7 +8,6 @@ import com.swifta.core.models.AdminUser;
 import com.swifta.core.models.AuthUser;
 import com.swifta.core.models.SharedUserDetails;
 import com.swifta.core.repository.AuthUserRepository;
-import com.swifta.core.repository.AuthUserRepository;
 import com.swifta.core.ro.AuthUserRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -21,9 +20,8 @@ import java.util.List;
 public class AuthUserServiceImpl implements AuthUserService{
 
     private final AuthUserRepository authUserRepository;
-    private static AdminService adminService;
-    private static RoleService roleService;
-    private static AuthUserService authUserService;
+    private final AdminService adminService;
+    private final RoleService roleService;
     @Override
     public AuthUserDto save(AuthUserDto authUserDto) {
         AuthUser authUser = authUserRepository.save(AuthUserDto.toAuthUser(authUserDto));
@@ -73,20 +71,20 @@ public class AuthUserServiceImpl implements AuthUserService{
     }
 
     @Override
-    public SharedUserDetails createAurthUser(AuthUserRequest authUserRequest) {
+    public SharedUserDetails createAuthUser(AuthUserRequest authUserRequest) {
         AdminUser adminUser = null;
         AdminUserDto adminUserDto = null;
-        AuthUserDto authUserDto = authUserService.findByEmail(authUserRequest.getEmail());
+        AuthUserDto authUserDto = findByEmail(authUserRequest.getEmail());
         if(authUserDto != null) {
             adminUserDto = new AdminUserDto(authUserDto);
         } else {
             authUserDto = new AuthUserDto(authUserRequest);
-            authUserDto.setUserId(authUserService.generateUserId());
-            authUserDto = authUserService.save(authUserDto);
+            authUserDto.setUserId(generateUserId());
+            authUserDto = save(authUserDto);
             adminUserDto = new AdminUserDto(authUserDto);
         }
         adminUser = AdminUserDto.toAdminUser(adminUserDto);
-        adminUser.setRole(roleService.findByName(adminUserDto.getRoleName()));
+        adminUser.setRole(roleService.findByRoleId(adminUserDto.getRoleId()));
         SharedUserDetails sharedUserDetails = adminService.save(adminUser);
         return sharedUserDetails;
     }

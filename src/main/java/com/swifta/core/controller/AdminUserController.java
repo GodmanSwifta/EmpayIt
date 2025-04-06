@@ -2,7 +2,6 @@ package com.swifta.core.controller;
 
 import com.swifta.core.constant.ResponseStatusCode;
 import com.swifta.core.dto.AdminUserDto;
-import com.swifta.core.dto.AuthUserDto;
 import com.swifta.core.models.AdminUser;
 import com.swifta.core.models.SharedUserDetails;
 import com.swifta.core.responses.AppSuccessResponse;
@@ -23,14 +22,14 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/v1/admin-users")
 public class AdminUserController {
 
-    private static AdminService adminService;
-    private static RoleService roleService;
-    private static AuthUserService authUserService;
+    private final AdminService adminService;
+    private final RoleService roleService;
+    private final AuthUserService authUserService;
 
-    @PostMapping("")
-    public ResponseEntity<?> create(AuthUserRequest authUserRequest) {
+    @PostMapping
+    public ResponseEntity<AppSuccessResponse<SharedUserDetails>> create(AuthUserRequest authUserRequest) {
 
-        SharedUserDetails sharedUserDetails = authUserService.createAurthUser(authUserRequest);
+        SharedUserDetails sharedUserDetails = authUserService.createAuthUser(authUserRequest);
 
         AppSuccessResponse<SharedUserDetails> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
                 ResponseStatusCode.OK, "Successful", sharedUserDetails);
@@ -38,7 +37,7 @@ public class AdminUserController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<?> update(@PathVariable String id, AuthUserRequest authUserRequest) {
+    public ResponseEntity<AppSuccessResponse<SharedUserDetails>> update(@PathVariable String id, AuthUserRequest authUserRequest) {
         AdminUserDto adminUserDto = new AdminUserDto(id, authUserRequest);
         AdminUser adminUser = AdminUserDto.toAdminUser(adminUserDto);
         SharedUserDetails sharedUserDetails = adminService.update(id, adminUser);
@@ -48,7 +47,7 @@ public class AdminUserController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<?> readById(@PathVariable String id) {
+    public ResponseEntity<AppSuccessResponse<SharedUserDetails>> readById(@PathVariable String id) {
         SharedUserDetails sharedUserDetails = adminService.findById(id);
         AppSuccessResponse<SharedUserDetails> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
                 ResponseStatusCode.OK, "Successful", sharedUserDetails);
@@ -56,7 +55,7 @@ public class AdminUserController {
     }
 
 //    @RequestMapping( value = "/readAll", method = RequestMethod.GET)
-//    public ResponseEntity<?> readAll(HttpServletRequest request) {
+//    public ResponseEntity<AppSuccessResponse<SharedUserDetails>> readAll(HttpServletRequest request) {
 //        List<SharedUserDetails> sharedUserDetailsList = adminService.findAll();
 //        AppSuccessResponse<List<SharedUserDetails>> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
 //                ResponseStatusCode.OK, "Successful", sharedUserDetailsList);

@@ -1,23 +1,23 @@
 package com.swifta.core.service;
 
 
-import com.swifta.core.dto.TicketConfigDto;
+import com.swifta.core.dto.TicketBouquetDto;
 import com.swifta.core.models.TicketBouquet;
 
 import java.util.List;
 
 public interface TicketBouquetService {
-    TicketConfigDto save(TicketConfigDto ticketConfigDto);
-    List<TicketConfigDto> saveAll(List<TicketConfigDto> ticketConfigDtoList);
-    TicketConfigDto findById(long id);
+    TicketBouquetDto save(TicketBouquetDto ticketBouquetDto);
+    List<TicketBouquetDto> saveAll(List<TicketBouquetDto> ticketBouquetDtoList);
+    TicketBouquetDto findById(long id);
 
-    TicketConfigDto findByTicketConfigId(String ticketConfigId);
+    TicketBouquetDto findByTicketBouquetId(String ticketBouquetId);
 
-    TicketBouquet getTicketConfig(String ticketConfigId);
+    TicketBouquet getTicketBouquet(String ticketBouquetId);
 
-    List<TicketConfigDto> findAll();
+    List<TicketBouquetDto> findAll();
 
-    TicketConfigDto update(String id, TicketConfigDto ticketConfigDto);
+    TicketBouquetDto update(String id, TicketBouquetDto ticketBouquetDto);
 
     void reserveTickets(int ticketCount, TicketBouquet bouquet);
 

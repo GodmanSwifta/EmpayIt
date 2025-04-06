@@ -5,7 +5,6 @@ import com.swifta.core.dto.MerchantDto;
 import com.swifta.core.responses.AppSuccessResponse;
 import com.swifta.core.service.MerchantService;
 import com.swifta.core.service.UtilityService;
-import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
@@ -20,12 +19,12 @@ import java.util.List;
 @RequestMapping("/v1/merchants")
 public class MerchantController {
 
-    private static MerchantService merchantService;
+    private final MerchantService merchantService;
 
     @PostMapping("")
     public ResponseEntity<?> create(MerchantDto merchantDto) {
 
-        merchantDto = merchantService.save(merchantDto);
+        merchantDto = merchantService.createMerchant(merchantDto);
         AppSuccessResponse<MerchantDto> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
                 ResponseStatusCode.OK, "Successful", merchantDto);
         return new ResponseEntity<>(successResponse, HttpStatus.OK);

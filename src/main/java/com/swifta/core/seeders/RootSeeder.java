@@ -42,8 +42,8 @@ public class RootSeeder implements CommandLineRunner, Ordered {
     @Override
     public void run(String... args) {
         //TODO: ENABLE
-        /*AuthUser user = createRootAuthUser();
-        createRootAdminUser(user);*/
+        AuthUser user = createRootAuthUser();
+        createRootAdminUser(user);
     }
 
     private AuthUser createRootAuthUser() {
@@ -90,11 +90,12 @@ public class RootSeeder implements CommandLineRunner, Ordered {
 
         List<Permission> permissions = this.permissionRepository.findAll();
 
-        Role adminRole = this.roleService.findByName("Super Admin");
+        Role adminRole = this.roleService.findByName("super_admin");
 
         if (adminRole == null) {
             adminRole = new Role();
-            adminRole.setName("Super Admin");
+            adminRole.setRoleId("superAdminRoleId");
+            adminRole.setName("super_admin");
             adminRole.setCreatedBy(authUser.getUserId());
             adminRole.setUpdatedBy(authUser.getUserId());
             adminRole.setPermissions(permissions);

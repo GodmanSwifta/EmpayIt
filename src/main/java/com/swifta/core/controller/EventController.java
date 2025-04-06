@@ -2,10 +2,10 @@ package com.swifta.core.controller;
 
 import com.swifta.core.constant.ResponseStatusCode;
 import com.swifta.core.dto.EventDto;
-import com.swifta.core.dto.TicketConfigDto;
+import com.swifta.core.dto.TicketBouquetDto;
 import com.swifta.core.responses.AppSuccessResponse;
 import com.swifta.core.ro.EventRequest;
-import com.swifta.core.ro.TicketConfigRequest;
+import com.swifta.core.ro.TicketBouquetRequest;
 import com.swifta.core.service.EventService;
 import com.swifta.core.service.TicketBouquetService;
 import com.swifta.core.service.UtilityService;
@@ -24,22 +24,22 @@ import java.util.List;
 @RequestMapping("/v1/events")
 public class EventController {
 
-    private static EventService eventService;
-    private static TicketBouquetService ticketBouquetService;
+    private final EventService eventService;
+    private final TicketBouquetService ticketBouquetService;
 
-    @PostMapping("")
-    public ResponseEntity<?> create(EventRequest eventRequest) {
+    @PostMapping
+    public ResponseEntity<?> create(EventRequest eventRequest) {//TODO: AZEEZ DO PROPER ENCAPSULATION
 
         EventDto eventDto = new EventDto(eventRequest);
-        eventDto = eventService.save(eventDto);
+        eventDto = eventService.createEvent(eventDto);
 
-        List<TicketConfigDto> ticketConfigDtoList = new ArrayList<>();
-        for(TicketConfigRequest ticketConfigRequest : eventRequest.getTicketConfigRequestList()) {
-            TicketConfigDto ticketConfigDto = new TicketConfigDto(ticketConfigRequest);
-            ticketConfigDto.setEvent(eventDto);
-            ticketConfigDtoList.add(ticketConfigDto);
+        List<TicketBouquetDto> ticketBouquetDtoList = new ArrayList<>();
+        for(TicketBouquetRequest ticketBouquetRequest : eventRequest.getTicketBouquetRequestList()) {
+            TicketBouquetDto ticketBouquetDto = new TicketBouquetDto(ticketBouquetRequest);
+            ticketBouquetDto.setEvent(eventDto);
+            ticketBouquetDtoList.add(ticketBouquetDto);
         }
-        ticketBouquetService.saveAll(ticketConfigDtoList);
+        ticketBouquetService.saveAll(ticketBouquetDtoList);
         AppSuccessResponse<EventDto> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
                 ResponseStatusCode.OK, "Successful", eventDto);
         return new ResponseEntity<>(successResponse, HttpStatus.OK);
@@ -62,7 +62,7 @@ public class EventController {
         return new ResponseEntity<>(successResponse, HttpStatus.OK);
     }
 
-    @GetMapping("")
+    @GetMapping
     public ResponseEntity<?> readAll() {
         List<EventDto> eventDtoList = eventService.findAll();
         AppSuccessResponse<List<EventDto>> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),

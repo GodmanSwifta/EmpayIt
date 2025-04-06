@@ -2,25 +2,21 @@ package com.swifta.core.dto;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.swifta.core.models.Merchant;
-import jakarta.persistence.*;
-import lombok.*;
-import lombok.experimental.SuperBuilder;
-import org.hibernate.annotations.CreationTimestamp;
-import org.hibernate.annotations.UpdateTimestamp;
-import org.springframework.format.annotation.DateTimeFormat;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
 
-@Getter
-@Setter
+@Data
+@Builder
 @AllArgsConstructor
 @NoArgsConstructor
 public class MerchantDto {
     @JsonIgnore
     private long id;
-
     private String merchantId;
-
     private String name;
     private String email;
     private boolean active;

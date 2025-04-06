@@ -37,8 +37,6 @@ public class Event {
     @Column(name = "number_of_ticket")
     private int numberOfTicket;
 
-    private Timestamp lastLogin;
-
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "merchant_id")
     private Merchant merchant;

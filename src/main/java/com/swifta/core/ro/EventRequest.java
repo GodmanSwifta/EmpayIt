@@ -29,7 +29,7 @@ public class EventRequest {
 
     private int numberOfTicket;
 
-    private List<TicketConfigRequest> ticketConfigRequestList;
+    private List<TicketBouquetRequest> ticketBouquetRequestList;
 
 
 

@@ -37,7 +37,7 @@ public class AdminUserDto {
     private AuthUserDto authUser;
 
 
-    private String roleName;
+    private String roleId;
 
     public AdminUserDto (String adminId, AuthUserRequest authUserRequest) {
         this(authUserRequest);
@@ -52,7 +52,7 @@ public class AdminUserDto {
         this.authUser.setEmail(authUserRequest.getEmail());
         this.authUser.setPhone(authUserRequest.getPhone());
         this.authUser.setMale(authUserRequest.getMale());
-        this.roleName = authUserRequest.getRole();
+        this.roleId = authUserRequest.getRole();
 
 
         this.active = authUserRequest.isActive();

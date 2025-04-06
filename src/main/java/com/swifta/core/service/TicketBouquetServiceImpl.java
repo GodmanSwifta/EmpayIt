@@ -1,6 +1,6 @@
 package com.swifta.core.service;
 
-import com.swifta.core.dto.TicketConfigDto;
+import com.swifta.core.dto.TicketBouquetDto;
 import com.swifta.core.errors.AppException;
 import com.swifta.core.errors.BadRequestException;
 import com.swifta.core.errors.ResourceNotFoundException;
@@ -19,50 +19,50 @@ public class TicketBouquetServiceImpl implements TicketBouquetService {
     private final TicketBouquetRepository bouquetRepository;
 
     @Override
-    public TicketConfigDto save(TicketConfigDto ticketConfigDto) {
-        TicketBouquet ticketBouquet = bouquetRepository.save(TicketConfigDto.toTicketConfig(ticketConfigDto));
-        return new TicketConfigDto(ticketBouquet);
+    public TicketBouquetDto save(TicketBouquetDto ticketBouquetDto) {
+        TicketBouquet ticketBouquet = bouquetRepository.save(TicketBouquetDto.toTicketBouquet(ticketBouquetDto));
+        return new TicketBouquetDto(ticketBouquet);
     }
 
     @Override
-    public List<TicketConfigDto> saveAll(List<TicketConfigDto> ticketConfigDtoList) {
-        List<TicketConfigDto> ticketConfigDtoList1 = new ArrayList<>();
-        for(TicketConfigDto ticketConfigDto : ticketConfigDtoList) {
-            ticketConfigDtoList1.add(save(ticketConfigDto));
+    public List<TicketBouquetDto> saveAll(List<TicketBouquetDto> ticketBouquetDtoList) {
+        List<TicketBouquetDto> ticketBouquetDtoList1 = new ArrayList<>();
+        for(TicketBouquetDto ticketBouquetDto : ticketBouquetDtoList) {
+            ticketBouquetDtoList1.add(save(ticketBouquetDto));
         }
-        return ticketConfigDtoList1;
+        return ticketBouquetDtoList1;
     }
 
     @Override
-    public TicketConfigDto findById(long id) {
+    public TicketBouquetDto findById(long id) {
         TicketBouquet ticketBouquet = bouquetRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("TicketConfig", "id", id));
-        return new TicketConfigDto(ticketBouquet);
+        return new TicketBouquetDto(ticketBouquet);
     }
 
     @Override
-    public TicketConfigDto findByTicketConfigId(String ticketConfigId) {
-        return new TicketConfigDto(getTicketConfig(ticketConfigId));
+    public TicketBouquetDto findByTicketBouquetId(String ticketBouquetId) {
+        return new TicketBouquetDto(getTicketBouquet(ticketBouquetId));
     }
 
     @Override
-    public TicketBouquet getTicketConfig(String ticketConfigId) {
-        return bouquetRepository.findByTicketBouquetId(ticketConfigId)
-                .orElseThrow(() -> new ResourceNotFoundException("TicketConfig", "ticketConfigId", ticketConfigId));
+    public TicketBouquet getTicketBouquet(String ticketBouquetId) {
+        return bouquetRepository.findByTicketBouquetId(ticketBouquetId)
+                .orElseThrow(() -> new ResourceNotFoundException("TicketConfig", "ticketConfigId", ticketBouquetId));
     }
 
     @Override
-    public List<TicketConfigDto> findAll() {
+    public List<TicketBouquetDto> findAll() {
         List<TicketBouquet> ticketBouquetList = bouquetRepository.findAll();
         return ticketBouquetList.stream()
-                .map(TicketConfigDto::new)
+                .map(TicketBouquetDto::new)
                 .toList();
     }
 
     @Override
-    public TicketConfigDto update(String ticketConfigId, TicketConfigDto ticketConfigDto) {
-        TicketConfigDto ticketConfigDtoExist = findByTicketConfigId(ticketConfigId);
-        ticketConfigDto.setId(ticketConfigDtoExist.getId());
-        return save(ticketConfigDto);
+    public TicketBouquetDto update(String ticketConfigId, TicketBouquetDto ticketBouquetDto) {
+        TicketBouquetDto ticketBouquetDtoExist = findByTicketBouquetId(ticketConfigId);
+        ticketBouquetDto.setId(ticketBouquetDtoExist.getId());
+        return save(ticketBouquetDto);
     }
 
     @Override

@@ -214,7 +214,7 @@ public class TransactionServiceImpl implements TransactionService {
         if (request.getTicketCount() < 1) {
             throw new BadRequestException("Ticket Count must be greater than or equal to one");
         }
-        var bouquet = bouquetService.getTicketConfig(request.getBouquetId());
+        var bouquet = bouquetService.getTicketBouquet(request.getBouquetId());
 
         reserveTicketsForPurchase(request.getTicketCount(), bouquet);
 

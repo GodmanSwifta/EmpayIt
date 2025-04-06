@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.Optional;
 
 public interface MerchantUserRepository extends JpaRepository<MerchantUser, Long> {
-    List<MerchantUser> findByMerchant(Merchant merchant);
+    List<MerchantUser> findByMerchant_MerchantId(String merchant);
 
     Optional<MerchantUser> findByUserId(String userId);
 }

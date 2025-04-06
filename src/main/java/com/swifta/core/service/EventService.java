@@ -6,7 +6,7 @@ import com.swifta.core.models.Event;
 import java.util.List;
 
 public interface EventService {
-    EventDto save(EventDto eventDto);
+    EventDto createEvent(EventDto eventDto);
     EventDto findById(long id);
 
     EventDto findByEventId(String eventId);

@@ -1,53 +1,61 @@
 package com.swifta.core.helper;
 
+import org.apache.commons.lang3.RandomStringUtils;
+
+import java.time.LocalDateTime;
+
 public class IdConfig {
     //TODO: GENERATE ID STRATEGY
 
+    private static String generationStrategy(String entity) {
+        return entity + LocalDateTime.now() + "-" + RandomStringUtils.randomNumeric(6);
+    }
+
     public static String generateRoleId() {
-        return "";
+        return generationStrategy("rl-");
     }
 
     public static String generatePermissionId() {
-        return "";
+        return generationStrategy("pem-");
     }
 
     public static String generateAuthUserId() {
-        return "";
+        return generationStrategy("auth-");
     }
 
     public static String generateAdminId() {
-        return "";
+        return generationStrategy("adm-");
     }
 
     public static String generateEventId() {
-        return "";
+        return generationStrategy("evt-");
     }
 
     public static String generateMerchantId() {
-        return "";
+        return generationStrategy("mer-");
     }
 
     public static String generateAgentId() {
-        return "";
+        return generationStrategy("agt-");
     }
 
     public static String generateCustomerId() {
-        return "";
+        return generationStrategy("cus-");
     }
 
     public static String generateBouquetId() {
-        return "";
+        return generationStrategy("tbqq-");
     }
 
     public static String generateTicketId() {
-        return "";
+        return generationStrategy("tid-");
     }
 
     public static String generateTransactionId() {
-        return "";
+        return generationStrategy("trx-");
     }
 
     public static String generateTransactionReference() {
-        return "";
+        return generationStrategy("txref-");
     }
 }

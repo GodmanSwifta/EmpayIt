@@ -1,15 +1,10 @@
 package com.swifta.core.dto;
 
 import com.swifta.core.models.*;
-import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import lombok.experimental.SuperBuilder;
-import org.hibernate.annotations.CreationTimestamp;
-import org.hibernate.annotations.UpdateTimestamp;
-import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.LocalDateTime;
 
@@ -40,7 +35,7 @@ public class TicketDto {
 
     private int transaction;
 
-    private TicketConfigDto config;
+    private TicketBouquetDto config;
 
 
     private LocalDateTime createdAt;

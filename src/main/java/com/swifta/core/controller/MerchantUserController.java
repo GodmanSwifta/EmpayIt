@@ -25,10 +25,10 @@ import java.util.List;
 @RequestMapping("/v1/merchant-users")
 public class MerchantUserController {
 
-    private static MerchantUserService merchantUserService;
-    private static RoleService roleService;
-    private static MerchantService merchantService;
-    private static AuthUserService authUserService;
+    private final MerchantUserService merchantUserService;
+    private final RoleService roleService;
+    private final MerchantService merchantService;
+    private final AuthUserService authUserService;
 
     @PostMapping("")
     public ResponseEntity<?> create(AuthUserRequest authUserRequest) {

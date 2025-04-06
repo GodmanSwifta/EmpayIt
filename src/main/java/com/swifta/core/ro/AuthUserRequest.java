@@ -1,12 +1,11 @@
 package com.swifta.core.ro;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.validation.constraints.NotEmpty;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.Builder;
+import lombok.Data;
 
-@Getter
-@Setter
+@Data
+@Builder
 public class AuthUserRequest {
     @NotEmpty(message = "Email is Required")
     private String email;
@@ -22,5 +21,6 @@ public class AuthUserRequest {
     private String phone;
     @NotEmpty(message = "Male is Required")
     private int male;
-    private boolean active = true;
+    private boolean active;
+    private String merchantId;
 }

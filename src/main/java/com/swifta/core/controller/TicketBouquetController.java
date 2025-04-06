@@ -1,7 +1,7 @@
 package com.swifta.core.controller;
 
 import com.swifta.core.constant.ResponseStatusCode;
-import com.swifta.core.dto.TicketConfigDto;
+import com.swifta.core.dto.TicketBouquetDto;
 import com.swifta.core.responses.AppSuccessResponse;
 import com.swifta.core.service.TicketBouquetService;
 import com.swifta.core.service.UtilityService;
@@ -21,36 +21,36 @@ public class TicketBouquetController {
 
     private final TicketBouquetService ticketBouquetService;
 
-    @PostMapping("")
-    public ResponseEntity<?> create(TicketConfigDto ticketConfigDto) {
+    @PostMapping
+    public ResponseEntity<AppSuccessResponse<TicketBouquetDto>> create(TicketBouquetDto ticketBouquetDto) {
 
-        ticketConfigDto = ticketBouquetService.save(ticketConfigDto);
-        AppSuccessResponse<TicketConfigDto> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
-                ResponseStatusCode.OK, "Successful", ticketConfigDto);
+        ticketBouquetDto = ticketBouquetService.save(ticketBouquetDto);
+        AppSuccessResponse<TicketBouquetDto> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
+                ResponseStatusCode.OK, "Successful", ticketBouquetDto);
         return new ResponseEntity<>(successResponse, HttpStatus.OK);
     }
 
     @PutMapping("/{ticketConfigId}")
-    public ResponseEntity<?> update(@PathVariable String ticketConfigId, TicketConfigDto ticketConfigDto) {
-        ticketConfigDto = ticketBouquetService.update(ticketConfigId, ticketConfigDto);
-        AppSuccessResponse<TicketConfigDto> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
-                ResponseStatusCode.OK, "Successful", ticketConfigDto);
+    public ResponseEntity<AppSuccessResponse<TicketBouquetDto>> update(@PathVariable String ticketConfigId, TicketBouquetDto ticketBouquetDto) {
+        ticketBouquetDto = ticketBouquetService.update(ticketConfigId, ticketBouquetDto);
+        AppSuccessResponse<TicketBouquetDto> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
+                ResponseStatusCode.OK, "Successful", ticketBouquetDto);
         return new ResponseEntity<>(successResponse, HttpStatus.OK);
     }
 
     @GetMapping("/{ticketConfigId}")
-    public ResponseEntity<?> readById(@PathVariable String ticketConfigId) {
-        TicketConfigDto ticketConfigDto = ticketBouquetService.findByTicketConfigId(ticketConfigId);
-        AppSuccessResponse<TicketConfigDto> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
-                ResponseStatusCode.OK, "Successful", ticketConfigDto);
+    public ResponseEntity<AppSuccessResponse<TicketBouquetDto>> readById(@PathVariable String ticketConfigId) {
+        TicketBouquetDto ticketBouquetDto = ticketBouquetService.findByTicketBouquetId(ticketConfigId);
+        AppSuccessResponse<TicketBouquetDto> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
+                ResponseStatusCode.OK, "Successful", ticketBouquetDto);
         return new ResponseEntity<>(successResponse, HttpStatus.OK);
     }
 
-    @GetMapping("")
-    public ResponseEntity<?> readAll() {
-        List<TicketConfigDto> ticketConfigDtoList = ticketBouquetService.findAll();
-        AppSuccessResponse<List<TicketConfigDto>> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
-                ResponseStatusCode.OK, "Successful", ticketConfigDtoList);
+    @GetMapping
+    public ResponseEntity<AppSuccessResponse<List<TicketBouquetDto>>> readAll() {
+        List<TicketBouquetDto> ticketBouquetDtoList = ticketBouquetService.findAll();
+        AppSuccessResponse<List<TicketBouquetDto>> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
+                ResponseStatusCode.OK, "Successful", ticketBouquetDtoList);
         return new ResponseEntity<>(successResponse, HttpStatus.OK);
     }
 }

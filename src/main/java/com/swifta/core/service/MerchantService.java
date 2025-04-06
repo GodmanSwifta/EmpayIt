@@ -4,10 +4,9 @@ import com.swifta.core.dto.MerchantDto;
 import com.swifta.core.models.Merchant;
 
 import java.util.List;
-import java.util.Optional;
 
 public interface MerchantService {
-    MerchantDto save(MerchantDto merchantDto);
+    MerchantDto createMerchant(MerchantDto merchantDto);
     MerchantDto findById(long id);
     List<MerchantDto> findAll();
     MerchantDto findByMerchantId(String merchantId);

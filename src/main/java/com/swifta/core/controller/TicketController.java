@@ -3,7 +3,6 @@ package com.swifta.core.controller;
 import com.swifta.core.constant.ResponseStatusCode;
 import com.swifta.core.dto.TicketDto;
 import com.swifta.core.responses.AppSuccessResponse;
-import com.swifta.core.service.EventService;
 import com.swifta.core.service.TicketService;
 import com.swifta.core.service.UtilityService;
 import lombok.RequiredArgsConstructor;
@@ -22,8 +21,8 @@ public class TicketController {
 
     private final TicketService ticketService;
 
-    @PostMapping("")
-    public ResponseEntity<?> create(TicketDto ticketDto) {
+    @PostMapping
+    public ResponseEntity<AppSuccessResponse<TicketDto>> create(TicketDto ticketDto) {
 
         ticketDto = ticketService.save(ticketDto);
         AppSuccessResponse<TicketDto> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
@@ -32,7 +31,7 @@ public class TicketController {
     }
 
     @PutMapping("/{ticketId}")
-    public ResponseEntity<?> update(@PathVariable String ticketId, TicketDto ticketDto) {
+    public ResponseEntity<AppSuccessResponse<TicketDto>> update(@PathVariable String ticketId, TicketDto ticketDto) {
         ticketDto = ticketService.update(ticketId, ticketDto);
         AppSuccessResponse<TicketDto> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
                 ResponseStatusCode.OK, "Successful", ticketDto);
@@ -40,15 +39,15 @@ public class TicketController {
     }
 
     @GetMapping("/{ticketId}")
-    public ResponseEntity<?> readById(@PathVariable String ticketId) {
+    public ResponseEntity<AppSuccessResponse<TicketDto>> readById(@PathVariable String ticketId) {
         TicketDto ticketDto = ticketService.findByTicketId(ticketId);
         AppSuccessResponse<TicketDto> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
                 ResponseStatusCode.OK, "Successful", ticketDto);
         return new ResponseEntity<>(successResponse, HttpStatus.OK);
     }
 
-    @GetMapping("")
-    public ResponseEntity<?> readAll() {
+    @GetMapping
+    public ResponseEntity<AppSuccessResponse<List<TicketDto>>> readAll() {
         List<TicketDto> ticketDtoList = ticketService.findAll();
         AppSuccessResponse<List<TicketDto>> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
                 ResponseStatusCode.OK, "Successful", ticketDtoList);

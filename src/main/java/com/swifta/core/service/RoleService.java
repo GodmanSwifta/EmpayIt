@@ -47,6 +47,10 @@ public class RoleService {
         return roleRepository.findByName(name);
     }
 
+    public Role findByRoleId(String roleId) {
+        return roleRepository.findByRoleId(roleId);
+    }
+
     public Object findAll(int page, int pageSize) {
 
 

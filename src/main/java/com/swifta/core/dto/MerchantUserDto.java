@@ -35,13 +35,13 @@ public class MerchantUserDto {
 
     private String merchantId;
 
-    private String roleName;
+    private String roleId;
 
     public MerchantUserDto(MerchantUser merchantUser) {
         this.id = merchantUser.getId();
         this.userId = merchantUser.getUserId();
         this.merchantId = merchantUser.getMerchant().getMerchantId();
-        this.roleName = merchantUser.getRole().getName();
+        this.roleId = merchantUser.getRole().getRoleId();
         this.active = merchantUser.isActive();
         this.authUser = new AuthUserDto(merchantUser.getAuthUser());
         this.owner = merchantUser.isOwner();
@@ -59,7 +59,7 @@ public class MerchantUserDto {
         this.authUser.setLastName(authUserRequest.getLastName());
         this.authUser.setPhone(authUserRequest.getPhone());
         this.authUser.setMale(authUserRequest.getMale());
-        this.roleName = authUserRequest.getRole();
+        this.roleId = authUserRequest.getRole();
 
 
         this.active = authUserRequest.isActive();

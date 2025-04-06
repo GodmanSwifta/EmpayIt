@@ -17,5 +17,5 @@ public interface AuthUserService {
 
     String generateUserId();
 
-    SharedUserDetails createAurthUser(AuthUserRequest authUserRequest);
+    SharedUserDetails createAuthUser(AuthUserRequest authUserRequest);
 }

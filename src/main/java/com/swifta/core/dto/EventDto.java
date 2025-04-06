@@ -1,17 +1,15 @@
 package com.swifta.core.dto;
 
+import com.swifta.core.helper.IdConfig;
 import com.swifta.core.models.Event;
 import com.swifta.core.ro.EventRequest;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 import java.sql.Timestamp;
 import java.time.LocalDateTime;
 
-@Getter
-@Setter
+@Data
+@Builder
 @AllArgsConstructor
 @NoArgsConstructor
 public class EventDto {
@@ -19,6 +17,7 @@ public class EventDto {
     private long id;
 
     private String eventId;
+    private String merchantId;
 
     private String name;
 
@@ -61,6 +60,8 @@ public class EventDto {
         this.createdAt = LocalDateTime.now();
         this.updatedAt = LocalDateTime.now();
         this.active = true;
+        this.eventId = IdConfig.generateEventId();
+        this.merchantId = eventRequest.getMerchantId();
         this.numberOfTicket = eventRequest.getNumberOfTicket();
 
 //        this.time = eventRo.getTime();

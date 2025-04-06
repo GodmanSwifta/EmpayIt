@@ -6,6 +6,7 @@ import com.swifta.core.helper.IdConfig;
 import com.swifta.core.models.Merchant;
 import com.swifta.core.repository.MerchantRepository;
 import lombok.RequiredArgsConstructor;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -18,10 +19,16 @@ public class MerchantServiceImpl implements MerchantService {
     private final MerchantRepository merchantRepository;
 
     @Override
-    public MerchantDto save(MerchantDto merchantDto) {
-        Merchant merchant = merchantRepository.save(MerchantDto.toMerchant(merchantDto));
-        merchant.setMerchantId(IdConfig.generateMerchantId());
+    public MerchantDto createMerchant(MerchantDto merchantDto) {
+        Merchant merchant = save(MerchantDto.toMerchant(merchantDto));
+        if (StringUtils.isEmpty(merchantDto.getMerchantId())) {
+            merchant.setMerchantId(IdConfig.generateMerchantId());
+        }
         return new MerchantDto(merchant);
+    }
+
+    private Merchant save(Merchant merchant) {
+        return merchantRepository.save(merchant);
     }
 
     @Override
@@ -53,9 +60,14 @@ public class MerchantServiceImpl implements MerchantService {
 
     @Override
     public MerchantDto update(String merchantId, MerchantDto merchantDto) {
-        MerchantDto merchantDtoExist = findByMerchantId(merchantId);
-        merchantDto.setId(merchantDtoExist.getId());
-        return save(merchantDto);
+        Merchant merchant = getByMerchantId(merchantId);
+        if (StringUtils.isNotEmpty(merchantDto.getName())) {
+            merchant.setName(merchantDto.getName());
+        }
+        if (StringUtils.isNotEmpty(merchantDto.getEmail())) {
+            merchant.setEmail(merchantDto.getEmail());
+        }
+        return new MerchantDto(save(merchant));
 
     }
 }

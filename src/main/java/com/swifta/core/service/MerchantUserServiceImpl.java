@@ -1,13 +1,11 @@
 package com.swifta.core.service;
 
 import com.swifta.core.dto.AuthUserDto;
-import com.swifta.core.dto.MerchantDto;
-import com.swifta.core.dto.MerchantUserDto;
 import com.swifta.core.dto.MerchantUserDto;
 import com.swifta.core.errors.ResourceNotFoundException;
-import com.swifta.core.models.*;
-import com.swifta.core.repository.AuthUserRepository;
-import com.swifta.core.repository.MerchantRepository;
+import com.swifta.core.models.AuthUser;
+import com.swifta.core.models.MerchantUser;
+import com.swifta.core.models.SharedUserDetails;
 import com.swifta.core.repository.MerchantUserRepository;
 import com.swifta.core.ro.AuthUserRequest;
 import lombok.RequiredArgsConstructor;
@@ -19,16 +17,15 @@ import java.util.Optional;
 
 @RequiredArgsConstructor
 @Service
-public class MerchantUserServiceImpl implements MerchantUserService{
+public class MerchantUserServiceImpl implements MerchantUserService {
 
     private final MerchantUserRepository merchantUserRepository;
 //    private final AuthUserService authUserService;
 //    private final RoleService roleService;
-    private final MerchantService merchantService;
 
-    private static MerchantUserService merchantUserService;
-    private static RoleService roleService;
-    private static AuthUserService authUserService;
+    private final MerchantService merchantService;
+    private final RoleService roleService;
+    private final AuthUserService authUserService;
 //    @Override
 //    public MerchantUserDto save(MerchantUserDto merchantUserDto) {
 //        AuthUserDto authUserDto = merchantUserDto.getAuthUser();
@@ -69,8 +66,7 @@ public class MerchantUserServiceImpl implements MerchantUserService{
 
     @Override
     public List<SharedUserDetails> findByMerchantId(String merchantId) {
-        MerchantDto merchantDto = merchantService.findByMerchantId(merchantId);
-        List<MerchantUser> merchantUserList = merchantUserRepository.findByMerchant(MerchantDto.toMerchant(merchantDto));
+        List<MerchantUser> merchantUserList = merchantUserRepository.findByMerchant_MerchantId(merchantId);
         List<SharedUserDetails> merchantUserDtoList = new ArrayList<>();
         merchantUserList.stream().forEach(x -> {
             merchantUserDtoList.add(x);
@@ -83,7 +79,7 @@ public class MerchantUserServiceImpl implements MerchantUserService{
         MerchantUser merchantUser = null;
         MerchantUserDto merchantUserDto = null;
         AuthUserDto authUserDto = authUserService.findByEmail(authUserRequest.getEmail());
-        if(authUserDto != null) {
+        if (authUserDto != null) {
             merchantUserDto = new MerchantUserDto(authUserDto);
         } else {
             authUserDto = new AuthUserDto(authUserRequest);
@@ -92,9 +88,9 @@ public class MerchantUserServiceImpl implements MerchantUserService{
             merchantUserDto = new MerchantUserDto(authUserDto);
         }
         merchantUser = MerchantUserDto.toMerchantUser(merchantUserDto);
-        merchantUser.setRole(roleService.findByName(merchantUserDto.getRoleName()));
-        merchantUser.setMerchant(MerchantDto.toMerchant(merchantService.findByMerchantId(merchantUserDto.getMerchantId())));
-        SharedUserDetails sharedUserDetails = merchantUserService.save(merchantUser);
+        merchantUser.setRole(roleService.findByRoleId(merchantUserDto.getRoleId()));
+        merchantUser.setMerchant(merchantService.getByMerchantId(authUserRequest.getMerchantId()));
+        SharedUserDetails sharedUserDetails = save(merchantUser);
         return sharedUserDetails;
     }
 
@@ -119,7 +115,7 @@ public class MerchantUserServiceImpl implements MerchantUserService{
     @Override
     public <T extends SharedUserDetails> SharedUserDetails update(String userId, T user) {
         SharedUserDetails sharedUserDetails = findById(userId);
-        ((MerchantUser)user).setId(((MerchantUser)sharedUserDetails).getId());
+//        ((MerchantUser)user).setId(((MerchantUser)sharedUserDetails).getId());//TODO: AZEEZ EXPLAIN
         return save(user);
 
     }

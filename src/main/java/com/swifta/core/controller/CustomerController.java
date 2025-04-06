@@ -21,7 +21,7 @@ import java.util.List;
 @RequestMapping("/v1/customers")
 public class CustomerController {
 
-    private static CustomerService customerService;
+    private final CustomerService customerService;
 
     @PostMapping("")
     public ResponseEntity<?> create(CustomerDto customerDto) {

@@ -43,7 +43,7 @@ public class AdminUser implements SharedUserDetails {
     @DateTimeFormat(pattern = "dd/MM/yyyy HH:mm:ss")
     private LocalDateTime tokenSentAt;
 
-    @OneToOne(cascade = CascadeType.PERSIST)
+    @OneToOne(cascade = CascadeType.MERGE)
     @JoinColumn(name = "auth_user_id")
     private AuthUser authUser;
 
