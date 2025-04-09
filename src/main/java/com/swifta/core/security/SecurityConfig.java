@@ -56,10 +56,6 @@ public class SecurityConfig {
                                         "/swagger-ui/**",
                                         "/webjars/**",
                                         "/actuator/**",
-                                        "/v1/admin-users/**",
-                                        "/v1/merchant-users/**",
-                                        "/v1/merchants/**",
-                                        "/v1/events/**",
                                         "/prometheus")
                                 .permitAll()
                                 .requestMatchers(HttpMethod.POST, "/v1/auth/**")
