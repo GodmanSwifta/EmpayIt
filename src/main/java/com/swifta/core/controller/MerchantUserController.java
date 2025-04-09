@@ -30,8 +30,9 @@ public class MerchantUserController {
     private final MerchantService merchantService;
     private final AuthUserService authUserService;
 
+    //tested
     @PostMapping("")
-    public ResponseEntity<?> create(AuthUserRequest authUserRequest) {
+    public ResponseEntity<?> create(@RequestBody AuthUserRequest authUserRequest) {
 
         SharedUserDetails sharedUserDetails = merchantUserService.createMerchantUser(authUserRequest);
 
@@ -39,9 +40,9 @@ public class MerchantUserController {
                 ResponseStatusCode.OK, "Successful", sharedUserDetails);
         return new ResponseEntity<>(successResponse, HttpStatus.OK);
     }
-
+    //tested
     @PutMapping("/{merchantId}")
-    public ResponseEntity<?> update(@PathVariable String merchantId, AuthUserRequest authUserRequest) {
+    public ResponseEntity<?> update(@PathVariable String merchantId, @RequestBody AuthUserRequest authUserRequest) {
         MerchantUserDto merchantUserDto = new MerchantUserDto(merchantId, authUserRequest);
         MerchantUser merchantUser = MerchantUserDto.toMerchantUser(merchantUserDto);
         SharedUserDetails sharedUserDetails = merchantUserService.update(merchantId, merchantUser);
@@ -49,12 +50,21 @@ public class MerchantUserController {
                 ResponseStatusCode.OK, "Successful", sharedUserDetails);
         return new ResponseEntity<>(successResponse, HttpStatus.OK);
     }
-
-    @GetMapping("/{id}")
-    public ResponseEntity<?> readById(@PathVariable String id) {
+    //TODO: @Adesire, This returning billions of duplicated due to SharedUserDetails, am confused
+    @GetMapping("/merchant/{id}")
+    public ResponseEntity<?> readByMerchantId(@PathVariable String id) {
         List<SharedUserDetails> sharedUserDetailsList = merchantUserService.findByMerchantId(id);
         AppSuccessResponse<List<SharedUserDetails>> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
                 ResponseStatusCode.OK, "Successful", sharedUserDetailsList);
+        return new ResponseEntity<>(successResponse, HttpStatus.OK);
+    }
+
+    //TODO: @Adesire, This returning billions of duplicated due to SharedUserDetails, am confused
+    @GetMapping("/{id}")
+    public ResponseEntity<?> readByMerchantUserId(@PathVariable String id) {
+        SharedUserDetails sharedUserDetails = merchantUserService.findById(id);
+        AppSuccessResponse<SharedUserDetails> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
+                ResponseStatusCode.OK, "Successful", sharedUserDetails);
         return new ResponseEntity<>(successResponse, HttpStatus.OK);
     }
 

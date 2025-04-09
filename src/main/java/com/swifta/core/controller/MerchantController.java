@@ -3,6 +3,7 @@ package com.swifta.core.controller;
 import com.swifta.core.constant.ResponseStatusCode;
 import com.swifta.core.dto.MerchantDto;
 import com.swifta.core.responses.AppSuccessResponse;
+import com.swifta.core.ro.MerchantRequest;
 import com.swifta.core.service.MerchantService;
 import com.swifta.core.service.UtilityService;
 import lombok.RequiredArgsConstructor;
@@ -20,24 +21,25 @@ import java.util.List;
 public class MerchantController {
 
     private final MerchantService merchantService;
-
+    //tested
     @PostMapping("")
-    public ResponseEntity<?> create(MerchantDto merchantDto) {
+    public ResponseEntity<?> create(@RequestBody MerchantRequest merchantRequest) {
 
-        merchantDto = merchantService.createMerchant(merchantDto);
+        MerchantDto merchantDto = merchantService.createMerchant(merchantRequest);
         AppSuccessResponse<MerchantDto> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
                 ResponseStatusCode.OK, "Successful", merchantDto);
         return new ResponseEntity<>(successResponse, HttpStatus.OK);
     }
 
+    //tested
     @PutMapping("/{id}")
-    public ResponseEntity<?> update(@PathVariable String id, MerchantDto merchantDto) {
-        merchantDto = merchantService.update(id, merchantDto);
+    public ResponseEntity<?> update(@PathVariable String id, @RequestBody MerchantRequest merchantRequest) {
+        MerchantDto merchantDto = merchantService.update(id, merchantRequest);
         AppSuccessResponse<MerchantDto> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
                 ResponseStatusCode.OK, "Successful", merchantDto);
         return new ResponseEntity<>(successResponse, HttpStatus.OK);
     }
-
+    //tested
     @GetMapping("/{id}")
     public ResponseEntity<?> readById(@PathVariable String id) {
         MerchantDto merchantDto = merchantService.findByMerchantId(id);
@@ -45,7 +47,7 @@ public class MerchantController {
                 ResponseStatusCode.OK, "Successful", merchantDto);
         return new ResponseEntity<>(successResponse, HttpStatus.OK);
     }
-
+    //tested
     @GetMapping("")
     public ResponseEntity<?> readAll() {
         List<MerchantDto> merchantDtoList = merchantService.findAll();

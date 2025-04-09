@@ -23,21 +23,23 @@ import org.springframework.web.bind.annotation.*;
 public class AdminUserController {
 
     private final AdminService adminService;
-    private final RoleService roleService;
-    private final AuthUserService authUserService;
 
+    //tested
     @PostMapping
-    public ResponseEntity<AppSuccessResponse<SharedUserDetails>> create(AuthUserRequest authUserRequest) {
+    public ResponseEntity<AppSuccessResponse<SharedUserDetails>> create(@RequestBody AuthUserRequest authUserRequest) {
 
-        SharedUserDetails sharedUserDetails = authUserService.createAuthUser(authUserRequest);
+        SharedUserDetails sharedUserDetails = adminService.createAdminUser(authUserRequest);
 
         AppSuccessResponse<SharedUserDetails> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
                 ResponseStatusCode.OK, "Successful", sharedUserDetails);
         return new ResponseEntity<>(successResponse, HttpStatus.OK);
     }
 
+    //tested
     @PutMapping("/{id}")
-    public ResponseEntity<AppSuccessResponse<SharedUserDetails>> update(@PathVariable String id, AuthUserRequest authUserRequest) {
+    public ResponseEntity<AppSuccessResponse<SharedUserDetails>> update(@PathVariable String id, @RequestBody AuthUserRequest authUserRequest) {
+        System.out.println(authUserRequest.getFirstName());
+        System.out.println(id);
         AdminUserDto adminUserDto = new AdminUserDto(id, authUserRequest);
         AdminUser adminUser = AdminUserDto.toAdminUser(adminUserDto);
         SharedUserDetails sharedUserDetails = adminService.update(id, adminUser);
@@ -46,11 +48,12 @@ public class AdminUserController {
         return new ResponseEntity<>(successResponse, HttpStatus.OK);
     }
 
+    //TODO: @Adesire, This returning billions of duplicated due to SharedUserDetails, am confused
     @GetMapping("/{id}")
     public ResponseEntity<AppSuccessResponse<SharedUserDetails>> readById(@PathVariable String id) {
-        SharedUserDetails sharedUserDetails = adminService.findById(id);
+        AdminUser adminUser = (AdminUser) adminService.findById(id);
         AppSuccessResponse<SharedUserDetails> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
-                ResponseStatusCode.OK, "Successful", sharedUserDetails);
+                ResponseStatusCode.OK, "Successful", adminUser);
         return new ResponseEntity<>(successResponse, HttpStatus.OK);
     }
 

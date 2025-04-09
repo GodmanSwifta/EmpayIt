@@ -18,6 +18,8 @@ public interface MerchantUserService extends ShareUserDetailsService {
     List<SharedUserDetails> findByMerchantId(String merchantId);
 
     SharedUserDetails createMerchantUser(AuthUserRequest authUserRequest);
+
+    String generateMerchantUserId();
 //    List<MerchantUserDto> findByMerchantId(String merchantId);
 
 //    MerchantUserDto update(String id, MerchantUserDto merchantUserDto);

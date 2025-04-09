@@ -76,7 +76,7 @@ public class MerchantUserDto {
         merchantUser.setRole(null);
         merchantUser.setUserId(merchantUserDto.getUserId());
         merchantUser.setAuthUser(AuthUserDto.toAuthUser(merchantUserDto.getAuthUser()));
-
+        merchantUser.setActive(merchantUserDto.isActive());
         return merchantUser;
     }
 

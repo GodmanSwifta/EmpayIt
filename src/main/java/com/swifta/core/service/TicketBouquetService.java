@@ -1,8 +1,10 @@
 package com.swifta.core.service;
 
 
+import com.swifta.core.dto.EventDto;
 import com.swifta.core.dto.TicketBouquetDto;
 import com.swifta.core.models.TicketBouquet;
+import com.swifta.core.ro.TicketBouquetRequest;
 
 import java.util.List;
 
@@ -22,4 +24,6 @@ public interface TicketBouquetService {
     void reserveTickets(int ticketCount, TicketBouquet bouquet);
 
     void unReserveTickets(int ticketCount, TicketBouquet bouquet);
+
+    List<TicketBouquetDto> createTicketBouquet(EventDto eventDto, List<TicketBouquetRequest> ticketBouquetRequestList);
 }

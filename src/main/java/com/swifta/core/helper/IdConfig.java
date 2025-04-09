@@ -58,4 +58,8 @@ public class IdConfig {
     public static String generateTransactionReference() {
         return generationStrategy("txref-");
     }
+
+    public static String generateMerchantUserId() {
+        return generationStrategy("mer_user-");
+    }
 }

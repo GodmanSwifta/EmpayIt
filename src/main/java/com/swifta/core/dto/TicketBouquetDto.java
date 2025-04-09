@@ -4,6 +4,7 @@ package com.swifta.core.dto;
 import com.swifta.core.models.TicketBouquet;
 import com.swifta.core.ro.TicketBouquetRequest;
 import lombok.*;
+import java.time.format.DateTimeFormatter;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -18,7 +19,7 @@ public class TicketBouquetDto {
 
     private String name;
 
-    private String ticketConfigId;
+    private String ticketBouquetId;
 
     private BigDecimal amount;
 
@@ -26,36 +27,39 @@ public class TicketBouquetDto {
 
     private EventDto event;
 
-    private LocalDateTime createdAt;
+    private String createdAt;
 
-    private LocalDateTime updatedAt;
+    private String updatedAt;
 
     public TicketBouquetDto(TicketBouquet ticketBouquet) {
+        DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
         this.id = ticketBouquet.getId();
-        this.ticketConfigId = ticketBouquet.getTicketBouquetId();
+        this.ticketBouquetId = ticketBouquet.getTicketBouquetId();
         this.status = ticketBouquet.getStatus();
         this.name = ticketBouquet.getName();
-        this.createdAt = ticketBouquet.getCreatedAt();
-        this.updatedAt = ticketBouquet.getUpdatedAt();
+        this.createdAt = ticketBouquet.getCreatedAt().format(dtf);
+        this.updatedAt = ticketBouquet.getUpdatedAt().format(dtf);
         this.amount = ticketBouquet.getAmount();
     }
 
     public TicketBouquetDto(TicketBouquetRequest ticketBouquetRequest) {
+        DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
         this.name = ticketBouquetRequest.getName();
-        this.createdAt = LocalDateTime.now();
-        this.updatedAt = LocalDateTime.now();
+        this.createdAt = LocalDateTime.now().format(dtf);
+        this.updatedAt = LocalDateTime.now().format(dtf);
         this.amount = ticketBouquetRequest.getAmount();
     }
 
     public static TicketBouquet toTicketBouquet(TicketBouquetDto ticketBouquetDto) {
+        DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
         TicketBouquet ticketBouquet = new TicketBouquet();
         ticketBouquet.setId(ticketBouquetDto.getId());
-        ticketBouquet.setTicketBouquetId(ticketBouquetDto.getTicketConfigId());
+        ticketBouquet.setTicketBouquetId(ticketBouquetDto.getTicketBouquetId());
         ticketBouquet.setStatus(ticketBouquetDto.getStatus());
         ticketBouquet.setAmount(ticketBouquetDto.getAmount());
         ticketBouquet.setName(ticketBouquetDto.getName());
-        ticketBouquet.setCreatedAt(ticketBouquetDto.getCreatedAt());
-        ticketBouquet.setUpdatedAt(ticketBouquetDto.getUpdatedAt());
+        ticketBouquet.setCreatedAt(ticketBouquetDto.getCreatedAt() != null ? LocalDateTime.parse(ticketBouquetDto.getCreatedAt(), dtf) : null);
+        ticketBouquet.setUpdatedAt(ticketBouquetDto.getUpdatedAt() != null ? LocalDateTime.parse(ticketBouquetDto.getUpdatedAt(), dtf) : null);
         ticketBouquet.setEvent(EventDto.toEvent(ticketBouquetDto.getEvent()));
 
         return ticketBouquet;

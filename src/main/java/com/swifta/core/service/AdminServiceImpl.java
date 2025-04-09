@@ -1,13 +1,21 @@
 package com.swifta.core.service;
 
+import com.swifta.core.dto.AdminUserDto;
+import com.swifta.core.dto.AuthUserDto;
 import com.swifta.core.errors.ResourceNotFoundException;
+import com.swifta.core.helper.IdConfig;
 import com.swifta.core.models.AdminUser;
 import com.swifta.core.models.AuthUser;
 import com.swifta.core.models.SharedUserDetails;
 import com.swifta.core.repository.AdminUserRepository;
+import com.swifta.core.ro.AuthUserRequest;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
 
@@ -17,6 +25,8 @@ import java.util.Optional;
 public class AdminServiceImpl implements AdminService {
 
     private final AdminUserRepository repository;
+    private final AuthUserService authUserService;
+    private final RoleService roleService;
 
     @Override
     public SharedUserDetails findById(String id) {
@@ -31,7 +41,13 @@ public class AdminServiceImpl implements AdminService {
 
     @Override
     public <T extends SharedUserDetails> SharedUserDetails update(String userId, T user) {
-        return null;
+        AdminUser adminUserExist = (AdminUser) findById(userId);
+        AuthUserDto authUserDto = authUserService.update(adminUserExist.getAuthUser().getUserId(), new AuthUserDto(user.getAuthUser()));
+
+        AuthUser authUser = AuthUserDto.toAuthUser(authUserDto);
+        adminUserExist.setAuthUser(authUser);
+
+        return adminUserExist;
     }
 
     @Override
@@ -43,5 +59,41 @@ public class AdminServiceImpl implements AdminService {
     @Override
     public boolean isUserEmpty() {
         return repository.count() == 0;
+    }
+
+    @Transactional
+    @Override
+    public SharedUserDetails createAdminUser(AuthUserRequest authUserRequest) {
+        AdminUser adminUser = null;
+        AdminUserDto adminUserDto = null;
+        AuthUserDto authUserDto = authUserService.findByEmail(authUserRequest.getEmail());
+        if(authUserDto != null) {
+            adminUserDto = new AdminUserDto(authUserDto);
+        } else {
+            authUserDto = new AuthUserDto(authUserRequest);
+            authUserDto.setUserId(authUserService.generateUserId());
+            authUserDto = authUserService.save(authUserDto);
+            adminUserDto = new AdminUserDto(authUserDto);
+        }
+        adminUser = AdminUserDto.toAdminUser(adminUserDto);
+        adminUser.setRole(roleService.findByName(authUserRequest.getRole()));
+        adminUser.setAdminId(generateAdminUserId());
+        //TODO: After implementing Authentication
+        //adminUser.setCreator(getLoggedInUser());
+        SharedUserDetails sharedUserDetails = save(adminUser);
+        return sharedUserDetails;
+    }
+
+    private String getLoggedInUser() {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String userEmail = authentication.getName();
+        if(authUserService.findByEmail(userEmail) == null)
+            throw new ResourceNotFoundException("AuthUser", "id", "email");
+        return userEmail;
+    }
+
+    @Override
+    public String generateAdminUserId() {
+        return IdConfig.generateAdminId();
     }
 }

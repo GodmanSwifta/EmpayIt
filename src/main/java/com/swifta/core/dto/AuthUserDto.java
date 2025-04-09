@@ -30,12 +30,14 @@ public class AuthUserDto {
     private int male;
 
     public AuthUserDto(AuthUser authUser) {
+        this.id = authUser.getId();
         this.email = authUser.getEmail();
         this.firstName = authUser.getFirstName();
         this.lastName = authUser.getLastName();
         this.password = authUser.getPassword();
         this.phone = authUser.getPhone();
         this.male = authUser.getIsMale();
+        this.userId = authUser.getUserId();
     }
 
     public AuthUserDto(AuthUserRequest authUserRequest) {
