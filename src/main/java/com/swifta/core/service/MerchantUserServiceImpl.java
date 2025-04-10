@@ -13,7 +13,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -65,21 +64,27 @@ public class MerchantUserServiceImpl implements MerchantUserService {
     }
 
     @Override
+    public MerchantUserDto findByMerchantUserId(String id) {
+        MerchantUser merchantUser = merchantUserRepository.findByUserId(id)
+                .orElseThrow(() -> new ResourceNotFoundException("MerchantUser", "userId", id));
+        return new MerchantUserDto(merchantUser);
+    }
+
+    @Override
     public <T extends SharedUserDetails> SharedUserDetails save(T user) {
         return merchantUserRepository.save((MerchantUser) user);
     }
 
     @Override
-    public List<SharedUserDetails> findByMerchantId(String merchantId) {
+    public List<MerchantUserDto> findByMerchantId(String merchantId) {
         List<MerchantUser> merchantUserList = merchantUserRepository.findByMerchant_MerchantId(merchantId);
-        List<SharedUserDetails> merchantUserDtoList = new ArrayList<>();
+        List<MerchantUserDto> merchantUserDtoList = new ArrayList<>();
         merchantUserList.stream().forEach(x -> {
-            merchantUserDtoList.add(x);
+            merchantUserDtoList.add(new MerchantUserDto(x));
         });
         return merchantUserDtoList;
     }
 
-    @Transactional
     @Override
     public SharedUserDetails createMerchantUser(AuthUserRequest authUserRequest) {
         MerchantUser merchantUser = null;
@@ -128,7 +133,6 @@ public class MerchantUserServiceImpl implements MerchantUserService {
 //
 //    }
 
-    @Transactional
     @Override
     public <T extends SharedUserDetails> SharedUserDetails update(String userId, T user) {
         MerchantUser merchantUserExist = (MerchantUser) findById(userId);
@@ -136,6 +140,15 @@ public class MerchantUserServiceImpl implements MerchantUserService {
         AuthUser authUser = AuthUserDto.toAuthUser(authUserDto);
         merchantUserExist.setAuthUser(authUser);
         return merchantUserExist;
+    }
+
+    @Override
+    public MerchantUserDto update(String userId, MerchantUserDto user) {
+        MerchantUser merchantUserExist = (MerchantUser) findById(userId);
+        MerchantUserDto merchantUserDto = new MerchantUserDto(merchantUserExist);
+        AuthUserDto authUserDto = authUserService.update(merchantUserExist.getAuthUser().getUserId(), user.getAuthUser());
+        merchantUserDto.setAuthUser(authUserDto);
+        return merchantUserDto;
     }
 
     @Override

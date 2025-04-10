@@ -37,23 +37,22 @@ public class AdminUserController {
 
     //tested
     @PutMapping("/{id}")
-    public ResponseEntity<AppSuccessResponse<SharedUserDetails>> update(@PathVariable String id, @RequestBody AuthUserRequest authUserRequest) {
-        System.out.println(authUserRequest.getFirstName());
-        System.out.println(id);
+    public ResponseEntity<AppSuccessResponse<AdminUserDto>> update(@PathVariable String id, @RequestBody AuthUserRequest authUserRequest) {
         AdminUserDto adminUserDto = new AdminUserDto(id, authUserRequest);
         AdminUser adminUser = AdminUserDto.toAdminUser(adminUserDto);
-        SharedUserDetails sharedUserDetails = adminService.update(id, adminUser);
-        AppSuccessResponse<SharedUserDetails> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
-                ResponseStatusCode.OK, "Successful", sharedUserDetails);
+//        SharedUserDetails sharedUserDetails = adminService.update(id, adminUser);
+        adminUserDto = (AdminUserDto) adminService.update(id, adminUser);
+        AppSuccessResponse<AdminUserDto> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
+                ResponseStatusCode.OK, "Successful", adminUserDto);
         return new ResponseEntity<>(successResponse, HttpStatus.OK);
     }
 
     //TODO: @Adesire, This returning billions of duplicated due to SharedUserDetails, am confused
     @GetMapping("/{id}")
-    public ResponseEntity<AppSuccessResponse<SharedUserDetails>> readById(@PathVariable String id) {
-        AdminUser adminUser = (AdminUser) adminService.findById(id);
-        AppSuccessResponse<SharedUserDetails> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
-                ResponseStatusCode.OK, "Successful", adminUser);
+    public ResponseEntity<AppSuccessResponse<AdminUserDto>> readById(@PathVariable String id) {
+        AdminUserDto adminUserDto = adminService.findByAdminId(id);
+        AppSuccessResponse<AdminUserDto> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
+                ResponseStatusCode.OK, "Successful", adminUserDto);
         return new ResponseEntity<>(successResponse, HttpStatus.OK);
     }
 

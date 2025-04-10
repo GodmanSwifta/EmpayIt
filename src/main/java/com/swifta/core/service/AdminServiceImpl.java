@@ -15,7 +15,6 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
 
@@ -35,6 +34,13 @@ public class AdminServiceImpl implements AdminService {
     }
 
     @Override
+    public AdminUserDto findByAdminId(String id) {
+        AdminUser adminUser = repository.findByAdminId(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Admin", "id", id));
+        return new AdminUserDto(adminUser);
+    }
+
+    @Override
     public <T extends SharedUserDetails> SharedUserDetails save(T user) {
         return repository.save((AdminUser) user);
     }
@@ -51,6 +57,17 @@ public class AdminServiceImpl implements AdminService {
     }
 
     @Override
+    public AdminUserDto update(String userId, AdminUserDto adminUserDto) {
+        AdminUser adminUserExist = (AdminUser) findById(userId);
+        AuthUserDto authUserDto = authUserService.update(adminUserExist.getAuthUser().getUserId(), adminUserDto.getAuthUser());
+
+        AuthUser authUser = AuthUserDto.toAuthUser(authUserDto);
+        adminUserExist.setAuthUser(authUser);
+
+        return new AdminUserDto(adminUserExist);
+    }
+
+    @Override
     public SharedUserDetails findByAuthUser(AuthUser authUser) {
         return Optional.ofNullable(authUser.getAdminUser())
                 .orElseThrow(() -> new ResourceNotFoundException("Admin", "id", authUser.getId()));
@@ -61,7 +78,6 @@ public class AdminServiceImpl implements AdminService {
         return repository.count() == 0;
     }
 
-    @Transactional
     @Override
     public SharedUserDetails createAdminUser(AuthUserRequest authUserRequest) {
         AdminUser adminUser = null;

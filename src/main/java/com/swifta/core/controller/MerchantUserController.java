@@ -50,21 +50,20 @@ public class MerchantUserController {
                 ResponseStatusCode.OK, "Successful", sharedUserDetails);
         return new ResponseEntity<>(successResponse, HttpStatus.OK);
     }
-    //TODO: @Adesire, This returning billions of duplicated due to SharedUserDetails, am confused
+
     @GetMapping("/merchant/{id}")
     public ResponseEntity<?> readByMerchantId(@PathVariable String id) {
-        List<SharedUserDetails> sharedUserDetailsList = merchantUserService.findByMerchantId(id);
-        AppSuccessResponse<List<SharedUserDetails>> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
-                ResponseStatusCode.OK, "Successful", sharedUserDetailsList);
+        List<MerchantUserDto> merchantUserDtoList = merchantUserService.findByMerchantId(id);
+        AppSuccessResponse<List<MerchantUserDto>> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
+                ResponseStatusCode.OK, "Successful", merchantUserDtoList);
         return new ResponseEntity<>(successResponse, HttpStatus.OK);
     }
 
-    //TODO: @Adesire, This returning billions of duplicated due to SharedUserDetails, am confused
     @GetMapping("/{id}")
     public ResponseEntity<?> readByMerchantUserId(@PathVariable String id) {
-        SharedUserDetails sharedUserDetails = merchantUserService.findById(id);
-        AppSuccessResponse<SharedUserDetails> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
-                ResponseStatusCode.OK, "Successful", sharedUserDetails);
+        MerchantUserDto merchantUserDto = merchantUserService.findByMerchantUserId(id);
+        AppSuccessResponse<MerchantUserDto> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
+                ResponseStatusCode.OK, "Successful", merchantUserDto);
         return new ResponseEntity<>(successResponse, HttpStatus.OK);
     }
 

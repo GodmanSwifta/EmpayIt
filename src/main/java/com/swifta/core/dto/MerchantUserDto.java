@@ -41,7 +41,7 @@ public class MerchantUserDto {
         this.id = merchantUser.getId();
         this.userId = merchantUser.getUserId();
         this.merchantId = merchantUser.getMerchant().getMerchantId();
-        this.roleId = merchantUser.getRole().getRoleId();
+        this.roleId = merchantUser.getRole() != null ? merchantUser.getRole().getRoleId() : null;
         this.active = merchantUser.isActive();
         this.authUser = new AuthUserDto(merchantUser.getAuthUser());
         this.owner = merchantUser.isOwner();
