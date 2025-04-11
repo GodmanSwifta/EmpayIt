@@ -2,13 +2,11 @@ package com.swifta.core.helper;
 
 import org.apache.commons.lang3.RandomStringUtils;
 
-import java.time.LocalDateTime;
-
 public class IdConfig {
     //TODO: GENERATE ID STRATEGY
 
     private static String generationStrategy(String entity) {
-        return entity + LocalDateTime.now() + "-" + RandomStringUtils.randomNumeric(6);
+        return entity + System.currentTimeMillis() + "-" + RandomStringUtils.randomNumeric(6);
     }
 
     public static String generateRoleId() {
