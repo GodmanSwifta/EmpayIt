@@ -17,7 +17,7 @@ public class TicketBouquetRequest {
 
     private String name;
 
-    private String ticketBouquetId;
+    //private String ticketBouquetId;
 
     private BigDecimal amount;
 }

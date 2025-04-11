@@ -11,6 +11,8 @@ import com.swifta.core.service.TicketBouquetService;
 import com.swifta.core.service.UtilityService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -25,35 +27,25 @@ import java.util.List;
 public class EventController {
 
     private final EventService eventService;
-    private final TicketBouquetService ticketBouquetService;
 
+    //tested
     @PostMapping
-    public ResponseEntity<?> create(EventRequest eventRequest) {//TODO: AZEEZ DO PROPER ENCAPSULATION
-
-        EventDto eventDto = new EventDto(eventRequest);
-        eventDto = eventService.createEvent(eventDto);
-
-        List<TicketBouquetDto> ticketBouquetDtoList = new ArrayList<>();
-        for(TicketBouquetRequest ticketBouquetRequest : eventRequest.getTicketBouquetRequestList()) {
-            TicketBouquetDto ticketBouquetDto = new TicketBouquetDto(ticketBouquetRequest);
-            ticketBouquetDto.setEvent(eventDto);
-            ticketBouquetDtoList.add(ticketBouquetDto);
-        }
-        ticketBouquetService.saveAll(ticketBouquetDtoList);
+    public ResponseEntity<?> create(@RequestBody EventRequest eventRequest) {
+        EventDto eventDto = eventService.createEvent(eventRequest);
         AppSuccessResponse<EventDto> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
                 ResponseStatusCode.OK, "Successful", eventDto);
         return new ResponseEntity<>(successResponse, HttpStatus.OK);
     }
-
+    //tested
     @PutMapping("/{eventId}")
-    public ResponseEntity<?> update(@PathVariable String eventId, EventRequest eventRequest) {
-        EventDto eventDto = new EventDto(eventId, eventRequest);
-        eventDto = eventService.update(eventId, eventDto);
+    public ResponseEntity<?> update(@PathVariable String eventId, @RequestBody EventRequest eventRequest) {
+        EventDto eventDto = eventService.update(eventId, eventRequest);
         AppSuccessResponse<EventDto> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
                 ResponseStatusCode.OK, "Successful", eventDto);
         return new ResponseEntity<>(successResponse, HttpStatus.OK);
     }
 
+    //tested
     @GetMapping("/{eventId}")
     public ResponseEntity<?> readById(@PathVariable String eventId) {
         EventDto eventDto = eventService.findByEventId(eventId);
@@ -61,7 +53,7 @@ public class EventController {
                 ResponseStatusCode.OK, "Successful", eventDto);
         return new ResponseEntity<>(successResponse, HttpStatus.OK);
     }
-
+    //tested
     @GetMapping
     public ResponseEntity<?> readAll() {
         List<EventDto> eventDtoList = eventService.findAll();
@@ -69,4 +61,15 @@ public class EventController {
                 ResponseStatusCode.OK, "Successful", eventDtoList);
         return new ResponseEntity<>(successResponse, HttpStatus.OK);
     }
+
+    @GetMapping("/type/{type}")
+    public ResponseEntity<?> readByType(@PathVariable String type, @RequestParam(name = "pageNumber", defaultValue = "1") Integer pageNumber,
+                                        @RequestParam(name = "size", defaultValue = "20") Integer size) {
+        Page<EventDto> eventDtoPage = eventService.findByType(type, PageRequest.of(pageNumber - 1, size));
+        AppSuccessResponse<Page<EventDto>> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
+                ResponseStatusCode.OK, "Successful", eventDtoPage);
+        return new ResponseEntity<>(successResponse, HttpStatus.OK);
+    }
+
+
 }

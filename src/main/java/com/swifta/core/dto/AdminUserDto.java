@@ -58,6 +58,14 @@ public class AdminUserDto {
         this.active = authUserRequest.isActive();
     }
 
+    public AdminUserDto (AdminUser adminUser) {
+        this.adminId = adminUser.getAdminId();
+        this.creator = adminUser.getCreator();
+        this.active = adminUser.isActive();
+        this.deleted = adminUser.getDeleted();
+        this.authUser= new AuthUserDto(adminUser.getAuthUser());
+    }
+
     public AdminUserDto(AuthUserDto authUserDto) {
         this.authUser = authUserDto;
     }

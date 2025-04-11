@@ -6,6 +6,7 @@ import com.swifta.core.models.Permission;
 import com.swifta.core.models.Role;
 import com.swifta.core.repository.*;
 import com.swifta.core.ro.AuthUserRequest;
+import com.swifta.core.ro.MerchantRequest;
 import com.swifta.core.service.AuthenticationService;
 import com.swifta.core.service.MerchantService;
 import com.swifta.core.service.MerchantUserService;
@@ -62,14 +63,24 @@ public class MerchantSeeder implements CommandLineRunner, Ordered {
                     .getMerchantId();
         }
 
-        MerchantDto merchantDto = merchantService.createMerchant(MerchantDto.builder()
-                .merchantId(merchantId)
-                .name("Root Merchant Enterprises")
-                .email(rootEmail)
-                .active(true)
-                .build());
+//        MerchantDto merchantDto = merchantService.createMerchant(MerchantDto.builder()
+//                .merchantId(merchantId)
+//                .name("Root Merchant Enterprises")
+//                .email(rootEmail)
+//                .active(true)
+//                .build());
+//
+//        return merchantDto.getMerchantId();
 
-        return merchantDto.getMerchantId();
+        MerchantRequest merchantRequest = new MerchantRequest();
+        merchantRequest.setEmail(rootEmail);
+        merchantRequest.setName("Root Merchant Enterprises");
+        merchantRequest.setActive(true);
+        merchantRequest.setMerchantId(merchantId);
+//        merchantRequest.setType();
+//        merchantRequest.setPhone();
+//        merchantRequest.setRole();
+        return merchantService.createMerchant(merchantRequest).getMerchantId();
     }
 
     private void createRootMerchantUser(String merchantId) {
@@ -79,15 +90,15 @@ public class MerchantSeeder implements CommandLineRunner, Ordered {
             return;
         }
         String merchantUserId = "merchantUserId001";
-        var user = merchantUserService.createMerchantUser(AuthUserRequest.builder()
-                .phone(rootMobileNo)
-                .password("test")
-                .lastName("Merchant")
-                .firstName("Root")
-                .email(rootEmail)
-                .merchantId(merchantId)
-                .role(createMerchantUserRole().getRoleId())
-                .build());
+        AuthUserRequest authUserRequest = new AuthUserRequest();
+        authUserRequest.setPhone(rootMobileNo);
+        authUserRequest.setPassword("test");
+        authUserRequest.setLastName("Merchant");
+        authUserRequest.setFirstName("Root");
+        authUserRequest.setEmail(rootEmail);
+        authUserRequest.setMerchantId(merchantId);
+        authUserRequest.setRole(createMerchantUserRole().getRoleId());
+        var user = merchantUserService.createMerchantUser(authUserRequest);
 
         var merchantUser = merchantUserRepository.findByUserId(user.getEntityId())
                 .orElseThrow(() -> new RuntimeException("Merchant not found"));

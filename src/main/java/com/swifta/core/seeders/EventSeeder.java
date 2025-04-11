@@ -3,8 +3,10 @@ package com.swifta.core.seeders;
 import com.swifta.core.dto.EventDto;
 import com.swifta.core.dto.MerchantDto;
 import com.swifta.core.dto.TicketBouquetDto;
+import com.swifta.core.enums.EventType;
 import com.swifta.core.repository.EventRepository;
 import com.swifta.core.repository.MerchantRepository;
+import com.swifta.core.ro.MerchantRequest;
 import com.swifta.core.service.EventService;
 import com.swifta.core.service.MerchantService;
 import com.swifta.core.service.TicketBouquetService;
@@ -47,14 +49,16 @@ public class EventSeeder implements CommandLineRunner, Ordered {
         if (!isEmpty) {
             return;
         }
-        var event = eventService.createEvent(EventDto.builder()
+        var event = eventService.save(EventDto.builder()
                 .eventId(eventId)
-                .time(Timestamp.valueOf(LocalDateTime.now().plusDays(2)))
+                .dateTime(Timestamp.valueOf(LocalDateTime.now().plusDays(2)).toString())
                 .location("Some location")
                 .numberOfTicket(100)
                 .name("The Sample Event")
                 .merchantId(merchantId)
                 .createdBy(rootEmail)
+                .type(EventType.TRANSPORT.name())
+                .dateTime("2025-03-21 12:30:00")
                 .build());
 
         createBouquets(event);
@@ -66,13 +70,13 @@ public class EventSeeder implements CommandLineRunner, Ordered {
                         .event(event)
                         .name("Regular")
                         .amount(new BigDecimal("50"))
-                        .ticketConfigId("regularTicket001")
+                        .ticketBouquetId("regularTicket001")
                         .build(),
                 TicketBouquetDto.builder()
                         .event(event)
                         .name("VIP")
                         .amount(new BigDecimal("150"))
-                        .ticketConfigId("vipTicket001")
+                        .ticketBouquetId("vipTicket001")
                         .build()
         ));
     }
@@ -87,14 +91,24 @@ public class EventSeeder implements CommandLineRunner, Ordered {
                     .getMerchantId();
         }
 
-        MerchantDto merchantDto = merchantService.createMerchant(MerchantDto.builder()
-                .merchantId(merchantId)
-                .name("Root Merchant Enterprises")
-                .email(rootEmail)
-                .active(true)
-                .build());
+//        MerchantDto merchantDto = merchantService.createMerchant(MerchantDto.builder()
+//                .merchantId(merchantId)
+//                .name("Root Merchant Enterprises")
+//                .email(rootEmail)
+//                .active(true)
+//                .build());
+//
+//        return merchantDto.getMerchantId();
 
-        return merchantDto.getMerchantId();
+        MerchantRequest merchantRequest = new MerchantRequest();
+        merchantRequest.setEmail(rootEmail);
+        merchantRequest.setName("Root Merchant Enterprises");
+        merchantRequest.setActive(true);
+        merchantRequest.setMerchantId(merchantId);
+//        merchantRequest.setType();
+//        merchantRequest.setPhone();
+//        merchantRequest.setRole();
+        return merchantService.createMerchant(merchantRequest).getMerchantId();
     }
 
     @Override

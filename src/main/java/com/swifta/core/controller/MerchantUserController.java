@@ -30,8 +30,9 @@ public class MerchantUserController {
     private final MerchantService merchantService;
     private final AuthUserService authUserService;
 
+    //tested
     @PostMapping("")
-    public ResponseEntity<?> create(AuthUserRequest authUserRequest) {
+    public ResponseEntity<?> create(@RequestBody AuthUserRequest authUserRequest) {
 
         SharedUserDetails sharedUserDetails = merchantUserService.createMerchantUser(authUserRequest);
 
@@ -39,9 +40,9 @@ public class MerchantUserController {
                 ResponseStatusCode.OK, "Successful", sharedUserDetails);
         return new ResponseEntity<>(successResponse, HttpStatus.OK);
     }
-
+    //tested
     @PutMapping("/{merchantId}")
-    public ResponseEntity<?> update(@PathVariable String merchantId, AuthUserRequest authUserRequest) {
+    public ResponseEntity<?> update(@PathVariable String merchantId, @RequestBody AuthUserRequest authUserRequest) {
         MerchantUserDto merchantUserDto = new MerchantUserDto(merchantId, authUserRequest);
         MerchantUser merchantUser = MerchantUserDto.toMerchantUser(merchantUserDto);
         SharedUserDetails sharedUserDetails = merchantUserService.update(merchantId, merchantUser);
@@ -50,11 +51,19 @@ public class MerchantUserController {
         return new ResponseEntity<>(successResponse, HttpStatus.OK);
     }
 
+    @GetMapping("/merchant/{id}")
+    public ResponseEntity<?> readByMerchantId(@PathVariable String id) {
+        List<MerchantUserDto> merchantUserDtoList = merchantUserService.findByMerchantId(id);
+        AppSuccessResponse<List<MerchantUserDto>> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
+                ResponseStatusCode.OK, "Successful", merchantUserDtoList);
+        return new ResponseEntity<>(successResponse, HttpStatus.OK);
+    }
+
     @GetMapping("/{id}")
-    public ResponseEntity<?> readById(@PathVariable String id) {
-        List<SharedUserDetails> sharedUserDetailsList = merchantUserService.findByMerchantId(id);
-        AppSuccessResponse<List<SharedUserDetails>> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
-                ResponseStatusCode.OK, "Successful", sharedUserDetailsList);
+    public ResponseEntity<?> readByMerchantUserId(@PathVariable String id) {
+        MerchantUserDto merchantUserDto = merchantUserService.findByMerchantUserId(id);
+        AppSuccessResponse<MerchantUserDto> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
+                ResponseStatusCode.OK, "Successful", merchantUserDto);
         return new ResponseEntity<>(successResponse, HttpStatus.OK);
     }
 

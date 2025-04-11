@@ -23,34 +23,36 @@ import org.springframework.web.bind.annotation.*;
 public class AdminUserController {
 
     private final AdminService adminService;
-    private final RoleService roleService;
-    private final AuthUserService authUserService;
 
+    //tested
     @PostMapping
-    public ResponseEntity<AppSuccessResponse<SharedUserDetails>> create(AuthUserRequest authUserRequest) {
+    public ResponseEntity<AppSuccessResponse<SharedUserDetails>> create(@RequestBody AuthUserRequest authUserRequest) {
 
-        SharedUserDetails sharedUserDetails = authUserService.createAuthUser(authUserRequest);
+        SharedUserDetails sharedUserDetails = adminService.createAdminUser(authUserRequest);
 
         AppSuccessResponse<SharedUserDetails> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
                 ResponseStatusCode.OK, "Successful", sharedUserDetails);
         return new ResponseEntity<>(successResponse, HttpStatus.OK);
     }
 
+    //tested
     @PutMapping("/{id}")
-    public ResponseEntity<AppSuccessResponse<SharedUserDetails>> update(@PathVariable String id, AuthUserRequest authUserRequest) {
+    public ResponseEntity<AppSuccessResponse<AdminUserDto>> update(@PathVariable String id, @RequestBody AuthUserRequest authUserRequest) {
         AdminUserDto adminUserDto = new AdminUserDto(id, authUserRequest);
         AdminUser adminUser = AdminUserDto.toAdminUser(adminUserDto);
-        SharedUserDetails sharedUserDetails = adminService.update(id, adminUser);
-        AppSuccessResponse<SharedUserDetails> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
-                ResponseStatusCode.OK, "Successful", sharedUserDetails);
+//        SharedUserDetails sharedUserDetails = adminService.update(id, adminUser);
+        adminUserDto = (AdminUserDto) adminService.update(id, adminUser);
+        AppSuccessResponse<AdminUserDto> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
+                ResponseStatusCode.OK, "Successful", adminUserDto);
         return new ResponseEntity<>(successResponse, HttpStatus.OK);
     }
 
+    //TODO: @Adesire, This returning billions of duplicated due to SharedUserDetails, am confused
     @GetMapping("/{id}")
-    public ResponseEntity<AppSuccessResponse<SharedUserDetails>> readById(@PathVariable String id) {
-        SharedUserDetails sharedUserDetails = adminService.findById(id);
-        AppSuccessResponse<SharedUserDetails> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
-                ResponseStatusCode.OK, "Successful", sharedUserDetails);
+    public ResponseEntity<AppSuccessResponse<AdminUserDto>> readById(@PathVariable String id) {
+        AdminUserDto adminUserDto = adminService.findByAdminId(id);
+        AppSuccessResponse<AdminUserDto> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
+                ResponseStatusCode.OK, "Successful", adminUserDto);
         return new ResponseEntity<>(successResponse, HttpStatus.OK);
     }
 

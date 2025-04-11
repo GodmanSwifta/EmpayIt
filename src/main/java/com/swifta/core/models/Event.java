@@ -1,4 +1,5 @@
 package com.swifta.core.models;
+import com.swifta.core.enums.EventType;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -10,6 +11,7 @@ import org.hibernate.annotations.UpdateTimestamp;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import java.sql.Timestamp;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Getter
@@ -29,6 +31,7 @@ public class Event {
 
     private String name;
     private String merchantName;
+    private EventType type;
 
     private String location;
     @Column(name = "created_by")
@@ -41,7 +44,7 @@ public class Event {
     @JoinColumn(name = "merchant_id")
     private Merchant merchant;
 
-    private Timestamp time;//TODO:(AZEEZ TO REFACTOR TO USE LOCALDATETIME)
+    private LocalDateTime dateTime;
 
     @DateTimeFormat(pattern = "dd/MM/yyyy HH:mm:ss")
     @Column(name = "created_at", nullable = false, updatable = false)

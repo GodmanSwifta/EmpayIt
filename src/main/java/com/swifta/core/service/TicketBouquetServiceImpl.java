@@ -1,11 +1,14 @@
 package com.swifta.core.service;
 
+import com.swifta.core.dto.EventDto;
 import com.swifta.core.dto.TicketBouquetDto;
 import com.swifta.core.errors.AppException;
 import com.swifta.core.errors.BadRequestException;
 import com.swifta.core.errors.ResourceNotFoundException;
+import com.swifta.core.helper.IdConfig;
 import com.swifta.core.models.TicketBouquet;
 import com.swifta.core.repository.TicketBouquetRepository;
+import com.swifta.core.ro.TicketBouquetRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -28,9 +31,14 @@ public class TicketBouquetServiceImpl implements TicketBouquetService {
     public List<TicketBouquetDto> saveAll(List<TicketBouquetDto> ticketBouquetDtoList) {
         List<TicketBouquetDto> ticketBouquetDtoList1 = new ArrayList<>();
         for(TicketBouquetDto ticketBouquetDto : ticketBouquetDtoList) {
+            ticketBouquetDto.setTicketBouquetId(generateTicketBouquetId());
             ticketBouquetDtoList1.add(save(ticketBouquetDto));
         }
         return ticketBouquetDtoList1;
+    }
+
+    public String generateTicketBouquetId() {
+        return IdConfig.generateBouquetId();
     }
 
     @Override
@@ -83,5 +91,16 @@ public class TicketBouquetServiceImpl implements TicketBouquetService {
         }
         bouquet.setReservedTicketCount(bouquet.getReservedTicketCount() - ticketCount);
         bouquetRepository.save(bouquet);
+    }
+
+    @Override
+    public List<TicketBouquetDto> createTicketBouquet(EventDto eventDto, List<TicketBouquetRequest> ticketBouquetRequestList) {
+        List<TicketBouquetDto> ticketBouquetDtoList = new ArrayList<>();
+        for(TicketBouquetRequest ticketBouquetRequest : ticketBouquetRequestList) {
+            TicketBouquetDto ticketBouquetDto = new TicketBouquetDto(ticketBouquetRequest);
+            ticketBouquetDto.setEvent(eventDto);
+            ticketBouquetDtoList.add(ticketBouquetDto);
+        }
+        return saveAll(ticketBouquetDtoList);
     }
 }
