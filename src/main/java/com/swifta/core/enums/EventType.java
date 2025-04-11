@@ -1,5 +1,5 @@
 package com.swifta.core.enums;
 
 public enum EventType {
-    TRANSPORT,MOVIES, SPORT
+    TRANSPORT, MOVIES, SPORT
 }
