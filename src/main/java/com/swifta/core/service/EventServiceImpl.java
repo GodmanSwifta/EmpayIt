@@ -11,6 +11,10 @@ import com.swifta.core.repository.EventRepository;
 import com.swifta.core.ro.EventRequest;
 import com.swifta.core.ro.TicketBouquetRequest;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
@@ -105,9 +109,14 @@ public class EventServiceImpl implements EventService {
     }
 
     @Override
-    public EventDto findByType(String type) {
-        Event event = eventRepository.findByType(EventType.valueOf(type)).orElseThrow(() -> new ResourceNotFoundException("Event", "type", type));
-        return new EventDto(event);
+    public Page<EventDto>  findByType(String type, Pageable pageable) {
+        Page<Event> eventPage = eventRepository.findByType(EventType.valueOf(type), pageable);
+        List<EventDto> eventDtoList = new ArrayList<>();
+        List<Event>  eventList = eventPage.toList();
+        eventList.forEach(x -> {
+            eventDtoList.add(new EventDto(x));
+        });
+        return new PageImpl<>(eventDtoList, pageable, eventDtoList.size());
     }
 
     private String getLoggedInUser() {

@@ -11,6 +11,8 @@ import com.swifta.core.service.TicketBouquetService;
 import com.swifta.core.service.UtilityService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -61,10 +63,11 @@ public class EventController {
     }
 
     @GetMapping("/type/{type}")
-    public ResponseEntity<?> readByType(@PathVariable String type) {
-        EventDto eventDto = eventService.findByType(type);
-        AppSuccessResponse<EventDto> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
-                ResponseStatusCode.OK, "Successful", eventDto);
+    public ResponseEntity<?> readByType(@PathVariable String type, @RequestParam(name = "pageNumber", defaultValue = "1") Integer pageNumber,
+                                        @RequestParam(name = "size", defaultValue = "20") Integer size) {
+        Page<EventDto> eventDtoPage = eventService.findByType(type, PageRequest.of(pageNumber - 1, size));
+        AppSuccessResponse<Page<EventDto>> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
+                ResponseStatusCode.OK, "Successful", eventDtoPage);
         return new ResponseEntity<>(successResponse, HttpStatus.OK);
     }
 

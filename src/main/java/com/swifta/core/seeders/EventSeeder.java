@@ -57,7 +57,7 @@ public class EventSeeder implements CommandLineRunner, Ordered {
                 .name("The Sample Event")
                 .merchantId(merchantId)
                 .createdBy(rootEmail)
-                .type(EventType.PHYSICAL.name())
+                .type(EventType.TRANSPORT.name())
                 .dateTime("2025-03-21 12:30:00")
                 .build());
 

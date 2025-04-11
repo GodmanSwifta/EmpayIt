@@ -3,6 +3,8 @@ package com.swifta.core.service;
 import com.swifta.core.dto.EventDto;
 import com.swifta.core.models.Event;
 import com.swifta.core.ro.EventRequest;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 import java.util.List;
 
@@ -23,5 +25,5 @@ public interface EventService {
 
     String generateEventId();
 
-    EventDto findByType(String type);
+    Page<EventDto> findByType(String type, Pageable pageable);
 }
