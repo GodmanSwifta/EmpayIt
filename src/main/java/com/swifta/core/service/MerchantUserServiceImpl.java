@@ -20,7 +20,7 @@ import java.util.List;
 import java.util.Optional;
 
 @RequiredArgsConstructor
-@Service
+@Service("MERCHANT")
 public class MerchantUserServiceImpl implements MerchantUserService {
 
     private final MerchantUserRepository merchantUserRepository;
