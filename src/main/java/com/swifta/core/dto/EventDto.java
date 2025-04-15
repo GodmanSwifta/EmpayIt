@@ -1,14 +1,18 @@
 package com.swifta.core.dto;
 
 import com.swifta.core.enums.EventType;
-import com.swifta.core.helper.IdConfig;
 import com.swifta.core.models.Event;
+import com.swifta.core.models.Merchant;
 import com.swifta.core.ro.EventRequest;
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
-import java.sql.Timestamp;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+
+import static java.util.Objects.nonNull;
 
 @Data
 @Builder
@@ -20,6 +24,7 @@ public class EventDto {
 
     private String eventId;
     private String merchantId;
+    private String merchantName;
 
     private String name;
     private String type;
@@ -50,7 +55,11 @@ public class EventDto {
         this.type = event.getType() != null ? event.getType().name() : null;
         this.numberOfTicket = event.getNumberOfTicket();
         this.dateTime = event.getDateTime() != null ? event.getDateTime().format(dtf) : null;
-        this.merchantId = event.getMerchant() != null ? event.getMerchant().getMerchantId() : null;
+        Merchant merchant = event.getMerchant();
+        if (nonNull(merchant)) {
+            this.merchantId = merchant.getMerchantId();
+            this.merchantName = merchant.getName();
+        }
 
     }
 

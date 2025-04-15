@@ -26,4 +26,6 @@ public interface TicketBouquetService {
     void unReserveTickets(int ticketCount, TicketBouquet bouquet);
 
     List<TicketBouquetDto> createTicketBouquet(EventDto eventDto, List<TicketBouquetRequest> ticketBouquetRequestList);
+
+    List<TicketBouquet> findByEventId(String eventId);
 }

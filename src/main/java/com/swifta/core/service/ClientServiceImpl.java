@@ -52,7 +52,7 @@ public abstract class ClientServiceImpl<T extends ClientDto, E extends Client> i
     @SneakyThrows
     @Override
     public E getByUserId(String userId) {
-        return (E) clientRepository.findByUserId(userId).orElseThrow(() -> new ResourceNotFoundException(dtoType.getTypeName(), "userId", userId));
+        return (E) getRepository().findByUserId(userId).orElseThrow(() -> new ResourceNotFoundException(dtoType.getTypeName(), "userId", userId));
     }
 
     @SneakyThrows

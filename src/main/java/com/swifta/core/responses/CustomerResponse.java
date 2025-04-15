@@ -8,14 +8,14 @@ import lombok.Data;
 @Data
 @AllArgsConstructor
 public class CustomerResponse {
-    private long Id;
+    private long id;
     private String phone;
     private String firstName;
     private String lastName;
     private String userId;
 
     public CustomerResponse(Customer customer) {
-        this.Id = customer.getId();
+        this.id = customer.getId();
         this.phone = customer.getPhone();
         this.firstName= customer.getFirstName();
         this.lastName= customer.getLastName();

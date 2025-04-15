@@ -30,7 +30,7 @@ public class TicketBouquetServiceImpl implements TicketBouquetService {
     @Override
     public List<TicketBouquetDto> saveAll(List<TicketBouquetDto> ticketBouquetDtoList) {
         List<TicketBouquetDto> ticketBouquetDtoList1 = new ArrayList<>();
-        for(TicketBouquetDto ticketBouquetDto : ticketBouquetDtoList) {
+        for (TicketBouquetDto ticketBouquetDto : ticketBouquetDtoList) {
             ticketBouquetDto.setTicketBouquetId(generateTicketBouquetId());
             ticketBouquetDtoList1.add(save(ticketBouquetDto));
         }
@@ -78,6 +78,9 @@ public class TicketBouquetServiceImpl implements TicketBouquetService {
         var tempSoldTicketCount = bouquet.getSoldTicketCount() + ticketCount + bouquet.getReservedTicketCount();
         if (tempSoldTicketCount > bouquet.getMaxTicketCount()) {
             var ticketsLeft = bouquet.getMaxTicketCount() - bouquet.getSoldTicketCount();
+            if (ticketsLeft == 0) {
+                throw new BadRequestException("No tickets left");
+            }
             throw new BadRequestException(String.format("Only %s tickets left", ticketsLeft));
         }
         bouquet.setReservedTicketCount(bouquet.getReservedTicketCount() + ticketCount);
@@ -96,11 +99,17 @@ public class TicketBouquetServiceImpl implements TicketBouquetService {
     @Override
     public List<TicketBouquetDto> createTicketBouquet(EventDto eventDto, List<TicketBouquetRequest> ticketBouquetRequestList) {
         List<TicketBouquetDto> ticketBouquetDtoList = new ArrayList<>();
-        for(TicketBouquetRequest ticketBouquetRequest : ticketBouquetRequestList) {
+        for (TicketBouquetRequest ticketBouquetRequest : ticketBouquetRequestList) {
             TicketBouquetDto ticketBouquetDto = new TicketBouquetDto(ticketBouquetRequest);
             ticketBouquetDto.setEvent(eventDto);
             ticketBouquetDtoList.add(ticketBouquetDto);
         }
         return saveAll(ticketBouquetDtoList);
+    }
+
+
+    @Override
+    public List<TicketBouquet> findByEventId(String eventId) {
+        return bouquetRepository.findByEvent_EventId(eventId);
     }
 }

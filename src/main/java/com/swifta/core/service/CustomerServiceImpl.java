@@ -10,9 +10,10 @@ import com.swifta.core.repository.ClientRepository;
 import com.swifta.core.repository.CustomerMerchantRepository;
 import com.swifta.core.repository.CustomerRepository;
 import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-@AllArgsConstructor
+@RequiredArgsConstructor
 @Service
 public class CustomerServiceImpl extends ClientServiceImpl<CustomerDto, Customer> implements CustomerService {
     private final CustomerRepository customerRepository;

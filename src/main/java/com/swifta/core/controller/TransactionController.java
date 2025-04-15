@@ -25,7 +25,7 @@ public class TransactionController {
     private final TransactionService transactionService;
 
     @PostMapping("/create")
-    public ResponseEntity<AppSuccessResponse<CreateTransactionResponse>> create(CreateTransactionRequest request) {
+    public ResponseEntity<AppSuccessResponse<CreateTransactionResponse>> create(@RequestBody CreateTransactionRequest request) {
 
         var result = transactionService.createTransaction(request);
         AppSuccessResponse<CreateTransactionResponse> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
@@ -34,7 +34,7 @@ public class TransactionController {
     }
 
     @PostMapping("/pay")
-    public ResponseEntity<AppSuccessResponse<InitiatePaymentResponse>> makePayment(InitiatePaymentRequest request) {
+    public ResponseEntity<AppSuccessResponse<InitiatePaymentResponse>> makePayment(@RequestBody InitiatePaymentRequest request) {
 
         var result = transactionService.initiatePayment(request);
         AppSuccessResponse<InitiatePaymentResponse> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),

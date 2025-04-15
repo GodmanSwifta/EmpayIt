@@ -1,15 +1,16 @@
 package com.swifta.core.responses;
-import com.swifta.core.models.Event;
-import lombok.*;
+
+import com.swifta.core.enums.EventType;
+import lombok.AllArgsConstructor;
+import lombok.Data;
 
 @Data
 @AllArgsConstructor
-public class EventTypeResponse{
-    private String Id;
+public class EventTypeResponse {
     private String eventName;
-    public EventTypeResponse(Event event){
-        this.Id = event.getEventId();
-        this.eventName = event.getName();
+
+    public EventTypeResponse(EventType type) {
+        this.eventName = type.name();
 
     }
 

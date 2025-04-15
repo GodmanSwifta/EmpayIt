@@ -110,7 +110,7 @@ public class EventServiceImpl implements EventService {
 
     @Override
     public Page<EventDto>  findByType(String type, Pageable pageable) {
-        Page<Event> eventPage = eventRepository.findByType(EventType.valueOf(type), pageable);
+        Page<Event> eventPage = eventRepository.findByType(EventType.forValue(type), pageable);
         List<EventDto> eventDtoList = new ArrayList<>();
         List<Event>  eventList = eventPage.toList();
         eventList.forEach(x -> {

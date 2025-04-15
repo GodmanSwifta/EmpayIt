@@ -2,34 +2,58 @@ package com.swifta.core.ussd;
 
 import com.swifta.core.dto.TicketDto;
 import com.swifta.core.dto.request.CreateCustomerRequest;
+import com.swifta.core.enums.EventType;
+import com.swifta.core.errors.ResourceNotFoundException;
+import com.swifta.core.helper.IdConfig;
 import com.swifta.core.models.Customer;
-import com.swifta.core.responses.*;
 import com.swifta.core.repository.CustomerRepository;
+import com.swifta.core.responses.*;
+import com.swifta.core.service.EventService;
+import com.swifta.core.service.TicketBouquetService;
+import org.modelmapper.ModelMapper;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
+import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 public class EmPayItServiceImpl implements EmPayItService {
 
-    private final CustomerRepository customerRespository;
+    private final EventService eventService;
+    private final CustomerRepository customerRepository;
+    private final TicketBouquetService ticketBouquetService;
 
-    public EmPayItServiceImpl(CustomerRepository customerRespository) {
-        this.customerRespository = customerRespository;
+    public EmPayItServiceImpl(EventService eventService,
+                              CustomerRepository customerRepository,
+                              TicketBouquetService ticketBouquetService,
+                              ModelMapper modelMapper) {
+        this.eventService = eventService;
+        this.customerRepository = customerRepository;
+        this.ticketBouquetService = ticketBouquetService;
     }
 
 
     @Override
     public CustomerResponse validateCustomer(String phone) {
-        Customer customer = customerRespository.findByPhone(phone)
-                .orElseThrow(() -> new RuntimeException("customer not found"));
+        Customer customer = customerRepository.findByPhone(phone)
+                .orElseThrow(() -> new ResourceNotFoundException("Customer", "phone", phone));
 
         return new CustomerResponse(customer);
     }
 
     @Override
     public CustomerResponse createCustomer(CreateCustomerRequest createCustomer) {
-        return null;
+        Customer customer = customerRepository.findByPhone(createCustomer.getPhone())
+                .orElseGet(() -> customerRepository.save(Customer.builder()
+                        .phone(createCustomer.getPhone())
+                        .firstName(createCustomer.getFirstName())
+                        .lastName(createCustomer.getLastName())
+                        .userId(IdConfig.generateCustomerId())
+                        .active(true)
+                        .build()));
+        return new CustomerResponse(customer);
     }
 
     @Override
@@ -45,18 +69,29 @@ public class EmPayItServiceImpl implements EmPayItService {
     @Override
     public void processRefund(String phoneNumber, String numberOfTicket) {
     }
+
     @Override
     public List<EventTypeResponse> getAllEventTypes() {
-        return null;
+        return Arrays.stream(EventType.values()).map(EventTypeResponse::new).collect(Collectors.toList());
     }
 
     @Override
     public List<EventResponse> getEventsByType(String eventType) {
-        return null;
+        //TODO: DISCUSS LIMITING OF RESULTS TO MAX NUMBER
+        return eventService.findByType(eventType, PageRequest.ofSize(20))
+                .map(eventDto -> EventResponse.builder()
+                        .eventId(eventDto.getEventId())
+                        .eventName(eventDto.getName())
+                        .merchantId(eventDto.getMerchantId())
+                        .merchantName(eventDto.getMerchantName())
+                        .build()).getContent();
     }
+
     @Override
     public List<TicketBouquetResponse> getTicketBouquetsByEventId(String eventId) {
-        return null;
+        return ticketBouquetService.findByEventId(eventId).stream()
+                .map(TicketBouquetResponse::new)
+                .collect(Collectors.toList());
     }
 
 }

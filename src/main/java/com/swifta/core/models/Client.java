@@ -50,4 +50,8 @@ public class Client {
     @Column(name = "updated_at")
     @UpdateTimestamp
     protected LocalDateTime updatedAt;
+
+    public String getFullName() {
+        return firstName + " " + lastName;
+    }
 }
