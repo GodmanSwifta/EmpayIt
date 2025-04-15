@@ -3,13 +3,11 @@ package com.swifta.core.ussd;
 import com.swifta.core.dto.TicketDto;
 import com.swifta.core.dto.request.CreateCustomerRequest;
 import com.swifta.core.responses.*;
-import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 
-@Service
-public interface EmpayItService {
+public interface EmPayItService {
     CustomerResponse validateCustomer(String phoneNumber);
     CustomerResponse createCustomer(CreateCustomerRequest createCustomer);
     ResendTicketResponse confirmResend(TicketDto ticket);

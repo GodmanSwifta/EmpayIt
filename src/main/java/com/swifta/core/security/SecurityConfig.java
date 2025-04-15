@@ -60,6 +60,8 @@ public class SecurityConfig {
                                 .permitAll()
                                 .requestMatchers(HttpMethod.POST, "/v1/auth/**")
                                 .permitAll()
+                                .requestMatchers("/v1/empayit/**")
+                                .permitAll()
                                 .anyRequest()
                                 .authenticated())
                 .addFilterBefore(new CustomCorsFilter(), UsernamePasswordAuthenticationFilter.class)

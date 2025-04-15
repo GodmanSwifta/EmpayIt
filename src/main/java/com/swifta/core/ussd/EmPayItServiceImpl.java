@@ -3,22 +3,18 @@ package com.swifta.core.ussd;
 import com.swifta.core.dto.TicketDto;
 import com.swifta.core.dto.request.CreateCustomerRequest;
 import com.swifta.core.models.Customer;
-import com.swifta.core.models.Event;
-import com.swifta.core.repository.EventRepository;
-import com.swifta.core.repository.TicketBouquetRepository;
 import com.swifta.core.responses.*;
-import com.swifta.core.models.TicketBouquet;
 import com.swifta.core.repository.CustomerRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
-public class EmpayItServiceImpl implements EmpayItService {
+public class EmPayItServiceImpl implements EmPayItService {
 
     private final CustomerRepository customerRespository;
 
-    public EmpayItServiceImpl(CustomerRepository customerRespository) {
+    public EmPayItServiceImpl(CustomerRepository customerRespository) {
         this.customerRespository = customerRespository;
     }
 

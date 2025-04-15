@@ -16,10 +16,10 @@ import java.util.List;
 @Slf4j
 @RestController
 @AllArgsConstructor
-@RequestMapping(path= "/empayit", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(path= "/v1/empayit", produces = MediaType.APPLICATION_JSON_VALUE)
 public class EmpayItController {
 
-    private final EmpayItService empayitService;
+    private final EmPayItService empayitService;
 
     @PostMapping("/customer-validity")
     public ResponseEntity<CustomerResponse> checkCustomerValidity(@RequestParam String phoneNumber){
@@ -64,8 +64,8 @@ public class EmpayItController {
    }
 
    @GetMapping("/events/{type}")
-    public ResponseEntity<List<EventResponse>>listEventsByType(@PathVariable String eventType){
-        List<EventResponse> events = empayitService.getEventsByType(eventType);
+    public ResponseEntity<List<EventResponse>>listEventsByType(@PathVariable String type){
+        List<EventResponse> events = empayitService.getEventsByType(type);
         return ResponseEntity.ok(events);
    }
 
