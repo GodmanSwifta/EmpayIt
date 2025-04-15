@@ -60,7 +60,10 @@ public class SecurityConfig {
                                 .permitAll()
                                 .requestMatchers(HttpMethod.POST, "/v1/auth/**")
                                 .permitAll()
-                                .requestMatchers("/v1/empayit/**", "/simReg/**", "/v1/transactions/create")
+                                .requestMatchers("/v1/empayit/**",
+                                        "/simReg/**",
+                                        "/v1/transactions/create",
+                                        "/v1/transactions/pay")
                                 .permitAll()
                                 .anyRequest()
                                 .authenticated())
