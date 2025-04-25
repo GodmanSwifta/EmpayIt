@@ -20,7 +20,7 @@ WORKDIR /app
 COPY --from=build /app/target/empayit-backend-*.jar app.jar
 
 # Expose the port the application will run on
-EXPOSE 6070
+EXPOSE 8080
 
 # Define the command to run the application
 ENTRYPOINT ["java", "-jar", "app.jar"]
