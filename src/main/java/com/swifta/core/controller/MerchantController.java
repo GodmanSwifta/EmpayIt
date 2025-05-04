@@ -3,7 +3,7 @@ package com.swifta.core.controller;
 import com.swifta.core.constant.ResponseStatusCode;
 import com.swifta.core.dto.MerchantDto;
 import com.swifta.core.responses.AppSuccessResponse;
-import com.swifta.core.ro.MerchantRequest;
+import com.swifta.core.request.MerchantRequest;
 import com.swifta.core.service.MerchantService;
 import com.swifta.core.service.UtilityService;
 import lombok.RequiredArgsConstructor;

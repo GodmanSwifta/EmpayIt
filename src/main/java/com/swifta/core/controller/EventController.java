@@ -2,12 +2,9 @@ package com.swifta.core.controller;
 
 import com.swifta.core.constant.ResponseStatusCode;
 import com.swifta.core.dto.EventDto;
-import com.swifta.core.dto.TicketBouquetDto;
 import com.swifta.core.responses.AppSuccessResponse;
-import com.swifta.core.ro.EventRequest;
-import com.swifta.core.ro.TicketBouquetRequest;
+import com.swifta.core.request.EventRequest;
 import com.swifta.core.service.EventService;
-import com.swifta.core.service.TicketBouquetService;
 import com.swifta.core.service.UtilityService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -17,7 +14,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Slf4j

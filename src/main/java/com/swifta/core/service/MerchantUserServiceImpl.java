@@ -8,7 +8,7 @@ import com.swifta.core.models.AuthUser;
 import com.swifta.core.models.MerchantUser;
 import com.swifta.core.models.SharedUserDetails;
 import com.swifta.core.repository.MerchantUserRepository;
-import com.swifta.core.ro.AuthUserRequest;
+import com.swifta.core.request.AuthUserRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;

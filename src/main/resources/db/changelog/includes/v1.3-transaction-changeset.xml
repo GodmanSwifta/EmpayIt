@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.1.xsd">
+
+
+    <changeSet id="1746230561237" author="Adesire">
+        <createTable tableName="transactions">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_transactions"/>
+            </column>
+            <column name="transaction_id" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="reference" type="VARCHAR(255)"/>
+            <column name="payment_reference" type="VARCHAR(255)"/>
+            <column name="fee" type="DECIMAL"/>
+            <column name="amount" type="DECIMAL"/>
+            <column name="bulk_buy" type="BOOLEAN">
+                <constraints nullable="false"/>
+            </column>
+            <column name="ticket_count" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="bank_name" type="VARCHAR(255)"/>
+            <column name="description" type="VARCHAR(255)"/>
+            <column name="customer_name" type="VARCHAR(255)"/>
+            <column name="payment_method" type="VARCHAR(255)"/>
+            <column name="gateway_message" type="VARCHAR(255)"/>
+            <column name="payment_status" type="VARCHAR(255)"/>
+            <column name="buyer_type" type="VARCHAR(255)"/>
+            <column name="event_id" type="BIGINT"/>
+            <column name="merchant_id" type="BIGINT"/>
+            <column name="customer_id" type="BIGINT"/>
+            <column name="agent_id" type="BIGINT"/>
+            <column name="bouquet_id" type="BIGINT"/>
+            <column name="metadata" type="TEXT"/>
+            <column name="version" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_at" type="DATETIME">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="DATETIME"/>
+        </createTable>
+        <addUniqueConstraint columnNames="transaction_id" constraintName="uc_transactions_transactionid"
+                             tableName="transactions"/>
+        <addForeignKeyConstraint baseColumnNames="agent_id" baseTableName="transactions"
+                                 constraintName="FK_TRANSACTIONS_ON_AGENT" referencedColumnNames="id"
+                                 referencedTableName="agents"/>
+        <addForeignKeyConstraint baseColumnNames="bouquet_id" baseTableName="transactions"
+                                 constraintName="FK_TRANSACTIONS_ON_BOUQUET" referencedColumnNames="id"
+                                 referencedTableName="ticket_bouquets"/>
+        <addForeignKeyConstraint baseColumnNames="customer_id" baseTableName="transactions"
+                                 constraintName="FK_TRANSACTIONS_ON_CUSTOMER" referencedColumnNames="id"
+                                 referencedTableName="customers"/>
+        <addForeignKeyConstraint baseColumnNames="event_id" baseTableName="transactions"
+                                 constraintName="FK_TRANSACTIONS_ON_EVENT" referencedColumnNames="id"
+                                 referencedTableName="events"/>
+        <addForeignKeyConstraint baseColumnNames="merchant_id" baseTableName="transactions"
+                                 constraintName="FK_TRANSACTIONS_ON_MERCHANT" referencedColumnNames="id"
+                                 referencedTableName="merchants"/>
+    </changeSet>
+</databaseChangeLog>

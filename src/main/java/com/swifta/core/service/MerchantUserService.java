@@ -1,9 +1,8 @@
 package com.swifta.core.service;
 
-import com.swifta.core.dto.MerchantDto;
 import com.swifta.core.dto.MerchantUserDto;
 import com.swifta.core.models.SharedUserDetails;
-import com.swifta.core.ro.AuthUserRequest;
+import com.swifta.core.request.AuthUserRequest;
 
 import java.util.List;
 

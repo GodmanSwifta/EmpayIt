@@ -6,9 +6,19 @@
         xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
          http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.1.xsd">
 
-    <!--<include file="/db/changelog/includes/v0.0-permission-group-changeset.xml"/>
+    <include file="/db/changelog/includes/v0.0-permission-group-changeset.xml"/>
     <include file="/db/changelog/includes/v0.1-permission-changeset.xml"/>
     <include file="/db/changelog/includes/v0.2-role-changeset.xml"/>
     <include file="/db/changelog/includes/v0.3-role-permission-changeset.xml"/>
-    <include file="/db/changelog/includes/v0.4-auth-user-changeset.xml"/>-->
+    <include file="/db/changelog/includes/v0.4-auth-user-changeset.xml"/>
+    <include file="/db/changelog/includes/v0.5-admin-user-changeset.xml"/>
+    <include file="/db/changelog/includes/v0.6-merchant-changeset.xml"/>
+    <include file="/db/changelog/includes/v0.7-merchant-user-changeset.xml"/>
+    <include file="/db/changelog/includes/v0.8-customer-changeset.xml"/>
+    <include file="/db/changelog/includes/v0.9-agent-changeset.xml"/>
+    <include file="/db/changelog/includes/v1.0-customer-merchant-changeset.xml"/>
+    <include file="/db/changelog/includes/v1.1-event-changeset.xml"/>
+    <include file="/db/changelog/includes/v1.2-ticket-bouquet-changeset.xml"/>
+    <include file="/db/changelog/includes/v1.3-transaction-changeset.xml"/>
+    <include file="/db/changelog/includes/v1.4-ticket-changeset.xml"/>
 </databaseChangeLog>

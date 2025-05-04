@@ -26,6 +26,7 @@ public class Transaction {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
 
+    @Column(unique = true, nullable = false)
     private String transactionId;
     private String reference;
     private String paymentReference;
@@ -66,10 +67,6 @@ public class Transaction {
     @ManyToOne
     @JoinColumn(name = "bouquet_id")
     private TicketBouquet bouquet;//Todo:Validate this
-
-    @OneToOne
-    @JoinColumn(name = "ticket_id")
-    private Ticket ticket;
 
 
     @Column(columnDefinition = "TEXT")

@@ -5,7 +5,7 @@ import com.swifta.core.errors.ResourceNotFoundException;
 import com.swifta.core.helper.IdConfig;
 import com.swifta.core.models.Merchant;
 import com.swifta.core.repository.MerchantRepository;
-import com.swifta.core.ro.MerchantRequest;
+import com.swifta.core.request.MerchantRequest;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;

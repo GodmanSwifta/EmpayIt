@@ -2,7 +2,7 @@ package com.swifta.core.dto;
 
 
 import com.swifta.core.models.TicketBouquet;
-import com.swifta.core.ro.TicketBouquetRequest;
+import com.swifta.core.request.TicketBouquetRequest;
 import lombok.*;
 import java.time.format.DateTimeFormatter;
 

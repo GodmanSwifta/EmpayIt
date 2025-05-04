@@ -8,7 +8,7 @@ import com.swifta.core.errors.ResourceNotFoundException;
 import com.swifta.core.helper.IdConfig;
 import com.swifta.core.models.TicketBouquet;
 import com.swifta.core.repository.TicketBouquetRepository;
-import com.swifta.core.ro.TicketBouquetRequest;
+import com.swifta.core.request.TicketBouquetRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

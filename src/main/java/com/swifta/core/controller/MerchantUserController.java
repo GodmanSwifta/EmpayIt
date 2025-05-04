@@ -1,15 +1,11 @@
 package com.swifta.core.controller;
 
 import com.swifta.core.constant.ResponseStatusCode;
-import com.swifta.core.dto.AdminUserDto;
-import com.swifta.core.dto.AuthUserDto;
-import com.swifta.core.dto.MerchantDto;
 import com.swifta.core.dto.MerchantUserDto;
-import com.swifta.core.models.AdminUser;
 import com.swifta.core.models.MerchantUser;
 import com.swifta.core.models.SharedUserDetails;
 import com.swifta.core.responses.AppSuccessResponse;
-import com.swifta.core.ro.AuthUserRequest;
+import com.swifta.core.request.AuthUserRequest;
 import com.swifta.core.service.*;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

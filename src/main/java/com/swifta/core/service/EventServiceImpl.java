@@ -1,19 +1,16 @@
 package com.swifta.core.service;
 
 import com.swifta.core.dto.EventDto;
-import com.swifta.core.dto.TicketBouquetDto;
 import com.swifta.core.enums.EventType;
 import com.swifta.core.errors.ResourceNotFoundException;
 import com.swifta.core.helper.IdConfig;
 import com.swifta.core.models.Event;
 import com.swifta.core.models.Merchant;
 import com.swifta.core.repository.EventRepository;
-import com.swifta.core.ro.EventRequest;
-import com.swifta.core.ro.TicketBouquetRequest;
+import com.swifta.core.request.EventRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
-import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;

@@ -2,7 +2,7 @@ package com.swifta.core.service;
 
 import com.swifta.core.dto.EventDto;
 import com.swifta.core.models.Event;
-import com.swifta.core.ro.EventRequest;
+import com.swifta.core.request.EventRequest;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 

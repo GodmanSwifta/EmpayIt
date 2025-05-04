@@ -10,10 +10,12 @@ import lombok.NoArgsConstructor;
 @Data
 public class PermissionResponse {
     private Long id;
+    private String permissionId;
     private String name;
 
     public PermissionResponse(Permission p) {
         this.id = p.getId();
+        this.permissionId = p.getPermissionId();
         this.name = p.getName();
     }
 }

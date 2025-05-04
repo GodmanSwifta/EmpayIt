@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.1.xsd">
+
+
+    <changeSet id="1746180202372" author="Adesire">
+        <createTable tableName="ticket_bouquets">
+            <column autoIncrement="true" name="id" type="bigserial">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_ticket_bouquets"/>
+            </column>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="ticket_bouquet_id" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="amount" type="DECIMAL"/>
+            <column name="status" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="max_ticket_count" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="sold_ticket_count" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="reserved_ticket_count" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="event_id" type="BIGINT"/>
+            <column name="created_at" type="DATETIME">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="DATETIME"/>
+        </createTable>
+        <addUniqueConstraint columnNames="ticket_bouquet_id" constraintName="uc_ticket_bouquets_ticketbouquetid"
+                             tableName="ticket_bouquets"/>
+        <addForeignKeyConstraint baseColumnNames="event_id" baseTableName="ticket_bouquets"
+                                 constraintName="FK_TICKET_BOUQUETS_ON_EVENT" referencedColumnNames="id"
+                                 referencedTableName="events"/>
+    </changeSet>
+</databaseChangeLog>

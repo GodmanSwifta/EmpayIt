@@ -1,4 +1,4 @@
-package com.swifta.core.ro;
+package com.swifta.core.request;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

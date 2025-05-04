@@ -13,6 +13,7 @@
                 <constraints nullable="false" primaryKey="true" primaryKeyName="pk_permission"/>
             </column>
             <column name="name" type="VARCHAR(255)"/>
+            <column name="permission_id" type="VARCHAR(255)"/>
             <column name="group_id" type="BIGINT"/>
             <column name="created_at" type="DATETIME">
                 <constraints nullable="false"/>

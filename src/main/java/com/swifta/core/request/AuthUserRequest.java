@@ -1,7 +1,6 @@
-package com.swifta.core.ro;
+package com.swifta.core.request;
 
 import jakarta.validation.constraints.NotEmpty;
-import lombok.Builder;
 import lombok.Data;
 
 @Data

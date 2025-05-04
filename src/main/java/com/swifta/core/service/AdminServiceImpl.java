@@ -8,12 +8,11 @@ import com.swifta.core.models.AdminUser;
 import com.swifta.core.models.AuthUser;
 import com.swifta.core.models.SharedUserDetails;
 import com.swifta.core.repository.AdminUserRepository;
-import com.swifta.core.ro.AuthUserRequest;
+import com.swifta.core.request.AuthUserRequest;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;

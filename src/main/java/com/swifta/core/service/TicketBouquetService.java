@@ -4,7 +4,7 @@ package com.swifta.core.service;
 import com.swifta.core.dto.EventDto;
 import com.swifta.core.dto.TicketBouquetDto;
 import com.swifta.core.models.TicketBouquet;
-import com.swifta.core.ro.TicketBouquetRequest;
+import com.swifta.core.request.TicketBouquetRequest;
 
 import java.util.List;
 

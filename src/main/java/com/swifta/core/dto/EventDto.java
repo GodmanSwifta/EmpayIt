@@ -3,7 +3,7 @@ package com.swifta.core.dto;
 import com.swifta.core.enums.EventType;
 import com.swifta.core.models.Event;
 import com.swifta.core.models.Merchant;
-import com.swifta.core.ro.EventRequest;
+import com.swifta.core.request.EventRequest;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;

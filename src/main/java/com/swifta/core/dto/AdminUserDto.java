@@ -3,7 +3,7 @@ package com.swifta.core.dto;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import com.swifta.core.models.AdminUser;
-import com.swifta.core.ro.AuthUserRequest;
+import com.swifta.core.request.AuthUserRequest;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;

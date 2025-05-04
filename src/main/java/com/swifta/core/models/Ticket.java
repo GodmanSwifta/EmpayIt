@@ -25,6 +25,7 @@ public class Ticket {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
 
+    @Column(unique = true, nullable = false)
     private String ticketId;
 
     private String name;
@@ -50,7 +51,7 @@ public class Ticket {
     private CustomerMerchant customerMerchant;
 
     @ManyToOne
-    @JoinColumn(name = "agent_id")
+    @JoinColumn(name = "transaction_id")
     private Transaction transaction;
 
     @Column(name = "created_by")

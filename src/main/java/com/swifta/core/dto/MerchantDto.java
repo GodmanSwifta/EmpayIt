@@ -2,7 +2,7 @@ package com.swifta.core.dto;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.swifta.core.models.Merchant;
-import com.swifta.core.ro.MerchantRequest;
+import com.swifta.core.request.MerchantRequest;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;

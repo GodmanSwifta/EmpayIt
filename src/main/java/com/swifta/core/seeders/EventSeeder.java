@@ -1,12 +1,11 @@
 package com.swifta.core.seeders;
 
 import com.swifta.core.dto.EventDto;
-import com.swifta.core.dto.MerchantDto;
 import com.swifta.core.dto.TicketBouquetDto;
 import com.swifta.core.enums.EventType;
 import com.swifta.core.repository.EventRepository;
 import com.swifta.core.repository.MerchantRepository;
-import com.swifta.core.ro.MerchantRequest;
+import com.swifta.core.request.MerchantRequest;
 import com.swifta.core.service.EventService;
 import com.swifta.core.service.MerchantService;
 import com.swifta.core.service.TicketBouquetService;

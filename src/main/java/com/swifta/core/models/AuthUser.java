@@ -41,9 +41,6 @@ public class AuthUser {
     private boolean verified;
     private Timestamp lastLogin;
 
-    @Column(name = "cloudinary_public_id")
-    private String publicId;
-
     @OneToOne(mappedBy = "authUser")
     private AdminUser adminUser;
 

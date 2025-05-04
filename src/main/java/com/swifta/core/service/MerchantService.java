@@ -2,7 +2,7 @@ package com.swifta.core.service;
 
 import com.swifta.core.dto.MerchantDto;
 import com.swifta.core.models.Merchant;
-import com.swifta.core.ro.MerchantRequest;
+import com.swifta.core.request.MerchantRequest;
 
 import java.util.List;
 

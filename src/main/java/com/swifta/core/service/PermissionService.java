@@ -1,6 +1,7 @@
 package com.swifta.core.service;
 
 import com.swifta.core.dto.PermissionDto;
+import com.swifta.core.helper.IdConfig;
 import com.swifta.core.models.Permission;
 import com.swifta.core.repository.PermissionRepository;
 import com.swifta.core.responses.PermissionResponse;
@@ -48,6 +49,8 @@ public class PermissionService {
 
     public PermissionResponse createPermission(PermissionDto permissionDto) {
         Permission permission = modelMapper.map(permissionDto, Permission.class);
+        permission.setPermissionId(IdConfig.generatePermissionId());
+        permission = save(permission);
         return modelMapper.map(permission, PermissionResponse.class);
     }
 

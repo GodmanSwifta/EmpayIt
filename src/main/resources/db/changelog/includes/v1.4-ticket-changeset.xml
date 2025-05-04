@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.1.xsd">
+
+
+    <changeSet id="1746230952921" author="Adesire">
+        <createTable tableName="tickets">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_tickets"/>
+            </column>
+            <column name="ticket_id" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="customer_id" type="BIGINT"/>
+            <column name="merchant_id" type="BIGINT"/>
+            <column name="event_id" type="BIGINT"/>
+            <column name="bouguet_id" type="BIGINT"/>
+            <column name="customer_merchant_id" type="BIGINT"/>
+            <column name="transaction_id" type="BIGINT"/>
+            <column name="created_by" type="VARCHAR(255)"/>
+            <column name="status" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="ticket_bouquet_id" type="BIGINT"/>
+            <column name="created_at" type="DATETIME">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="DATETIME"/>
+        </createTable>
+        <addUniqueConstraint columnNames="ticket_id" constraintName="uc_tickets_ticketid" tableName="tickets"/>
+        <addForeignKeyConstraint baseColumnNames="bouguet_id" baseTableName="tickets" constraintName="FK_TICKETS_ON_BOUGUET" referencedColumnNames="id" referencedTableName="ticket_bouquets"/>
+        <addForeignKeyConstraint baseColumnNames="customer_id" baseTableName="tickets" constraintName="FK_TICKETS_ON_CUSTOMER" referencedColumnNames="id" referencedTableName="customers"/>
+        <addForeignKeyConstraint baseColumnNames="customer_merchant_id" baseTableName="tickets" constraintName="FK_TICKETS_ON_CUSTOMER_MERCHANT" referencedColumnNames="id" referencedTableName="customer_merchants"/>
+        <addForeignKeyConstraint baseColumnNames="event_id" baseTableName="tickets" constraintName="FK_TICKETS_ON_EVENT" referencedColumnNames="id" referencedTableName="events"/>
+        <addForeignKeyConstraint baseColumnNames="merchant_id" baseTableName="tickets" constraintName="FK_TICKETS_ON_MERCHANT" referencedColumnNames="id" referencedTableName="merchants"/>
+        <addForeignKeyConstraint baseColumnNames="ticket_bouquet_id" baseTableName="tickets" constraintName="FK_TICKETS_ON_TICKET_BOUQUET" referencedColumnNames="id" referencedTableName="ticket_bouquets"/>
+        <addForeignKeyConstraint baseColumnNames="transaction_id" baseTableName="tickets" constraintName="FK_TICKETS_ON_TRANSACTION" referencedColumnNames="id" referencedTableName="transactions"/>
+    </changeSet>
+</databaseChangeLog>

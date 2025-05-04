@@ -13,21 +13,17 @@
             </not>
         </preConditions>
         <createTable tableName="role_permissions">
-            <column autoIncrement="true" name="id" type="bigserial"/>
-            <column name="role_id" type="bigserial">
+            <column name="role_id" type="BIGINT">
                 <constraints nullable="false"/>
             </column>
-            <column name="permission_id" type="bigserial">
+            <column name="permission_id" type="BIGINT">
                 <constraints nullable="false"/>
             </column>
-            <column name="created_date" type="timestamp without time zone"/>
         </createTable>
 
         <addForeignKeyConstraint baseColumnNames="role_id"
                                  baseTableName="role_permissions"
                                  constraintName="fk_role_id"
-                                 deferrable="true"
-                                 initiallyDeferred="true"
                                  onDelete="CASCADE"
                                  onUpdate="CASCADE"
                                  referencedColumnNames="id"
@@ -36,8 +32,6 @@
         <addForeignKeyConstraint baseColumnNames="permission_id"
                                  baseTableName="role_permissions"
                                  constraintName="fk_permission_id"
-                                 deferrable="true"
-                                 initiallyDeferred="true"
                                  onDelete="CASCADE"
                                  onUpdate="CASCADE"
                                  referencedColumnNames="id"

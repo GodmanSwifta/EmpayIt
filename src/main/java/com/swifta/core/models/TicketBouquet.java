@@ -28,6 +28,7 @@ public class TicketBouquet {
 
     private String name;
 
+    @Column(unique = true, nullable = false)
     private String ticketBouquetId;
 
     private BigDecimal amount;

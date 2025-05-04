@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.1.xsd">
+
+    <changeSet id="1746177896629" author="Adesire">
+        <createTable tableName="admin_users">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_admin_users"/>
+            </column>
+            <column name="admin_id" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="creator" type="VARCHAR(255)"/>
+            <column name="active" type="BOOLEAN">
+                <constraints nullable="false"/>
+            </column>
+            <column name="deleted" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="last_login" type="DATETIME"/>
+            <column name="token" type="VARCHAR(255)"/>
+            <column name="token_sent_at" type="DATETIME"/>
+            <column name="auth_user_id" type="BIGINT"/>
+            <column name="role_id" type="BIGINT"/>
+            <column name="created_at" type="DATETIME">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="DATETIME"/>
+        </createTable>
+        <addUniqueConstraint columnNames="admin_id" constraintName="uc_admin_users_adminid" tableName="admin_users"/>
+        <addUniqueConstraint columnNames="auth_user_id" constraintName="uc_admin_users_auth_user"
+                             tableName="admin_users"/>
+        <addForeignKeyConstraint baseColumnNames="auth_user_id" baseTableName="admin_users"
+                                 constraintName="FK_ADMIN_USERS_ON_AUTH_USER" referencedColumnNames="id"
+                                 referencedTableName="auth_users"/>
+        <addForeignKeyConstraint baseColumnNames="role_id" baseTableName="admin_users"
+                                 constraintName="FK_ADMIN_USERS_ON_ROLE" referencedColumnNames="id"
+                                 referencedTableName="roles"/>
+    </changeSet>
+</databaseChangeLog>

@@ -1,9 +1,8 @@
 package com.swifta.core.service;
 
 import com.swifta.core.dto.AdminUserDto;
-import com.swifta.core.models.AdminUser;
 import com.swifta.core.models.SharedUserDetails;
-import com.swifta.core.ro.AuthUserRequest;
+import com.swifta.core.request.AuthUserRequest;
 
 public interface AdminService extends ShareUserDetailsService {
     AdminUserDto findByAdminId(String id);

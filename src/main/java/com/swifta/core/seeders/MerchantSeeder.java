@@ -1,12 +1,11 @@
 package com.swifta.core.seeders;
 
-import com.swifta.core.dto.MerchantDto;
 import com.swifta.core.models.AuthUser;
 import com.swifta.core.models.Permission;
 import com.swifta.core.models.Role;
 import com.swifta.core.repository.*;
-import com.swifta.core.ro.AuthUserRequest;
-import com.swifta.core.ro.MerchantRequest;
+import com.swifta.core.request.AuthUserRequest;
+import com.swifta.core.request.MerchantRequest;
 import com.swifta.core.service.AuthenticationService;
 import com.swifta.core.service.MerchantService;
 import com.swifta.core.service.MerchantUserService;

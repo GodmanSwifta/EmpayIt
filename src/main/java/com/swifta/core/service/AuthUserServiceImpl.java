@@ -1,14 +1,10 @@
 package com.swifta.core.service;
 
-import com.swifta.core.dto.AdminUserDto;
 import com.swifta.core.dto.AuthUserDto;
 import com.swifta.core.errors.ResourceNotFoundException;
 import com.swifta.core.helper.IdConfig;
-import com.swifta.core.models.AdminUser;
 import com.swifta.core.models.AuthUser;
-import com.swifta.core.models.SharedUserDetails;
 import com.swifta.core.repository.AuthUserRepository;
-import com.swifta.core.ro.AuthUserRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;

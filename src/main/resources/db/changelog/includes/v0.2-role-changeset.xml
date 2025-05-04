@@ -13,6 +13,7 @@
                 <constraints nullable="false" primaryKey="true" primaryKeyName="pk_role"/>
             </column>
             <column name="name" type="VARCHAR(255)"/>
+            <column name="role_id" type="VARCHAR(255)"/>
             <column name="created_by" type="VARCHAR(255)"/>
             <column name="updated_by" type="VARCHAR(255)"/>
             <column name="created_at" type="DATETIME">
@@ -20,5 +21,6 @@
             </column>
             <column name="updated_at" type="DATETIME"/>
         </createTable>
+        <addUniqueConstraint tableName="roles" columnNames="role_id" constraintName="uc_roles_roleid"/>
     </changeSet>
 </databaseChangeLog>
