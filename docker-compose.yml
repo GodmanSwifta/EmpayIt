@@ -7,7 +7,7 @@ services:
       dockerfile: Dockerfile
     restart: always
     ports:
-      - "8081:6070"  
+      - 6070  
     environment:
       - DATABASE_HOST=empayit-database-m4xpeq
       - DATABASE_PORT=3306
@@ -16,7 +16,11 @@ services:
       - DATABASE_PASSWORD=empayit@$2025  
     networks:
       - dokploy-network
-   
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.<unique-name>.rule=Host(`empayit-uat.swifta.com`)
+      - traefik.http.routers.<unique-name>.entrypoints=web      
+      - traefik.http.services.<unique-name>.loadbalancer.server.port=6070
 networks:
   dokploy-network:
     external: true
