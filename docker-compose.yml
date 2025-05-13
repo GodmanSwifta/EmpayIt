@@ -19,11 +19,10 @@ services:
       - dokploy-network
     labels:
       - traefik.enable=true
-      - traefik.http.routers.<unique-name>.rule=Host(`empayit-uat.swifta.com`)
-      - traefik.http.routers.<unique-name>.entrypoints=web      
-      - traefik.http.services.<unique-name>.loadbalancer.server.port=8081
-      - traefik.http.routers.<unique-name>.middlewares=strip-prefix
-      - traefik.http.middlewares.strip-prefix.stripprefix.prefixes=/events/api
+      - traefik.http.routers.empay-app.rule=Host(`empayit-uat.swifta.com`)
+      - traefik.http.routers.empay-app.entrypoints=web      
+      - traefik.http.services.empay-app.loadbalancer.server.port=8081
+     
 networks:
   dokploy-network:
     external: true
