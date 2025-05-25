@@ -20,13 +20,17 @@ services:
     labels:
       - traefik.enable=true
       - traefik.http.routers.empay-app.rule=Host(`empayit-uat.swifta.com`)
-      - traefik.http.routers.empay-app.entrypoints=web      
+      - traefik.http.routers.empay-app.entrypoints=web
       - traefik.http.services.empay-app.loadbalancer.server.port=8081
+      # Custom health check (critical fixes below)
       - traefik.http.services.empay-app.loadbalancer.healthcheck.path=/events/api/v1/empayit/event-types
-      - traefik.http.services.empay-app.loadbalancer.healthcheck.interval=10s
-      - traefik.http.services.empay-app.loadbalancer.healthcheck.timeout=5s
+      - traefik.http.services.empay-app.loadbalancer.healthcheck.interval=5s
+      - traefik.http.services.empay-app.loadbalancer.healthcheck.timeout=3s
       - traefik.http.services.empay-app.loadbalancer.healthcheck.scheme=http
-     
+      # Force Traefik to use your health check (disable default)
+      - traefik.http.services.empay-app.loadbalancer.healthcheck.followredirects=true
+      - traefik.http.services.empay-app.loadbalancer.healthcheck.headers.User-Agent=Traefik-Health-Check
+         
      
 networks:
   dokploy-network:
