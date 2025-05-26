@@ -7,7 +7,7 @@ services:
       dockerfile: Dockerfile
     restart: always
     ports:
-      - "8081:8081"   
+      - "80:8081"   
     environment:
       - DATABASE_HOST=empayit-database-m4xpeq
       - DATABASE_PORT=3306
