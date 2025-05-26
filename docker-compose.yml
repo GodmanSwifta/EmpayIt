@@ -18,34 +18,11 @@ services:
       - SERVER_ADDRESS=0.0.0.0  # Ensures external binding
     networks:
       - dokploy-network
-    labels:
-      - traefik.enable=true
-      - traefik.http.routers.empay-app.rule=Host(`empayit-uat.swifta.com`)
-      - traefik.http.routers.empay-app.entrypoints=web
-      - traefik.http.routers.empay-app.service=empay-app  # 🔥 Explicit service binding
-      
-      # Service definition
-      - traefik.http.services.empay-app.loadbalancer.server.scheme=http
-      - traefik.http.services.empay-app.loadbalancer.server.port=8081
-      - traefik.docker.network=dokploy-network 
-      - traefik.http.services.empay-app.loadbalancer.server.url=http://empay-app:8081
-      
-      # Health check
-      - traefik.http.services.empay-app.loadbalancer.healthcheck.path=/events/api/v1/empayit/event-types
-      - traefik.http.services.empay-app.loadbalancer.healthcheck.interval=5s
-      - traefik.http.services.empay-app.loadbalancer.healthcheck.timeout=3s
-      - traefik.http.services.empay-app.loadbalancer.healthcheck.scheme=http
-      - traefik.http.services.empay-app.loadbalancer.healthcheck=false
-      
-      # Headers
-      - traefik.http.services.empay-app.loadbalancer.healthcheck.headers.Accept=application/json
-      - traefik.http.services.empay-app.loadbalancer.healthcheck.headers.Host=empayit-uat.swifta.com
-      - traefik.http.services.empay-app.loadbalancer.healthcheck.headers.User-Agent=Traefik-Health-Check 
-      
-      # Stability
-      - traefik.http.services.empay-app.loadbalancer.healthcheck.followredirects=true
-      - traefik.http.services.empay-app.loadbalancer.healthcheck.initialinterval=10s
-      - traefik.http.services.empay-app.loadbalancer.healthcheck.retries=3 
+   #labels:
+   #  - traefik.enable=true
+   #  - traefik.http.routers.empay-app.rule=Host(`empayit-uat.swifta.com`)
+   #  - traefik.http.routers.empay-app.entrypoints=web
+   #  - traefik.http.routers.empay-app.service=empay-app  # 🔥 Explicit service binding
 
 networks:
   dokploy-network:
