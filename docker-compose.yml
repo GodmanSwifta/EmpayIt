@@ -14,7 +14,6 @@ services:
       - DATABASE_NAME=empayitdb
       - DATABASE_USERNAME=empayituser
       - DATABASE_PASSWORD=empayit@$2025  
-      - SERVER_ADDRESS=87.98.144.165  # Ensures external binding
       - SERVER_PORT=8081
     networks:
       - dokploy-network
