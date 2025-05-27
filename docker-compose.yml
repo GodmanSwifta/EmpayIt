@@ -15,6 +15,7 @@ services:
       - DATABASE_USERNAME=empayituser
       - DATABASE_PASSWORD=empayit@$2025  
       - SERVER_ADDRESS=0.0.0.0  # Ensures external binding
+      - SERVER_PORT=8081
     networks:
       - dokploy-network
    #labels:
