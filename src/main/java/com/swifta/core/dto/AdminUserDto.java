@@ -3,6 +3,7 @@ package com.swifta.core.dto;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import com.swifta.core.models.AdminUser;
+import com.swifta.core.models.SharedUserDetails;
 import com.swifta.core.request.AuthUserRequest;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -63,11 +64,16 @@ public class AdminUserDto {
         this.creator = adminUser.getCreator();
         this.active = adminUser.isActive();
         this.deleted = adminUser.getDeleted();
+        this.roleId = adminUser.getRole().getRoleId();
         this.authUser= new AuthUserDto(adminUser.getAuthUser());
     }
 
     public AdminUserDto(AuthUserDto authUserDto) {
         this.authUser = authUserDto;
+    }
+
+    public AdminUserDto(SharedUserDetails sharedUserDetails) {
+        this((AdminUser) sharedUserDetails);
     }
 
 

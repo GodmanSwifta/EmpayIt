@@ -23,6 +23,8 @@ public class TicketBouquetDto {
 
     private BigDecimal amount;
 
+    private int maxTicketCount;
+
     private int status;
 
     private EventDto event;
@@ -48,6 +50,7 @@ public class TicketBouquetDto {
         this.createdAt = LocalDateTime.now().format(dtf);
         this.updatedAt = LocalDateTime.now().format(dtf);
         this.amount = ticketBouquetRequest.getAmount();
+        this.maxTicketCount = ticketBouquetRequest.getCount();
     }
 
     public static TicketBouquet toTicketBouquet(TicketBouquetDto ticketBouquetDto) {
@@ -57,6 +60,7 @@ public class TicketBouquetDto {
         ticketBouquet.setTicketBouquetId(ticketBouquetDto.getTicketBouquetId());
         ticketBouquet.setStatus(ticketBouquetDto.getStatus());
         ticketBouquet.setAmount(ticketBouquetDto.getAmount());
+        ticketBouquet.setMaxTicketCount(ticketBouquetDto.getMaxTicketCount());
         ticketBouquet.setName(ticketBouquetDto.getName());
         ticketBouquet.setCreatedAt(ticketBouquetDto.getCreatedAt() != null ? LocalDateTime.parse(ticketBouquetDto.getCreatedAt(), dtf) : null);
         ticketBouquet.setUpdatedAt(ticketBouquetDto.getUpdatedAt() != null ? LocalDateTime.parse(ticketBouquetDto.getUpdatedAt(), dtf) : null);

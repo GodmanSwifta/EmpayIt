@@ -4,8 +4,10 @@ import com.swifta.core.constant.ResponseStatusCode;
 import com.swifta.core.dto.MerchantUserDto;
 import com.swifta.core.models.MerchantUser;
 import com.swifta.core.models.SharedUserDetails;
+import com.swifta.core.responses.AdminUserResponse;
 import com.swifta.core.responses.AppSuccessResponse;
 import com.swifta.core.request.AuthUserRequest;
+import com.swifta.core.responses.MerchantUserResponse;
 import com.swifta.core.service.*;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -31,9 +33,9 @@ public class MerchantUserController {
     public ResponseEntity<?> create(@RequestBody AuthUserRequest authUserRequest) {
 
         SharedUserDetails sharedUserDetails = merchantUserService.createMerchantUser(authUserRequest);
-
-        AppSuccessResponse<SharedUserDetails> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
-                ResponseStatusCode.OK, "Successful", sharedUserDetails);
+        MerchantUserResponse merchantUserResponse = new MerchantUserResponse(sharedUserDetails);
+        AppSuccessResponse<MerchantUserResponse> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
+                ResponseStatusCode.OK, "Successful", merchantUserResponse);
         return new ResponseEntity<>(successResponse, HttpStatus.OK);
     }
     //tested
@@ -42,24 +44,26 @@ public class MerchantUserController {
         MerchantUserDto merchantUserDto = new MerchantUserDto(merchantId, authUserRequest);
         MerchantUser merchantUser = MerchantUserDto.toMerchantUser(merchantUserDto);
         SharedUserDetails sharedUserDetails = merchantUserService.update(merchantId, merchantUser);
-        AppSuccessResponse<SharedUserDetails> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
-                ResponseStatusCode.OK, "Successful", sharedUserDetails);
+        MerchantUserResponse merchantUserResponse = new MerchantUserResponse(sharedUserDetails);
+        AppSuccessResponse<MerchantUserResponse> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
+                ResponseStatusCode.OK, "Successful", merchantUserResponse);
         return new ResponseEntity<>(successResponse, HttpStatus.OK);
     }
 
     @GetMapping("/merchant/{id}")
     public ResponseEntity<?> readByMerchantId(@PathVariable String id) {
-        List<MerchantUserDto> merchantUserDtoList = merchantUserService.findByMerchantId(id);
-        AppSuccessResponse<List<MerchantUserDto>> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
-                ResponseStatusCode.OK, "Successful", merchantUserDtoList);
+        List<MerchantUserResponse> merchantUserResponseList = merchantUserService.findByMerchantId(id);
+        AppSuccessResponse<List<MerchantUserResponse>> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
+                ResponseStatusCode.OK, "Successful", merchantUserResponseList);
         return new ResponseEntity<>(successResponse, HttpStatus.OK);
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<?> readByMerchantUserId(@PathVariable String id) {
         MerchantUserDto merchantUserDto = merchantUserService.findByMerchantUserId(id);
-        AppSuccessResponse<MerchantUserDto> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
-                ResponseStatusCode.OK, "Successful", merchantUserDto);
+        MerchantUserResponse merchantUserResponse = new MerchantUserResponse(merchantUserDto);
+        AppSuccessResponse<MerchantUserResponse> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
+                ResponseStatusCode.OK, "Successful", merchantUserResponse);
         return new ResponseEntity<>(successResponse, HttpStatus.OK);
     }
 

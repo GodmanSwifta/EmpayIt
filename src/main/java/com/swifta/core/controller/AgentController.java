@@ -2,6 +2,8 @@ package com.swifta.core.controller;
 
 import com.swifta.core.constant.ResponseStatusCode;
 import com.swifta.core.dto.AgentDto;
+import com.swifta.core.request.AgentRequest;
+import com.swifta.core.request.CustomerRequest;
 import com.swifta.core.responses.AppSuccessResponse;
 import com.swifta.core.service.AgentService;
 import com.swifta.core.service.UtilityService;
@@ -21,9 +23,9 @@ public class AgentController {
 
     private final AgentService agentService;
 
-    @PostMapping
-    public ResponseEntity<AppSuccessResponse<AgentDto>> create(AgentDto agentDto) {
-
+    @PostMapping("")
+    public ResponseEntity<AppSuccessResponse<AgentDto>> create(@RequestBody AgentRequest agentRequest) {
+        AgentDto agentDto = new AgentDto(agentRequest);
         agentDto = agentService.save(agentDto);
         AppSuccessResponse<AgentDto> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
                 ResponseStatusCode.OK, "Successful", agentDto);
@@ -31,7 +33,7 @@ public class AgentController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<AppSuccessResponse<AgentDto>> update(@PathVariable String id, AgentDto agentDto) {
+    public ResponseEntity<AppSuccessResponse<AgentDto>> update(@PathVariable String id, @RequestBody AgentDto agentDto) {
         agentDto = agentService.update(id, agentDto);
         AppSuccessResponse<AgentDto> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
                 ResponseStatusCode.OK, "Successful", agentDto);

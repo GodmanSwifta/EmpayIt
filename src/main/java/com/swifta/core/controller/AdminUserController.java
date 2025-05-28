@@ -4,6 +4,7 @@ import com.swifta.core.constant.ResponseStatusCode;
 import com.swifta.core.dto.AdminUserDto;
 import com.swifta.core.models.AdminUser;
 import com.swifta.core.models.SharedUserDetails;
+import com.swifta.core.responses.AdminUserResponse;
 import com.swifta.core.responses.AppSuccessResponse;
 import com.swifta.core.request.AuthUserRequest;
 import com.swifta.core.service.AdminService;
@@ -24,33 +25,33 @@ public class AdminUserController {
 
     //tested
     @PostMapping
-    public ResponseEntity<AppSuccessResponse<SharedUserDetails>> create(@RequestBody AuthUserRequest authUserRequest) {
+    public ResponseEntity<AppSuccessResponse<AdminUserResponse>> create(@RequestBody AuthUserRequest authUserRequest) {
 
         SharedUserDetails sharedUserDetails = adminService.createAdminUser(authUserRequest);
-
-        AppSuccessResponse<SharedUserDetails> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
-                ResponseStatusCode.OK, "Successful", sharedUserDetails);
+        AdminUserResponse adminUserResponse = new AdminUserResponse(sharedUserDetails);
+        AppSuccessResponse<AdminUserResponse> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
+                ResponseStatusCode.OK, "Successful", adminUserResponse);
         return new ResponseEntity<>(successResponse, HttpStatus.OK);
     }
 
     //tested
     @PutMapping("/{id}")
-    public ResponseEntity<AppSuccessResponse<AdminUserDto>> update(@PathVariable String id, @RequestBody AuthUserRequest authUserRequest) {
+    public ResponseEntity<AppSuccessResponse<AdminUserResponse>> update(@PathVariable String id, @RequestBody AuthUserRequest authUserRequest) {
         AdminUserDto adminUserDto = new AdminUserDto(id, authUserRequest);
         AdminUser adminUser = AdminUserDto.toAdminUser(adminUserDto);
-//        SharedUserDetails sharedUserDetails = adminService.update(id, adminUser);
         adminUserDto = (AdminUserDto) adminService.update(id, adminUser);
-        AppSuccessResponse<AdminUserDto> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
-                ResponseStatusCode.OK, "Successful", adminUserDto);
+        AdminUserResponse adminUserResponse = new AdminUserResponse(adminUserDto);
+        AppSuccessResponse<AdminUserResponse> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
+                ResponseStatusCode.OK, "Successful", adminUserResponse);
         return new ResponseEntity<>(successResponse, HttpStatus.OK);
     }
 
-    //TODO: @Adesire, This returning billions of duplicated due to SharedUserDetails, am confused
     @GetMapping("/{id}")
-    public ResponseEntity<AppSuccessResponse<AdminUserDto>> readById(@PathVariable String id) {
+    public ResponseEntity<AppSuccessResponse<AdminUserResponse>> readById(@PathVariable String id) {
         AdminUserDto adminUserDto = adminService.findByAdminId(id);
-        AppSuccessResponse<AdminUserDto> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
-                ResponseStatusCode.OK, "Successful", adminUserDto);
+        AdminUserResponse adminUserResponse = new AdminUserResponse(adminUserDto);
+        AppSuccessResponse<AdminUserResponse> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
+                ResponseStatusCode.OK, "Successful", adminUserResponse);
         return new ResponseEntity<>(successResponse, HttpStatus.OK);
     }
 
