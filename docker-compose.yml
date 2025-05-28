@@ -17,12 +17,12 @@ services:
       - SERVER_PORT=8081
     networks:
       - dokploy-network
-    labels:
-      - traefik.enable=true
-      - traefik.http.routers.empay-app.rule=Host(`empayit-uat.swifta.com`)
-      - traefik.http.routers.empay-app.entrypoints=web      
-      - traefik.http.services.empay-app.loadbalancer.server.port=8081
-     
+   #labels:
+   #  - traefik.enable=true
+   #  - traefik.http.routers.empay-app.rule=Host(`empayit-uat.swifta.com`)
+   #  - traefik.http.routers.empay-app.entrypoints=web
+   #  - traefik.http.routers.empay-app.service=empay-app  # 🔥 Explicit service binding
+
 networks:
   dokploy-network:
     external: true
