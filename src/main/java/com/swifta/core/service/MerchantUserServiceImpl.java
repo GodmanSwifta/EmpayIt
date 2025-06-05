@@ -9,6 +9,7 @@ import com.swifta.core.models.MerchantUser;
 import com.swifta.core.models.SharedUserDetails;
 import com.swifta.core.repository.MerchantUserRepository;
 import com.swifta.core.request.AuthUserRequest;
+import com.swifta.core.responses.MerchantUserResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -75,14 +76,24 @@ public class MerchantUserServiceImpl implements MerchantUserService {
         return merchantUserRepository.save((MerchantUser) user);
     }
 
+//    @Override
+//    public List<MerchantUserDto> findByMerchantId(String merchantId) {
+//        List<MerchantUser> merchantUserList = merchantUserRepository.findByMerchant_MerchantId(merchantId);
+//        List<MerchantUserDto> merchantUserDtoList = new ArrayList<>();
+//        merchantUserList.stream().forEach(x -> {
+//            merchantUserDtoList.add(new MerchantUserDto(x));
+//        });
+//        return merchantUserDtoList;
+//    }
+
     @Override
-    public List<MerchantUserDto> findByMerchantId(String merchantId) {
+    public List<MerchantUserResponse> findByMerchantId(String merchantId) {
         List<MerchantUser> merchantUserList = merchantUserRepository.findByMerchant_MerchantId(merchantId);
-        List<MerchantUserDto> merchantUserDtoList = new ArrayList<>();
+        List<MerchantUserResponse> merchantUserResponseList = new ArrayList<>();
         merchantUserList.stream().forEach(x -> {
-            merchantUserDtoList.add(new MerchantUserDto(x));
+            merchantUserResponseList.add(new MerchantUserResponse(x));
         });
-        return merchantUserDtoList;
+        return merchantUserResponseList;
     }
 
     @Override

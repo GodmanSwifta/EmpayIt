@@ -20,4 +20,8 @@ public class TicketBouquetRequest {
     //private String ticketBouquetId;
 
     private BigDecimal amount;
+
+    private String eventId;
+
+    private int count;
 }

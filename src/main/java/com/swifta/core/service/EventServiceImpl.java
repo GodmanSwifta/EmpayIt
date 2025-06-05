@@ -2,6 +2,7 @@ package com.swifta.core.service;
 
 import com.swifta.core.dto.EventDto;
 import com.swifta.core.enums.EventType;
+import com.swifta.core.errors.BadRequestException;
 import com.swifta.core.errors.ResourceNotFoundException;
 import com.swifta.core.helper.IdConfig;
 import com.swifta.core.models.Event;
@@ -43,6 +44,9 @@ public class EventServiceImpl implements EventService {
 
     @Override
     public EventDto createEvent(EventRequest eventRequest) {
+        int ticketCount = eventRequest.getTicketBouquetRequestList().stream().mapToInt(x -> x.getCount()).sum();
+        if(ticketCount != eventRequest.getNumberOfTicket())
+            throw new BadRequestException("Ticket Number mismatch with total ticket bouque");
         DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
         EventDto eventDto = new EventDto(eventRequest);
         eventDto.setEventId(generateEventId());

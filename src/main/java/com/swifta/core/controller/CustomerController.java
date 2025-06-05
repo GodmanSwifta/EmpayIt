@@ -3,6 +3,7 @@ package com.swifta.core.controller;
 import com.swifta.core.constant.ResponseStatusCode;
 import com.swifta.core.dto.CustomerDto;
 import com.swifta.core.dto.CustomerDto;
+import com.swifta.core.request.CustomerRequest;
 import com.swifta.core.responses.AppSuccessResponse;
 import com.swifta.core.service.CustomerService;
 import com.swifta.core.service.UtilityService;
@@ -24,8 +25,8 @@ public class CustomerController {
     private final CustomerService customerService;
 
     @PostMapping("")
-    public ResponseEntity<?> create(CustomerDto customerDto) {
-
+    public ResponseEntity<?> create(@RequestBody CustomerRequest customerRequest) {
+        CustomerDto customerDto = new CustomerDto(customerRequest);
         customerDto = customerService.save(customerDto);
         AppSuccessResponse<CustomerDto> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
                 ResponseStatusCode.OK, "Successful", customerDto);
@@ -33,7 +34,8 @@ public class CustomerController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<?> update(@PathVariable String id, CustomerDto customerDto) {
+    public ResponseEntity<?> update(@PathVariable String id, @RequestBody CustomerRequest customerRequest) {
+        CustomerDto customerDto = new CustomerDto(customerRequest);
         customerDto = customerService.update(id, customerDto);
         AppSuccessResponse<CustomerDto> successResponse = new AppSuccessResponse<>(UtilityService.getCurrentTimeStamp(),
                 ResponseStatusCode.OK, "Successful", customerDto);

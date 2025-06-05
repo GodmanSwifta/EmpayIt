@@ -3,6 +3,7 @@ package com.swifta.core.dto;
 //import ch.qos.logback.core.net.server.Client;
 
 import com.swifta.core.models.Client;
+import com.swifta.core.request.CustomerRequest;
 import jakarta.persistence.MappedSuperclass;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -27,6 +28,8 @@ public class ClientDto {
     private String userId;
 
     private String phone;
+    protected String firstName;
+    protected String lastName;
     private boolean active;
     private int deleted;
 
@@ -42,25 +45,6 @@ public class ClientDto {
 
     @DateTimeFormat(pattern = "dd/MM/yyyy HH:mm:ss")
     private LocalDateTime updatedAt;
-
-//    public ClientDto toClientDto (Client client) {
-//        this.id = client.getId();
-//        this.userId = client.getUserId();
-//        this.phone = client.getPhone();
-//        this.active = client.isActive();
-//        this.deleted = client.getDeleted();
-//        this.token = client.getToken();
-//        return this;
-//    }
-
-    public ClientDto(Client client) {
-        this.id = client.getId();
-        this.userId = client.getUserId();
-        this.phone = client.getPhone();
-        this.active = client.isActive();
-        this.deleted = client.getDeleted();
-        this.token = client.getToken();
-    }
 
     public Client toClient(ClientDto clientDto) {
         Client client = new Client();
