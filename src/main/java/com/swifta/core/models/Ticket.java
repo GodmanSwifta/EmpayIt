@@ -47,6 +47,10 @@ public class Ticket {
     private TicketBouquet ticketBouquet;
 
     @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "agent_id")
+    private Agent agent;
+
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "customer_merchant_id")
     private CustomerMerchant customerMerchant;
 

@@ -20,6 +20,7 @@ public class EventResponse {
     private String eventName;
     private String merchantName;
     private String merchantId;
+    private String eventDate;
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd-MM-yyyy hh:mm a")
     private LocalDateTime eventData;
 

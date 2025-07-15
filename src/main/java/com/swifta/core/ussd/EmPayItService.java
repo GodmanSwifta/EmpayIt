@@ -9,6 +9,9 @@ import java.util.List;
 
 public interface EmPayItService {
     CustomerResponse validateCustomer(String phoneNumber);
+
+    AgentResponse validateAgent(String phone);
+
     CustomerResponse createCustomer(CreateCustomerRequest createCustomer);
     ResendTicketResponse confirmResend(TicketDto ticket);
 

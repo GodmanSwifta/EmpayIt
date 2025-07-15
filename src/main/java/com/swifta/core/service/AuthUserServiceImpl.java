@@ -23,9 +23,8 @@ public class AuthUserServiceImpl implements AuthUserService{
     public AuthUserDto save(AuthUserDto authUserDto) {
         AuthUser authUser = AuthUserDto.toAuthUser(authUserDto);
         authUser.setPassword(passwordEncoder.encode(authUser.getPassword()));
-        System.out.println("last: " + authUser.getUserId());
+        authUser.setActive(true);
         authUser = authUserRepository.save(authUser);
-        System.out.println("pass");
         return new AuthUserDto(authUser);
     }
 

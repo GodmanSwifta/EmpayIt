@@ -23,5 +23,7 @@ public interface AgentService {
 
     Agent getByUserId(String userId);
 
+//    Agent getByPhone(String phone);
+
     public List<AgentDto> findAllByCreatedBy(AdminUser adminUser);
 }

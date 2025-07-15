@@ -36,6 +36,7 @@ public class MerchantServiceImpl implements MerchantService {
         merchant.setCreatedAt(LocalDateTime.now());
         merchant.setUpdatedAt(LocalDateTime.now());
         merchant.setMerchantId(merchantRequest.getMerchantId());
+        merchant.setActive(true);
         if (StringUtils.isEmpty(merchantRequest.getMerchantId())) {
             merchant.setMerchantId(generateMerchantId());
         }
