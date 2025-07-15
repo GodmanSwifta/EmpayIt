@@ -60,11 +60,12 @@ public class AdminUserDto {
     }
 
     public AdminUserDto (AdminUser adminUser) {
+        this.id = adminUser.getId();
         this.adminId = adminUser.getAdminId();
         this.creator = adminUser.getCreator();
         this.active = adminUser.isActive();
         this.deleted = adminUser.getDeleted();
-        this.roleId = adminUser.getRole().getRoleId();
+        this.roleId = adminUser.getRole() != null ? adminUser.getRole().getRoleId() : null;
         this.authUser= new AuthUserDto(adminUser.getAuthUser());
     }
 
@@ -87,34 +88,4 @@ public class AdminUserDto {
         adminUser.setRole(null);
         return adminUser;
     }
-
-//    @DateTimeFormat(pattern = "dd/MM/yyyy HH:mm:ss")
-//    @Column(name = "created_at", nullable = false, updatable = false)
-//    @CreationTimestamp
-//    private LocalDateTime createdAt;
-//
-//    @DateTimeFormat(pattern = "dd/MM/yyyy HH:mm:ss")
-//    @Column(name = "updated_at")
-//    @UpdateTimestamp
-//    private LocalDateTime updatedAt;
-
-//    @Override
-//    public String getEntityId() {
-//        return adminId;
-//    }
-//
-//    @Override
-//    public UserType getUserType() {
-//        return UserType.ADMIN;
-//    }
-//
-//    @Override
-//    public String getPassword() {
-//        return authUser.getPassword();
-//    }
-//
-//    @Override
-//    public boolean isActive() {
-//        return authUser.isActive();
-//    }
 }

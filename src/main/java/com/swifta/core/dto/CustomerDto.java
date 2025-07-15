@@ -33,7 +33,7 @@ public class CustomerDto extends ClientDto {
     }
 
 
-    public Customer toCustomer(CustomerDto customerDto) {
+    public static Customer toCustomer(CustomerDto customerDto) {
         Customer customer = new Customer();
         customer.setPhone(customerDto.getPhone());
         customer.setId(customerDto.getId());

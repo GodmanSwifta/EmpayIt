@@ -115,6 +115,7 @@ public class MerchantUserServiceImpl implements MerchantUserService {
         merchantUser.setCreatedAt(LocalDateTime.now());
         merchantUser.setUpdatedAt(LocalDateTime.now());
         merchantUser.setUserId(generateMerchantUserId());
+        merchantUser.setActive(true);
         //TODO: After implementing Authentication
 //        merchantUser.setCreator(getLoggedInUser());
         SharedUserDetails sharedUserDetails = save(merchantUser);

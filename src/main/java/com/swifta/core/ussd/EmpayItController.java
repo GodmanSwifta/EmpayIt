@@ -31,6 +31,14 @@ public class EmpayItController {
 
     }
 
+    @GetMapping("/agent/{phone}")
+    @SecurityRequirements()
+    public ResponseEntity<AgentResponse> checkAgentValidity(@PathVariable String phone){
+        AgentResponse agentResponse = empayitService.validateAgent(phone);
+        return ResponseEntity.ok(agentResponse);
+
+    }
+
     @PostMapping("/create-customer")
     @SecurityRequirements()
     public ResponseEntity<CustomerResponse> createCustomer(@RequestBody CreateCustomerRequest createCustomer){

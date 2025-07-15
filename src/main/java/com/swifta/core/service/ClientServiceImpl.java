@@ -16,7 +16,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public abstract class ClientServiceImpl<T extends ClientDto, E extends Client> implements ClientService<T> {
-    ClientRepository clientRepository = getRepository();
     private Type dtoType;
     private Type etyType;
 
@@ -31,21 +30,21 @@ public abstract class ClientServiceImpl<T extends ClientDto, E extends Client> i
     @Override
     public T save(T t) {
         E e = (E) toEntity(etyType, t);
-        e = (E) clientRepository.findByPhone(e.getPhone()).orElse(clientRepository.save(e));
+        e = (E) getRepository().findByPhone(e.getPhone()).orElse(getRepository().save(e));
         return (T) toDto(dtoType, e);
     }
 
     @SneakyThrows
     @Override
     public T findById(long id) {
-        E e = (E) clientRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException(dtoType.getTypeName(), "id", id));
+        E e = (E) getRepository().findById(id).orElseThrow(() -> new ResourceNotFoundException(dtoType.getTypeName(), "id", id));
         return (T) toDto(dtoType, e);
     }
 
     @SneakyThrows
     @Override
     public T findByUserId(String userId) {
-        E e = (E) clientRepository.findByUserId(userId).orElseThrow(() -> new ResourceNotFoundException(dtoType.getTypeName(), "userId", userId));
+        E e = (E) getRepository().findByUserId(userId).orElseThrow(() -> new ResourceNotFoundException(dtoType.getTypeName(), "userId", userId));
         return (T) toDto(dtoType, e);
     }
 
@@ -58,13 +57,13 @@ public abstract class ClientServiceImpl<T extends ClientDto, E extends Client> i
     @SneakyThrows
     @Override
     public T findByPhone(String phone) {
-        E e = (E) clientRepository.findByPhone(phone).orElseThrow(() -> new ResourceNotFoundException(dtoType.getTypeName(), "phone", phone));
+        E e = (E) getRepository().findByPhone(phone).orElseThrow(() -> new ResourceNotFoundException(dtoType.getTypeName(), "phone", phone));
         return (T) toDto(dtoType, e);
     }
 
     @Override
     public List<T> findAll() {
-        List<E> eList = clientRepository.findAll();
+        List<E> eList = getRepository().findAll();
         List<T> tList = new ArrayList<>();
         eList.stream().forEach(x -> {
             tList.add((T) toDto(dtoType, x));
@@ -74,7 +73,7 @@ public abstract class ClientServiceImpl<T extends ClientDto, E extends Client> i
 
     @Override
     public void deleteById(long id) {
-        clientRepository.deleteById(id);
+        getRepository().deleteById(id);
     }
 
     @Override
@@ -94,9 +93,9 @@ public abstract class ClientServiceImpl<T extends ClientDto, E extends Client> i
 
     private Client toEntity(Type type, T t) {
         if (type == Customer.class) {
-            return new CustomerDto().toCustomer((CustomerDto) t);
+            return CustomerDto.toCustomer((CustomerDto) t);
         } else {
-            return new AgentDto().toAgent((AgentDto) t);
+            return AgentDto.toAgent((AgentDto) t);
         }
     }
 }

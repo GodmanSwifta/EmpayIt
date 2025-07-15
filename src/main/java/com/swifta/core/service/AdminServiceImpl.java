@@ -68,8 +68,17 @@ public class AdminServiceImpl implements AdminService {
 
     @Override
     public SharedUserDetails findByAuthUser(AuthUser authUser) {
-        return Optional.ofNullable(authUser.getAdminUser())
-                .orElseThrow(() -> new ResourceNotFoundException("Admin", "id", authUser.getId()));
+
+        Optional<AdminUser> adminUserOp = repository.findByAuthUser(authUser);
+        if(adminUserOp.isPresent()) {
+            return adminUserOp.get();
+        } else {
+            throw new ResourceNotFoundException("Admin", "id", authUser.getId());
+        }
+
+
+//        return repository.findByAuthUser(authUser)
+//                .orElseThrow(() -> new ResourceNotFoundException("Admin", "id", authUser.getId()));
     }
 
     @Override

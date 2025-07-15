@@ -5,7 +5,9 @@ import com.swifta.core.dto.request.CreateCustomerRequest;
 import com.swifta.core.enums.EventType;
 import com.swifta.core.errors.ResourceNotFoundException;
 import com.swifta.core.helper.IdConfig;
+import com.swifta.core.models.Agent;
 import com.swifta.core.models.Customer;
+import com.swifta.core.repository.AgentRepository;
 import com.swifta.core.repository.CustomerRepository;
 import com.swifta.core.responses.*;
 import com.swifta.core.service.EventService;
@@ -24,14 +26,16 @@ public class EmPayItServiceImpl implements EmPayItService {
     private final EventService eventService;
     private final CustomerRepository customerRepository;
     private final TicketBouquetService ticketBouquetService;
+    private final AgentRepository agentRepository;
 
     public EmPayItServiceImpl(EventService eventService,
                               CustomerRepository customerRepository,
                               TicketBouquetService ticketBouquetService,
-                              ModelMapper modelMapper) {
+                              ModelMapper modelMapper, AgentRepository agentRepository) {
         this.eventService = eventService;
         this.customerRepository = customerRepository;
         this.ticketBouquetService = ticketBouquetService;
+        this.agentRepository = agentRepository;
     }
 
 
@@ -41,6 +45,14 @@ public class EmPayItServiceImpl implements EmPayItService {
                 .orElseThrow(() -> new ResourceNotFoundException("Customer", "phone", phone));
 
         return new CustomerResponse(customer);
+    }
+
+    @Override
+    public AgentResponse validateAgent(String phone) {
+        Agent agent = agentRepository.findByPhone(phone)
+                .orElseThrow(() -> new ResourceNotFoundException("Agent", "phone", phone));
+
+        return new AgentResponse(agent);
     }
 
     @Override
@@ -84,6 +96,7 @@ public class EmPayItServiceImpl implements EmPayItService {
                         .eventName(eventDto.getName())
                         .merchantId(eventDto.getMerchantId())
                         .merchantName(eventDto.getMerchantName())
+                        .eventDate(eventDto.getDateTime())
                         .build()).getContent();
     }
 
