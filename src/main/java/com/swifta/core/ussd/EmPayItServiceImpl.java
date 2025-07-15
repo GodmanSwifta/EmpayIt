@@ -7,8 +7,10 @@ import com.swifta.core.errors.ResourceNotFoundException;
 import com.swifta.core.helper.IdConfig;
 import com.swifta.core.models.Agent;
 import com.swifta.core.models.Customer;
+import com.swifta.core.models.Ticket;
 import com.swifta.core.repository.AgentRepository;
 import com.swifta.core.repository.CustomerRepository;
+import com.swifta.core.repository.TicketRepository;
 import com.swifta.core.responses.*;
 import com.swifta.core.service.EventService;
 import com.swifta.core.service.TicketBouquetService;
@@ -27,15 +29,17 @@ public class EmPayItServiceImpl implements EmPayItService {
     private final CustomerRepository customerRepository;
     private final TicketBouquetService ticketBouquetService;
     private final AgentRepository agentRepository;
+    private final TicketRepository ticketRepository;
 
     public EmPayItServiceImpl(EventService eventService,
                               CustomerRepository customerRepository,
                               TicketBouquetService ticketBouquetService,
-                              ModelMapper modelMapper, AgentRepository agentRepository) {
+                              ModelMapper modelMapper, AgentRepository agentRepository, TicketRepository ticketRepository) {
         this.eventService = eventService;
         this.customerRepository = customerRepository;
         this.ticketBouquetService = ticketBouquetService;
         this.agentRepository = agentRepository;
+        this.ticketRepository = ticketRepository;
     }
 
 
@@ -69,8 +73,15 @@ public class EmPayItServiceImpl implements EmPayItService {
     }
 
     @Override
-    public ResendTicketResponse confirmResend(TicketDto ticket) {
-        return null;
+    public ResendTicketResponse confirmResend(String phone) {
+        Ticket ticket = ticketRepository.findFirstByCustomerPhoneOrderByCreatedAtDesc(phone)
+                .orElseThrow(() -> new ResourceNotFoundException("Ticket", "customerPhone",phone));
+
+        return ResendTicketResponse.builder()
+                .ticketId(ticket.getTicketId())
+                .eventName(ticket.getEvent())
+                .name(ticket.getCustomer().getFullName())
+                .build();
     }
 
     @Override

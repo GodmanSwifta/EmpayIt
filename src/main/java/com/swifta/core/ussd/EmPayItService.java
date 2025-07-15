@@ -13,7 +13,7 @@ public interface EmPayItService {
     AgentResponse validateAgent(String phone);
 
     CustomerResponse createCustomer(CreateCustomerRequest createCustomer);
-    ResendTicketResponse confirmResend(TicketDto ticket);
+    ResendTicketResponse confirmResend(String phoneNumber);
 
     boolean validateTicket(String phoneNumber, String numberOfTicket);
     void processRefund(String phoneNumber, String numberOfTicket);
