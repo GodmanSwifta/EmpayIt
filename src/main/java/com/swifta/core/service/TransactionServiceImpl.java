@@ -74,6 +74,7 @@ public class TransactionServiceImpl implements TransactionService {
                 .customer(customer)
                 .agent(agent)
                 .event(event)
+                .merchant(event.getMerchant())
                 .bouquet(bouquet)
                 .customerName(Optional.ofNullable(customer.getFirstName()).orElse(""))
                 .paymentStatus(PaymentStatus.PENDING)

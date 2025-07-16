@@ -63,9 +63,9 @@ public class Ticket {
 
     private int status;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "ticket_bouquet_id")
-    private TicketBouquet config;
+//    @ManyToOne(fetch = FetchType.LAZY)
+//    @JoinColumn(name = "ticket_bouquet_id")
+//    private TicketBouquet config;
 
 
     @DateTimeFormat(pattern = "dd/MM/yyyy HH:mm:ss")
