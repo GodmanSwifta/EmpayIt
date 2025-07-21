@@ -1,5 +1,6 @@
 package com.swifta.core.models;
 
+import com.swifta.core.enums.TicketStatus;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -61,7 +62,8 @@ public class Ticket {
     @Column(name = "created_by")
     private String createdBy;
 
-    private int status;
+    @Enumerated(EnumType.STRING)
+    private TicketStatus status;
 
     @DateTimeFormat(pattern = "dd/MM/yyyy HH:mm:ss")
     @Column(name = "created_at", nullable = false, updatable = false)

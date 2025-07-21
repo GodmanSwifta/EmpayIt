@@ -1,5 +1,6 @@
 package com.swifta.core.dto;
 
+import com.swifta.core.enums.TicketStatus;
 import com.swifta.core.models.*;
 import lombok.*;
 
@@ -27,7 +28,7 @@ public class TicketDto {
 
     private String createdBy;
 
-    private int status;
+    private TicketStatus status;
     private double amount;
 
     private int transaction;

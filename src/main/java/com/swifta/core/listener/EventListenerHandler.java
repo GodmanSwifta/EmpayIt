@@ -1,6 +1,7 @@
 package com.swifta.core.listener;
 
 import com.swifta.core.dto.TicketDto;
+import com.swifta.core.enums.TicketStatus;
 import com.swifta.core.event.PaymentEvent;
 import com.swifta.core.helper.IdConfig;
 import com.swifta.core.models.*;
@@ -31,7 +32,7 @@ public class EventListenerHandler {
             ticket.setCustomer(transaction.getCustomer());
             ticket.setMerchant(transaction.getMerchant());
             ticket.setAgent(transaction.getAgent());
-            ticket.setStatus(1);
+            ticket.setStatus(TicketStatus.RESERVED);
             ticket.setTransaction(transaction);
             ticket.setTicketBouquet(transaction.getBouquet());
             ticketList.add(ticket);

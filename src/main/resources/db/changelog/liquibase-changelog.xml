@@ -22,4 +22,5 @@
     <include file="/db/changelog/includes/v1.3-transaction-changeset.xml"/>
     <include file="/db/changelog/includes/v1.4-ticket-changeset.xml"/>
     <include file="/db/changelog/includes/v1.5-ticket-add-agentid-changeset.xml"/>
+    <include file="/db/changelog/includes/v1.6-ticket-change-status-type-changeset.xml"/>
 </databaseChangeLog>
