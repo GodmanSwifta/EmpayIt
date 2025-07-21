@@ -20,6 +20,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
@@ -73,15 +74,21 @@ public class EmPayItServiceImpl implements EmPayItService {
     }
 
     @Override
-    public ResendTicketResponse confirmResend(String phone) {
-        Ticket ticket = ticketRepository.findFirstByCustomerPhoneOrderByCreatedAtDesc(phone)
-                .orElseThrow(() -> new ResourceNotFoundException("Ticket", "customerPhone",phone));
+    public List<ResendTicketResponse> confirmResend(String phone) {
+        List<Ticket> tickets = ticketRepository.findByPhone(phone);
 
-        return ResendTicketResponse.builder()
+        if(tickets.isEmpty()){
+            throw new ResourceNotFoundException("Ticket", "customerPhone",phone);
+        }
+
+
+        return tickets.stream()
+                .map(ticket-> ResendTicketResponse.builder()
                 .ticketId(ticket.getTicketId())
                 .eventName(ticket.getEvent())
                 .name(ticket.getCustomer().getFullName())
-                .build();
+                .build())
+                .collect(Collectors.toList());
     }
 
     @Override
