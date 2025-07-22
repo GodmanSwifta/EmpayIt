@@ -42,6 +42,11 @@ public class TicketServiceImpl implements TicketService{
     }
 
     @Override
+    public void save(List<Ticket> ticketList) {
+        ticketRepository.saveAll(ticketList);
+    }
+
+    @Override
     public List<TicketDto> findAll() {
         List<Ticket> ticketList = ticketRepository.findAll();
         List<TicketDto> ticketDtoList = new ArrayList<>();
