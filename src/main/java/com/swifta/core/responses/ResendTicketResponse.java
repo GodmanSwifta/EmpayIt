@@ -4,10 +4,12 @@ package com.swifta.core.responses;
 import com.swifta.core.models.Event;
 import com.swifta.core.models.Ticket;
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
 
 @Data
 @AllArgsConstructor
+@Builder
 public class ResendTicketResponse {
     private long id;
     private String ticketId;
