@@ -3,6 +3,7 @@ package com.swifta.core.ussd;
 import com.swifta.core.dto.TicketDto;
 import com.swifta.core.dto.request.CreateCustomerRequest;
 import com.swifta.core.enums.EventType;
+import com.swifta.core.enums.TicketStatus;
 import com.swifta.core.errors.ResourceNotFoundException;
 import com.swifta.core.helper.IdConfig;
 import com.swifta.core.models.Agent;
@@ -75,7 +76,7 @@ public class EmPayItServiceImpl implements EmPayItService {
 
     @Override
     public List<ResendTicketResponse> confirmResend(String phone) {
-        List<Ticket> tickets = ticketRepository.findByPhone(phone);
+        List<Ticket> tickets = ticketRepository.findByCustomerPhoneAndStatus(phone, TicketStatus.BOOKED);
 
         if(tickets.isEmpty()){
             throw new ResourceNotFoundException("Ticket", "customerPhone",phone);

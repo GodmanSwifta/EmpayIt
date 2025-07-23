@@ -48,12 +48,12 @@ public class EmpayItController {
 
 
 
-//    @PostMapping("/confirm-resend")
-//    @SecurityRequirements()
-//    public ResponseEntity<ResendTicketResponse> confirmResend(@PathVariable String phone){
-//        ResendTicketResponse resendTicket = empayitService.confirmResend(phone);
-//        return ResponseEntity.ok(resendTicket);
-//    }
+    @PostMapping("/confirm-resend")
+    @SecurityRequirements()
+    public ResponseEntity<List<ResendTicketResponse>> confirmResend(@PathVariable String phone){
+        List<ResendTicketResponse> resendTicket = empayitService.confirmResend(phone);
+        return ResponseEntity.ok(resendTicket);
+    }
 
 
     @PostMapping("/validate-ticket")
