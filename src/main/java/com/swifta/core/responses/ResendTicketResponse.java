@@ -14,12 +14,15 @@ public class ResendTicketResponse {
     private long id;
     private String ticketId;
     private String name;
-    private Event eventName;
+    private String eventName;
+
+
 
     public ResendTicketResponse(Ticket ticket) {
         this.id= ticket.getId();
         this.ticketId=ticket.getTicketId();
         this.name=ticket.getName();
-        this.eventName=ticket.getEvent();
+        this.eventName = String.valueOf(ticket.getEvent());
+
     }
 }

@@ -12,7 +12,7 @@ import java.util.Optional;
 
 public interface TicketRepository extends JpaRepository<Ticket, Long> {
     Optional<Ticket> findByTicketId(String ticketId);
-    List<Ticket> findByCustomerPhoneAndStatus(String phone, TicketStatus status);
+    List<Ticket> findByCustomer_PhoneAndStatus(String phone, TicketStatus status);
 
 
 
