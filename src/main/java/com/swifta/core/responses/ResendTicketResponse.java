@@ -22,7 +22,7 @@ public class ResendTicketResponse {
         this.id= ticket.getId();
         this.ticketId=ticket.getTicketId();
         this.name=ticket.getName();
-        this.eventName = String.valueOf(ticket.getEvent());
+        this.eventName = ticket.getEvent().getName();
 
     }
 }

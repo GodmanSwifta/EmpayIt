@@ -76,7 +76,7 @@ public class EmPayItServiceImpl implements EmPayItService {
 
     @Override
     public List<ResendTicketResponse> confirmResend(String phone) {
-        List<Ticket> tickets = ticketRepository.findByCustomer_PhoneAndStatus(phone, TicketStatus.RESERVED);
+        List<Ticket> tickets = ticketRepository.findByCustomerPhoneAndStatus(phone, TicketStatus.RESERVED);
 
         if( tickets == null || tickets.isEmpty()){
             throw new ResourceNotFoundException("Ticket", "customerPhone",phone);
