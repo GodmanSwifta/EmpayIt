@@ -48,7 +48,7 @@ public class EmpayItController {
 
 
 
-    @PostMapping("/confirm-resend")
+    @PostMapping("/confirm-resend/{phone}")
     @SecurityRequirements()
     public ResponseEntity<List<ResendTicketResponse>> confirmResend(@PathVariable String phone){
         List<ResendTicketResponse> resendTicket = empayitService.confirmResend(phone);
